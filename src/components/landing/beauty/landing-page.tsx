@@ -13,6 +13,8 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import useEmblaCarousel from "embla-carousel-react";
 import { BEAUTY_CHECKOUT_ENABLED } from "@/data/landing/beauty";
+import { readActiveRefCode } from "@/lib/affiliates/client";
+import { AffiliateTracker } from "./affiliate-tracker";
 import { BeautyCheckoutForm } from "./checkout-form";
 import "./beauty.css";
 
@@ -189,6 +191,17 @@ const CheckIcon = () => (
 export function BeautyLanding() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeLightbox, setActiveLightbox] = useState<{ src: string; title: string; tag: string } | null>(null);
+  const [tabbyWhatsappHref, setTabbyWhatsappHref] = useState(TABBY_WHATSAPP_LINK);
+
+  useEffect(() => {
+    const code = readActiveRefCode(window.location.search);
+    if (!code) return;
+    const baseText =
+      "مرحباً، أود الاشتراك في ورشة البيوتي والتقسيط عبر تابي (Tabby)";
+    setTabbyWhatsappHref(
+      `https://wa.me/966551234567?text=${encodeURIComponent(`${baseText} — كود المسوق: ${code}`)}`,
+    );
+  }, []);
 
   /* Carousel State */
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -308,6 +321,7 @@ export function BeautyLanding() {
 
   return (
     <div ref={containerRef} className="beauty-page scroll-smooth" lang="ar" dir="rtl">
+      <AffiliateTracker />
 
     {/* ══ HEADER ══════════════════════════════════════════════ */}
     <header className="sticky top-0 z-50 backdrop-blur-md" style={{ backgroundColor: "rgba(10,10,12,0.88)", borderBottom: "1px solid rgba(255,255,255,0.1)" }}>
@@ -973,7 +987,7 @@ export function BeautyLanding() {
                 </p>
 
                 <a
-                  href={TABBY_WHATSAPP_LINK}
+                  href={tabbyWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="lp-tabby-btn w-full"
@@ -1055,6 +1069,9 @@ export function BeautyLanding() {
             {[["#what-is-new","الجديد"],["#gallery","المعرض"],["#curriculum","المنهج"],["#bonuses","البونصات"],["#pricing","الأسعار"],["#faq","الأسئلة الشائعة"]].map(([href,label]) => (
               <a key={href} href={href} className="transition-colors hover:text-white" style={{ minHeight: "44px", display: "flex", alignItems: "center" }}>{label}</a>
             ))}
+            <Link href="/lp/beauty/affiliate" className="transition-colors hover:text-[#E65A2E]" style={{ minHeight: "44px", display: "flex", alignItems: "center", color: "#E65A2E" }}>
+              التسويق بالعمولة (10%)
+            </Link>
           </nav>
         </div>
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">

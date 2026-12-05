@@ -12,6 +12,7 @@ import {
   Image as ImageIcon,
   LayoutDashboard,
   Package,
+  Percent,
   Route,
   Scale,
   ScrollText,
@@ -78,6 +79,8 @@ export const NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/guest-orders", label: "حجوزات صفحة الهبوط", icon: ClipboardList },
       /* العرض بـpayments:view والإجراءات بـpayments:manage — يحرسها الخادم. */
       { href: "/admin/workshop-orders", label: "حجوزات الورش الحضورية", icon: ClipboardList },
+      /* التسويق بالعمولة (الأفلييت): العرض بـpayments:view والإجراءات بـpayments:manage. */
+      { href: "/admin/affiliates", label: "التسويق بالعمولة", icon: Percent },
       /* حجوزات المساحات: العرض بصلاحيات spaces.view وإدارتها spaces.edit. */
       { href: "/admin/space-bookings", label: "حجوزات المساحات", icon: ClipboardList },
       /* إيجارات المعدات: العرض بصلاحيات equipment.view وإدارتها equipment.manage. */
@@ -123,6 +126,7 @@ export const SEGMENT_LABELS: Record<string, string> = {
   "corporate-requests": "طلبات الشركات",
   "guest-orders": "حجوزات صفحة الهبوط",
   "workshop-orders": "حجوزات الورش الحضورية",
+  affiliates: "التسويق بالعمولة",
   "shopping-orders": "طلبات السلة",
   users: "المستخدمون",
   roles: "الأدوار",

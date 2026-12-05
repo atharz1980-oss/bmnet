@@ -59,9 +59,11 @@ export async function startBeautyCheckoutAction(
     if (typeof value === "string") search.set(key, value);
   }
   const campaign: Campaign = Object.fromEntries(pickCampaignParams(search.toString()));
+  const rawRef = form.get("ref");
+  const refCode = typeof rawRef === "string" ? rawRef : null;
 
   /* بدء الدفع — الخادم يحسم المبلغ من الكتالوج */
-  const result = await startWorkshopCheckout(BEAUTY_SLUG, parsed.contact, "full", campaign);
+  const result = await startWorkshopCheckout(BEAUTY_SLUG, parsed.contact, "full", campaign, undefined, refCode);
   if (!result.ok) return { error: result.error };
   redirect(result.checkoutUrl);
 }

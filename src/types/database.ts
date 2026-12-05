@@ -4372,6 +4372,96 @@ export type Database = {
           },
         ]
       }
+      affiliates: {
+        Row: {
+          id: string
+          name: string
+          phone: string
+          email: string
+          code: string
+          commission_rate: number
+          status: string
+          visits_count: number
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          phone: string
+          email: string
+          code: string
+          commission_rate?: number
+          status?: string
+          visits_count?: number
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          phone?: string
+          email?: string
+          code?: string
+          commission_rate?: number
+          status?: string
+          visits_count?: number
+          created_at?: string
+        }
+        Relationships: []
+      }
+      affiliate_commissions: {
+        Row: {
+          id: string
+          affiliate_id: string
+          order_id: string
+          workshop_slug: string
+          order_amount: number
+          commission_rate: number
+          commission_amount: number
+          status: string
+          paid_at: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          affiliate_id: string
+          order_id: string
+          workshop_slug: string
+          order_amount: number
+          commission_rate?: number
+          commission_amount: number
+          status?: string
+          paid_at?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          affiliate_id?: string
+          order_id?: string
+          workshop_slug?: string
+          order_amount?: number
+          commission_rate?: number
+          commission_amount?: number
+          status?: string
+          paid_at?: string | null
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "affiliate_commissions_affiliate_id_fkey"
+            columns: ["affiliate_id"]
+            isOneToOne: false
+            referencedRelation: "affiliates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "affiliate_commissions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "workshop_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never

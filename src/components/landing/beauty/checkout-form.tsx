@@ -9,6 +9,7 @@ import { useActionState, useId, useState, useSyncExternalStore } from "react";
 import { CreditCard, Loader2, Lock } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { readActiveRefCode } from "@/lib/affiliates/client";
 import { pickCampaignParams } from "@/lib/landing/campaign";
 import { type GuestField } from "@/lib/landing/guest-validation";
 import {
@@ -39,6 +40,7 @@ export function BeautyCheckoutForm({
   const id = useId();
   const search = useSyncExternalStore(noopSubscribe, readSearch, serverSearch);
   const campaign = pickCampaignParams(search);
+  const refCode = readActiveRefCode(search);
   const [state, formAction, pending] = useActionState(startBeautyCheckoutAction, INITIAL);
   const [values, setValues] = useState<Record<GuestField, string>>({ name: "", phone: "", email: "" });
 
@@ -142,10 +144,11 @@ export function BeautyCheckoutForm({
         <input id={`${id}-trap`} name={BEAUTY_HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      {/* معاملات الحملة */}
+      {/* معاملات الحملة وكود المسوق */}
       {campaign.map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
+      {refCode && <input type="hidden" name="ref" value={refCode} />}
 
       {/* خطأ عام */}
       {state.error && (

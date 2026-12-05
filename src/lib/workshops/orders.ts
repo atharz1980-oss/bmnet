@@ -27,6 +27,11 @@ import { toHalalas } from "@/lib/payments/money";
 import { PaymentError } from "@/lib/payments/provider";
 import { providerConfigured, providerFor } from "@/lib/payments/purchase";
 import { quoteCoursePrice } from "@/lib/payments/settings";
+import {
+  cancelAffiliateCommissionForOrder,
+  recordAffiliateCommissionForOrder,
+  resolveActiveAffiliate,
+} from "@/lib/affiliates";
 
 import { workshopCatalog, type WorkshopDefinition } from "./catalog";
 
@@ -91,6 +96,7 @@ interface OrderRow {
   balance_token_hash: string | null;
   refund_status: "none" | "due" | "refunded";
   refund_due_amount: number;
+  affiliate_code: string | null;
   created_at: string;
 }
 
@@ -111,7 +117,7 @@ interface PaymentRow {
 }
 
 const ORDER_COLUMNS =
-  "id, workshop_slug, workshop_title_snapshot, environment, status, payment_plan, customer_name, email, phone, total_amount, deposit_amount, paid_amount, balance_token_hash, refund_status, refund_due_amount, created_at";
+  "id, workshop_slug, workshop_title_snapshot, environment, status, payment_plan, customer_name, email, phone, total_amount, deposit_amount, paid_amount, balance_token_hash, refund_status, refund_due_amount, affiliate_code, created_at";
 const PAYMENT_COLUMNS =
   "id, order_id, kind, provider, environment, status, amount, currency, idempotency_key, provider_payment_id, provider_checkout_url, checkout_expires_at, paid_at";
 
@@ -275,6 +281,7 @@ export async function startWorkshopCheckout(
   plan: PaymentPlan,
   campaign: Campaign,
   fetcher?: typeof fetch,
+  affiliateCode?: string | null,
 ): Promise<{ ok: true; checkoutUrl: string } | { ok: false; error: string }> {
   const workshop = workshopCatalog(slug);
   if (!workshop || !(await workshopCheckoutReady(slug))) return { ok: false, error: WORKSHOP_ERRORS.unavailable };
@@ -299,6 +306,7 @@ export async function startWorkshopCheckout(
 
   const total = toHalalas(workshop.priceSar);
   const deposit = plan === "deposit" ? toHalalas(workshop.depositSar) : 0;
+  const affiliate = affiliateCode ? await resolveActiveAffiliate(affiliateCode) : null;
   const { data: pendingRows } = await svc
     .from("workshop_orders")
     .select(ORDER_COLUMNS)
@@ -319,6 +327,7 @@ export async function startWorkshopCheckout(
         deposit_amount: deposit,
         total_amount: total,
         environment: mode,
+        ...(affiliate ? { affiliate_id: affiliate.id, affiliate_code: affiliate.code } : {}),
         ...campaignColumns(campaign),
       })
       .eq("id", order.id)
@@ -342,6 +351,7 @@ export async function startWorkshopCheckout(
         currency: "SAR",
         total_amount: total,
         deposit_amount: deposit,
+        ...(affiliate ? { affiliate_id: affiliate.id, affiliate_code: affiliate.code } : {}),
         ...campaignColumns(campaign),
       })
       .select(ORDER_COLUMNS)
@@ -452,6 +462,9 @@ async function refreshOrderTotals(orderId: string): Promise<boolean> {
     })
     .eq("id", orderId)
     .eq("status", current.status);
+  if (!updateError && status === "paid") {
+    await recordAffiliateCommissionForOrder(orderId);
+  }
   return !updateError;
 }
 
@@ -657,6 +670,7 @@ export interface WorkshopOrderListItem {
   hasBalanceLink: boolean;
   refundStatus: "none" | "due" | "refunded";
   refundDueAmount: number;
+  affiliateCode: string | null;
   createdAt: string;
 }
 
@@ -685,6 +699,7 @@ export async function listWorkshopOrders(limit = 1000): Promise<WorkshopOrderLis
       hasBalanceLink: o.balance_token_hash !== null,
       refundStatus: o.refund_status,
       refundDueAmount: o.refund_due_amount,
+      affiliateCode: o.affiliate_code ?? null,
       createdAt: o.created_at,
     };
   });
@@ -742,7 +757,11 @@ export async function cancelOrderByAcademy(orderId: string, actor: string): Prom
     .eq("status", order.status)
     .eq("paid_amount", order.paid_amount)
     .select("id");
-  return (updated ?? []).length === 1 ? { ok: true } : { ok: false, error: "تغيّر الطلب أثناء العملية. حدّث الصفحة وأعد المحاولة." };
+  if ((updated ?? []).length === 1) {
+    await cancelAffiliateCommissionForOrder(order.id);
+    return { ok: true };
+  }
+  return { ok: false, error: "تغيّر الطلب أثناء العملية. حدّث الصفحة وأعد المحاولة." };
 }
 
 /** تسجيل أن الاسترداد المستحق نُفّذ يدويًا (من لوحة ميسّر) — لا يستدعي ميسّر. */

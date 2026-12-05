@@ -92,6 +92,7 @@ export default async function WorkshopOrdersPage() {
                   </td>
                   <td className="px-4 py-3 text-danger-700">
                     {[
+                      order.affiliateCode && `مسوّق: ${order.affiliateCode}`,
                       REFUND_LABELS[order.refundStatus] &&
                         `${REFUND_LABELS[order.refundStatus]} (${sar(order.refundDueAmount)})`,
                       order.overpaid && "مدفوع أكثر من الإجمالي — راجع",
