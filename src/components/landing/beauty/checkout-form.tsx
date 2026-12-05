@@ -5,7 +5,7 @@
  */
 
 import Link from "next/link";
-import { useActionState, useId, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useId, useState, useSyncExternalStore } from "react";
 import { CreditCard, Loader2, Lock } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -40,8 +40,12 @@ export function BeautyCheckoutForm({
   const id = useId();
   const search = useSyncExternalStore(noopSubscribe, readSearch, serverSearch);
   const campaign = pickCampaignParams(search);
-  const refCode = readActiveRefCode(search);
+  const [refCode, setRefCode] = useState<string | null>(null);
   const [state, formAction, pending] = useActionState(startBeautyCheckoutAction, INITIAL);
+
+  useEffect(() => {
+    setRefCode(readActiveRefCode(window.location.search));
+  }, []);
   const [values, setValues] = useState<Record<GuestField, string>>({ name: "", phone: "", email: "" });
 
   const fields: Array<{
