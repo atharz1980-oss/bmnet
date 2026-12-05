@@ -419,18 +419,20 @@ export function BeautyLanding() {
 
           </div>
 
-          {/* Centered Image Container — Clean, Uncropped, Studio Quality */}
+          {/* Centered Video Container — Clean Studio Quality */}
           <div className="my-8 sm:my-10 max-w-[360px] sm:max-w-[420px] md:max-w-[460px] mx-auto reveal">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group" style={{ border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "#121217", boxShadow: "0 25px 60px -15px rgba(0,0,0,0.85)" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/landing/beauty/beauty-hero.jpg"
-                alt="فن تصوير البيوتي الاحترافي — ورشة بيت المصور"
-                className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700 ease-out"
-                loading="eager"
-                decoding="async"
-                width="800"
-                height="1000"
+            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl" style={{ border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "#121217", boxShadow: "0 25px 60px -15px rgba(0,0,0,0.85)" }}>
+              <video
+                src="/videos/landing/beauty/beauty-workshop.mp4"
+                poster="/images/landing/beauty/beauty-hero.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                aria-label="فيديو تعريفي — ورشة البيوتي الاحترافي"
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>
