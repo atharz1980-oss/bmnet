@@ -111,10 +111,21 @@ export function MarketerBankSection({
   const hasBank = Boolean(bankAccountNumber);
   const [editing, setEditing] = useState(!hasBank);
   const [state, formAction, pending] = useActionState(updateMarketerBankAction, INITIAL_BANK);
+  const [prevSaved, setPrevSaved] = useState(false);
+
+  if (state.saved && !prevSaved) {
+    setPrevSaved(true);
+    if (editing) setEditing(false);
+  }
 
   if (hasBank && !editing) {
     return (
       <div className="space-y-3">
+        {state.saved && (
+          <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-400">
+            تم حفظ بيانات الحساب البنكي بنجاح — سيتم التحويل عليها كل يوم أحد.
+          </p>
+        )}
         <dl className="space-y-2 text-xs">
           <div className="flex justify-between gap-2">
             <dt className="text-gray-400">البنك:</dt>
