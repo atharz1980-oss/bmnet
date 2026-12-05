@@ -485,12 +485,23 @@ export function BeautyLanding() {
                 <span>المعدات متوفرة بالكامل</span>
               </p>
 
-              <a href="#tabby-info" className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium text-neutral-300 hover:text-white transition-colors" style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/landing/beauty/tabby-logo.svg" alt="تابي" className="h-3.5 w-auto object-contain brightness-0 invert" />
-                <span>متوفر التقسيط عبر تابي على 4 دفعات (315 ريال شهرياً) عبر الواتساب</span>
-                <svg className="w-3.5 h-3.5 text-[#E65A2E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              <a
+                href="#tabby-info"
+                className="inline-flex flex-wrap items-center justify-center gap-2.5 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white transition-all hover:scale-[1.02]"
+                style={{
+                  background: "linear-gradient(135deg, rgba(62, 237, 180, 0.16) 0%, rgba(21, 21, 26, 0.92) 100%)",
+                  border: "1.5px solid rgba(62, 237, 180, 0.6)",
+                  boxShadow: "0 4px 22px rgba(62, 237, 180, 0.16)",
+                }}
+              >
+                <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-black" style={{ backgroundColor: "#3EEDB4", color: "#0E0E12" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/landing/beauty/tabby-logo.svg" alt="تابي" className="h-3.5 w-auto object-contain brightness-0" />
+                  <span>4 دفعات</span>
+                </span>
+                <span>متوفر التقسيط عبر تابي — <span style={{ color: "#3EEDB4" }}>315 ريال شهرياً</span> بدون فوائد (عبر الواتساب)</span>
+                <svg className="w-4 h-4 shrink-0" style={{ color: "#3EEDB4" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
             </div>
@@ -1063,7 +1074,7 @@ export function BeautyLanding() {
               </div>
 
               {/* ── TABBY SPECIAL OPTION CARD ── */}
-              <div className="lp-tabby-card">
+              <div id="tabby-info" className="lp-tabby-card scroll-mt-24">
                 <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
