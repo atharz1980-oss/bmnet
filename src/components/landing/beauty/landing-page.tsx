@@ -178,6 +178,33 @@ const FAQS = [
 const TABBY_WHATSAPP_LINK =
   "https://wa.me/966551234567?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%AA%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D8%B9%D8%A8%D8%B1%20%D8%AA%D8%A7%D8%A8%D9%8A%20(Tabby)";
 
+const GOOGLE_REVIEWS = [
+  {
+    name: "Hanin",
+    meta: "مرشد محلي · 126 مراجعة · 84 صورة",
+    url: "https://www.google.com/maps/contrib/108342536531364495581/reviews?hl=ar",
+    text: "حضرت دورة لمدة ٣ ايام ( دورة تصوير البيوتي ) صراحة منجد تسوى ، المدرب مرا مرا متعاون وطيب وخلوق وامين ومحترم ومتجاوب ومعانا ومخلص في شغله وفي توصيل المعلومات انصح اي وحدة مترددة تتقدم وتاخد معاهم وهيا مغمضة صدقيني حتخرجي بفايدة كبيرة",
+  },
+  {
+    name: "خريجة دورة تصوير البيوتي",
+    meta: "مراجعة موثقة على خرائط جوجل",
+    url: null,
+    text: "من اكتر الدورات الي حلال فيها كل ريال محا تندموا ابدااا ، اخدت دوره تصوير البيوتي كميه المعلومات و التطبيق العملي مالقيته عند اي دوره اخدتها تخرجوا من الدوره و انتو فاهمين كل شي و محترفين شكرا استاذ احمد",
+  },
+  {
+    name: "العنود عبدالله",
+    meta: "9 مراجعات على خرائط جوجل",
+    url: "https://www.google.com/maps/contrib/109748237437350643955/reviews?hl=ar",
+    text: "على الدوره الجميله وعلى المعلومات الي اعطيتنا هيا انصح الكل صراحه وبكل امانه الي يدخل معاك يستفيد من كل شي في تصوير البيوتي بتوصل المعلومات باشياء بسيطه ومفيده للجميع متعاون جداً في كل شي شكراً لك أ.احمد زغلول",
+  },
+  {
+    name: "Weed Ahmed",
+    meta: "مرشد محلي · 24 مراجعة · 19 صورة",
+    url: "https://www.google.com/maps/contrib/104199437814243437938/reviews?hl=ar",
+    text: "اشتركت في دورة تصوير بيوتي مع الاستاذ احمد زغلول بـ امانة جدًا جدًا استفدت ولا ندمت على ولا ريال دفعتها في الدورة قليل المبلغ في حقه يوصل المعلومه صح وما يبخل بـ اي شي يفيدكم .. 😍❤️",
+  },
+] as const;
+
 const CheckIcon = () => (
   <svg className="w-4 h-4 flex-shrink-0" style={{ color: "#E65A2E" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
@@ -858,6 +885,77 @@ export function BeautyLanding() {
                 <p className="text-xs mt-2.5 text-center sm:text-start" style={{ color: "rgba(156,163,175,0.6)" }}>تعاونات سابقة لبيت المصور؛ لا تعني رعاية هذه الورشة.</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ 8.5 GOOGLE REVIEWS (PAST ATTENDEES) ══════════════════ */}
+      <section id="reviews" aria-labelledby="reviews-heading" style={{ ...S.page, padding: "72px 0", borderTop: "1px solid rgba(255,255,255,0.1)" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center reveal" style={{ marginBottom: "48px" }}>
+            <span className="text-xs uppercase tracking-widest font-semibold" style={S.brand}>تجارب حقيقية موثقة</span>
+            <h2 id="reviews-heading" className="text-3xl sm:text-4xl font-bold mt-2" style={S.dark}>آراء المشتركين في دورات البيوتي</h2>
+            <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 rounded-full px-5 py-2 text-xs sm:text-sm" style={{ backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}>
+              <span className="font-black text-base" style={S.white}>4.9</span>
+              <span className="flex items-center gap-0.5 text-amber-400" aria-label="تقييم 4.9 من 5">
+                {"★★★★★"}
+              </span>
+              <span style={S.muted}>بناءً على 100+ مراجعة على خرائط Google — أكاديمية بيت المصور</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 reveal">
+            {GOOGLE_REVIEWS.map((review, idx) => (
+              <article key={idx} className="rounded-2xl p-6 flex flex-col justify-between gap-5" style={S.card}>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-amber-400 text-sm tracking-wider" aria-label="5 نجوم">★★★★★</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium" style={{ backgroundColor: "rgba(255,255,255,0.05)", color: "#9CA3AF" }}>
+                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                      </svg>
+                      Google
+                    </span>
+                  </div>
+                  <p className="text-sm leading-relaxed" style={{ color: "#E5E7EB" }}>
+                    &ldquo;{review.text}&rdquo;
+                  </p>
+                </div>
+
+                <div className="pt-3 flex items-center justify-between gap-3" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                  <div>
+                    {review.url ? (
+                      <a
+                        href={review.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-bold text-sm hover:underline"
+                        style={S.white}
+                      >
+                        {review.name}
+                      </a>
+                    ) : (
+                      <p className="font-bold text-sm" style={S.white}>{review.name}</p>
+                    )}
+                    <p className="text-xs mt-0.5" style={S.muted}>{review.meta}</p>
+                  </div>
+                  {review.url && (
+                    <a
+                      href={review.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-medium shrink-0 hover:underline"
+                      style={S.brand}
+                    >
+                      عرض المراجعة ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
