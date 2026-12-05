@@ -419,9 +419,9 @@ export function BeautyLanding() {
 
           </div>
 
-          {/* Centered Video Container — Clean Studio Quality */}
-          <div className="my-8 sm:my-10 max-w-[360px] sm:max-w-[420px] md:max-w-[460px] mx-auto reveal">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl" style={{ border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "#121217", boxShadow: "0 25px 60px -15px rgba(0,0,0,0.85)" }}>
+          {/* Centered Video Container — Portrait on Mobile, Landscape on Tablet/Desktop */}
+          <div className="my-8 sm:my-10 max-w-[360px] sm:max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto reveal">
+            <div className="relative aspect-[4/5] sm:aspect-video rounded-3xl overflow-hidden shadow-2xl" style={{ border: "1px solid rgba(255,255,255,0.14)", backgroundColor: "#121217", boxShadow: "0 25px 60px -15px rgba(0,0,0,0.85)" }}>
               <video
                 src="/videos/landing/beauty/beauty-workshop.mp4"
                 poster="/images/landing/beauty/beauty-hero.jpg"
