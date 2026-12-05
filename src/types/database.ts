@@ -4388,6 +4388,9 @@ export type Database = {
           commission_rate: number
           status: string
           visits_count: number
+          bank_account_name: string | null
+          bank_name: string | null
+          bank_account_number: string | null
           created_at: string
         }
         Insert: {
@@ -4399,6 +4402,9 @@ export type Database = {
           commission_rate?: number
           status?: string
           visits_count?: number
+          bank_account_name?: string | null
+          bank_name?: string | null
+          bank_account_number?: string | null
           created_at?: string
         }
         Update: {
@@ -4410,6 +4416,9 @@ export type Database = {
           commission_rate?: number
           status?: string
           visits_count?: number
+          bank_account_name?: string | null
+          bank_name?: string | null
+          bank_account_number?: string | null
           created_at?: string
         }
         Relationships: []

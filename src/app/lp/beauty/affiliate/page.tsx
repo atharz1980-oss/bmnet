@@ -56,6 +56,12 @@ export default function BeautyAffiliatePage() {
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E65A2E]" />
+                <span>
+                  <strong className="text-white">تحويل العمولات مضمون كل يوم أحد من كل أسبوع</strong> مباشرة إلى حسابك البنكي المسجل.
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E65A2E]" />
                 <span>ربط فوري بلوحة تحكم بيت المصوّر لضمان حقك في كل عملية بيع.</span>
               </li>
             </ul>

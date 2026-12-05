@@ -2,13 +2,12 @@
 
 import { headers } from "next/headers";
 
-import { registerAffiliate } from "@/lib/affiliates";
+import { registerAffiliate, type AffiliateFormField } from "@/lib/affiliates";
 import { checkRateLimit, requesterKey } from "@/lib/cms/rate-limit";
-import type { GuestField } from "@/lib/landing/guest-validation";
 
 export interface AffiliateRegisterState {
   error: string | null;
-  fieldErrors?: Partial<Record<GuestField | "preferredCode", string>>;
+  fieldErrors?: Partial<Record<AffiliateFormField, string>>;
   result?: {
     existing: boolean;
     name: string;
@@ -43,6 +42,9 @@ export async function registerBeautyAffiliateAction(
     phone: form.get("phone"),
     email: form.get("email"),
     preferredCode: form.get("preferredCode"),
+    bankAccountName: form.get("bankAccountName"),
+    bankName: form.get("bankName"),
+    bankAccountNumber: form.get("bankAccountNumber"),
   });
 
   if (!res.ok) {

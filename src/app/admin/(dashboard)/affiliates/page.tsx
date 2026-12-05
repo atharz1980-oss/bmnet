@@ -97,6 +97,7 @@ export default async function AffiliatesAdminPage() {
                     "المسوق",
                     "الكود",
                     "الجوال",
+                    "الحساب البنكي",
                     "الزيارات",
                     "المبيعات المكتملة",
                     "إجمالي المبيعات",
@@ -125,6 +126,19 @@ export default async function AffiliatesAdminPage() {
                     </td>
                     <td className="whitespace-nowrap px-4 py-3" dir="ltr">
                       {formatSaudiMobile(a.phone)}
+                    </td>
+                    <td className="min-w-[12rem] px-4 py-3 text-xs">
+                      {a.bankAccountNumber ? (
+                        <div className="space-y-0.5">
+                          <div className="font-semibold text-charcoal-900">{a.bankName ?? "—"}</div>
+                          <div className="text-charcoal-600">{a.bankAccountName ?? "—"}</div>
+                          <div className="font-mono text-charcoal-700" dir="ltr">
+                            {a.bankAccountNumber}
+                          </div>
+                        </div>
+                      ) : (
+                        <span className="text-charcoal-400">غير مسجل</span>
+                      )}
                     </td>
                     <td className="px-4 py-3 tabular-nums">{a.visitsCount}</td>
                     <td className="px-4 py-3 tabular-nums">

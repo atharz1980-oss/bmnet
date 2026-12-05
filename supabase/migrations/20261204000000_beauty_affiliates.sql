@@ -10,8 +10,16 @@ create table if not exists public.affiliates (
   commission_rate numeric(5, 2) not null default 10.00,
   status text not null default 'active' check (status in ('active', 'paused')),
   visits_count integer not null default 0,
+  bank_account_name text,
+  bank_name text,
+  bank_account_number text,
   created_at timestamptz not null default now()
 );
+
+alter table public.affiliates
+  add column if not exists bank_account_name text,
+  add column if not exists bank_name text,
+  add column if not exists bank_account_number text;
 
 create index if not exists affiliates_code_idx on public.affiliates (code);
 create index if not exists affiliates_email_idx on public.affiliates (email);

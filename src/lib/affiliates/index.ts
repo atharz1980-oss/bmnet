@@ -29,6 +29,9 @@ export interface AffiliateRecord {
   commissionRate: number;
   status: "active" | "paused";
   visitsCount: number;
+  bankAccountName: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
   createdAt: string;
 }
 
@@ -82,6 +85,13 @@ function generateFallbackCode(name: string): string {
   return `${base}${suffix}`;
 }
 
+export type AffiliateFormField =
+  | GuestField
+  | "preferredCode"
+  | "bankAccountName"
+  | "bankName"
+  | "bankAccountNumber";
+
 export type RegisterAffiliateResult =
   | {
       ok: true;
@@ -97,7 +107,7 @@ export type RegisterAffiliateResult =
   | {
       ok: false;
       error: string | null;
-      fieldErrors?: Partial<Record<GuestField | "preferredCode", string>>;
+      fieldErrors?: Partial<Record<AffiliateFormField, string>>;
     };
 
 /**
@@ -108,12 +118,40 @@ export async function registerAffiliate(input: {
   phone: unknown;
   email: unknown;
   preferredCode?: unknown;
+  bankAccountName?: unknown;
+  bankName?: unknown;
+  bankAccountNumber?: unknown;
 }): Promise<RegisterAffiliateResult> {
   const parsed = validateGuestContact({
     name: input.name,
     phone: input.phone,
     email: input.email,
   });
+  const fieldErrors: Partial<Record<AffiliateFormField, string>> = parsed.ok
+    ? {}
+    : { ...parsed.errors };
+
+  const bankAccountName =
+    typeof input.bankAccountName === "string" ? input.bankAccountName.trim() : "";
+  const bankName = typeof input.bankName === "string" ? input.bankName.trim() : "";
+  const bankAccountNumber =
+    typeof input.bankAccountNumber === "string"
+      ? input.bankAccountNumber.trim().replace(/\s+/g, " ")
+      : "";
+
+  if (bankAccountName.length < 3) {
+    fieldErrors.bankAccountName = "يرجى كتابة الاسم الثلاثي أو الرباعي كما هو في البنك.";
+  }
+  if (bankName.length < 2) {
+    fieldErrors.bankName = "يرجى كتابة اسم البنك (مثال: بنك الراجحي).";
+  }
+  if (bankAccountNumber.replace(/\s+/g, "").length < 8) {
+    fieldErrors.bankAccountNumber = "يرجى إدخال رقم الحساب البنكي أو الآيبان (IBAN) بشكل صحيح.";
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return { ok: false, error: null, fieldErrors };
+  }
   if (!parsed.ok) {
     return { ok: false, error: null, fieldErrors: parsed.errors };
   }
@@ -147,6 +185,14 @@ export async function registerAffiliate(input: {
       .limit(1)
       .maybeSingle();
     if (existing) {
+      await svc
+        .from("affiliates")
+        .update({
+          bank_account_name: bankAccountName,
+          bank_name: bankName,
+          bank_account_number: bankAccountNumber,
+        })
+        .eq("id", existing.id);
       return {
         ok: true,
         existing: true,
@@ -199,6 +245,9 @@ export async function registerAffiliate(input: {
       code,
       commission_rate: AFFILIATE_DEFAULT_RATE,
       status: "active",
+      bank_account_name: bankAccountName,
+      bank_name: bankName,
+      bank_account_number: bankAccountNumber,
     })
     .select("id, name, code, commission_rate")
     .maybeSingle();
@@ -357,6 +406,9 @@ export async function listAffiliatesWithStats(): Promise<AffiliateWithStats[]> {
       commissionRate: Number(a.commission_rate),
       status: a.status === "paused" ? "paused" : "active",
       visitsCount: a.visits_count ?? 0,
+      bankAccountName: a.bank_account_name ?? null,
+      bankName: a.bank_name ?? null,
+      bankAccountNumber: a.bank_account_number ?? null,
       createdAt: a.created_at,
       link: buildAffiliateLink(a.code),
       totalOrdersCount: oc.total,

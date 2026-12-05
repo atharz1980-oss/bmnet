@@ -91,7 +91,9 @@ export function AffiliateRegisterForm() {
         </a>
 
         <p className="text-center text-xs leading-relaxed text-gray-400">
-          يتم احتساب الزيارات والمبيعات تلقائياً عند دخول العميل من رابطك وإتمام الدفع، وتظهر النتائج مباشرة لدى إدارة بيت المصوّر.
+          يتم احتساب الزيارات والمبيعات تلقائياً عند دخول العميل من رابطك وإتمام الدفع، وتُحوَّل عمولاتك{" "}
+          <span className="font-semibold text-white">يوم الأحد من كل أسبوع</span>{" "}
+          مباشرة إلى حسابك البنكي المسجّل.
         </p>
       </div>
     );
@@ -186,6 +188,78 @@ export function AffiliateRegisterForm() {
         {state.fieldErrors?.preferredCode && (
           <p className="mt-1.5 text-xs text-red-400">{state.fieldErrors.preferredCode}</p>
         )}
+      </div>
+
+      {/* بيانات الحساب البنكي لتحويل العمولات كل يوم أحد */}
+      <div className="space-y-4 rounded-2xl border border-white/10 bg-black/25 p-4">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <p className="text-xs font-bold text-[#E65A2E]">بيانات استلام العمولات البنكية</p>
+          <span className="text-[11px] text-gray-300">التحويل كل يوم أحد أسبوعياً</span>
+        </div>
+
+        <div>
+          <label htmlFor={`${id}-bank-account-name`} className="mb-1.5 block text-xs font-semibold text-gray-200">
+            الاسم الكامل كما هو في البنك *
+          </label>
+          <input
+            id={`${id}-bank-account-name`}
+            name="bankAccountName"
+            type="text"
+            required
+            placeholder="مثال: سارة محمد العتيبي"
+            disabled={pending}
+            className={cn(
+              "w-full rounded-xl border bg-black/40 px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none transition focus:border-[#E65A2E]",
+              state.fieldErrors?.bankAccountName ? "border-red-500" : "border-white/15",
+            )}
+          />
+          {state.fieldErrors?.bankAccountName && (
+            <p className="mt-1.5 text-xs text-red-400">{state.fieldErrors.bankAccountName}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor={`${id}-bank-name`} className="mb-1.5 block text-xs font-semibold text-gray-200">
+            اسم البنك *
+          </label>
+          <input
+            id={`${id}-bank-name`}
+            name="bankName"
+            type="text"
+            required
+            placeholder="بنك الراجحي"
+            disabled={pending}
+            className={cn(
+              "w-full rounded-xl border bg-black/40 px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none transition focus:border-[#E65A2E]",
+              state.fieldErrors?.bankName ? "border-red-500" : "border-white/15",
+            )}
+          />
+          {state.fieldErrors?.bankName && (
+            <p className="mt-1.5 text-xs text-red-400">{state.fieldErrors.bankName}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor={`${id}-bank-account-number`} className="mb-1.5 block text-xs font-semibold text-gray-200">
+            رقم الحساب البنكي / الآيبان (IBAN) *
+          </label>
+          <input
+            id={`${id}-bank-account-number`}
+            name="bankAccountNumber"
+            type="text"
+            dir="ltr"
+            required
+            placeholder="SA00 0000 0000 0000 0000 0000"
+            disabled={pending}
+            className={cn(
+              "w-full rounded-xl border bg-black/40 px-4 py-3 text-left font-mono text-sm text-white placeholder:text-gray-500 outline-none transition focus:border-[#E65A2E]",
+              state.fieldErrors?.bankAccountNumber ? "border-red-500" : "border-white/15",
+            )}
+          />
+          {state.fieldErrors?.bankAccountNumber && (
+            <p className="mt-1.5 text-xs text-red-400">{state.fieldErrors.bankAccountNumber}</p>
+          )}
+        </div>
       </div>
 
       {/* حقل الفخ */}
