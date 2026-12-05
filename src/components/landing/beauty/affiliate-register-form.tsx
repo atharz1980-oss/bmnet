@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useId, useState } from "react";
-import { Check, Copy, Loader2, Share2, Sparkles } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2, Share2, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { BEAUTY_PRICING } from "@/data/landing/beauty";
@@ -30,7 +30,7 @@ export function AffiliateRegisterForm() {
   };
 
   if (state.result) {
-    const { existing, name, code, commissionRate, link } = state.result;
+    const { existing, name, code, commissionRate, link, dashboardUrl } = state.result;
     const whatsappShare = `https://wa.me/?text=${encodeURIComponent(
       `أرشح لك ورشة البيوتي بحلّتها الجديدة في جدة مع أحمد زغلول — تفاصيل الورشة والحجز من هنا:\n${link}`,
     )}`;
@@ -88,6 +88,14 @@ export function AffiliateRegisterForm() {
         >
           <Share2 className="h-4 w-4 text-[#E65A2E]" />
           مشاركة الرابط عبر واتساب
+        </a>
+
+        <a
+          href={dashboardUrl}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-sm font-bold text-[#0A0A0C] transition hover:bg-gray-100"
+        >
+          <ExternalLink className="h-4 w-4 text-[#E65A2E]" />
+          افتح لوحة تحكم المسوّق لمتابعة أرباحك
         </a>
 
         <p className="text-center text-xs leading-relaxed text-gray-400">

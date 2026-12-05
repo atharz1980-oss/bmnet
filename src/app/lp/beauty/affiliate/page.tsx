@@ -71,7 +71,11 @@ export default function BeautyAffiliatePage() {
           <div className="rounded-3xl border border-white/10 bg-[#121216] p-6 shadow-xl sm:p-8 lg:col-span-7">
             <h2 className="mb-1 text-lg font-bold text-white">إنشاء رابط مسوّق جديد</h2>
             <p className="mb-6 text-xs text-gray-400">
-              إذا كنت مسجلاً مسبقاً، أدخل نفس بريدك أو جوالك لاسترجاع رابطك الحالي.
+              إذا كنت مسجلاً مسبقاً، أدخل نفس بريدك أو جوالك لاسترجاع رابطك الحالي، أو{" "}
+              <Link href={`${BEAUTY_PATH}/affiliate/dashboard`} className="font-semibold text-[#E65A2E] hover:underline">
+                افتح لوحة متابعة أرباحك مباشرة
+              </Link>
+              .
             </p>
             <AffiliateRegisterForm />
           </div>

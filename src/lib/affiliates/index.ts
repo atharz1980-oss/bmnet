@@ -9,7 +9,7 @@ import "server-only";
  * - استعلامات وتحديثات لوحة التحكم (/admin/affiliates)
  */
 
-import { randomBytes } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 import { BEAUTY_PATH } from "@/data/landing/beauty";
 import { siteConfig } from "@/data/site";
@@ -74,6 +74,40 @@ export function buildAffiliateLink(code: string): string {
   return url.toString();
 }
 
+function dashboardSecret(): string {
+  const secret = process.env.SUPABASE_SECRET_KEY;
+  if (!secret) throw new Error("SUPABASE_SECRET_KEY missing");
+  return secret;
+}
+
+export function createAffiliateDashboardToken(affiliateId: string): string {
+  const sig = createHmac("sha256", dashboardSecret())
+    .update(`affiliate-dash:${affiliateId}`)
+    .digest("base64url")
+    .slice(0, 24);
+  return `${affiliateId}.${sig}`;
+}
+
+export function verifyAffiliateDashboardToken(token: string): string | null {
+  const parts = token.split(".");
+  if (parts.length !== 2) return null;
+  const [affiliateId, sig] = parts;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(affiliateId)) {
+    return null;
+  }
+  const expected = createAffiliateDashboardToken(affiliateId).split(".")[1];
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  return affiliateId;
+}
+
+export function buildAffiliateDashboardUrl(affiliateId: string): string {
+  const url = new URL(`${BEAUTY_PATH}/affiliate/dashboard`, siteConfig.url);
+  url.searchParams.set("t", createAffiliateDashboardToken(affiliateId));
+  return url.toString();
+}
+
 function generateFallbackCode(name: string): string {
   const ascii = name
     .trim()
@@ -102,6 +136,7 @@ export type RegisterAffiliateResult =
         code: string;
         commissionRate: number;
         link: string;
+        dashboardUrl: string;
       };
     }
   | {
@@ -202,6 +237,7 @@ export async function registerAffiliate(input: {
           code: existing.code,
           commissionRate: Number(existing.commission_rate),
           link: buildAffiliateLink(existing.code),
+          dashboardUrl: buildAffiliateDashboardUrl(existing.id),
         },
       };
     }
@@ -265,6 +301,7 @@ export async function registerAffiliate(input: {
       code: created.code,
       commissionRate: Number(created.commission_rate),
       link: buildAffiliateLink(created.code),
+      dashboardUrl: buildAffiliateDashboardUrl(created.id),
     },
   };
 }
@@ -495,4 +532,126 @@ export async function setAffiliateStatus(
   return (data ?? []).length === 1
     ? { ok: true }
     : { ok: false, error: "تعذر تحديث حالة المسوق." };
+}
+
+export interface MarketerDashboardData {
+  id: string;
+  name: string;
+  code: string;
+  link: string;
+  dashboardUrl: string;
+  commissionRate: number;
+  status: "active" | "paused";
+  visitsCount: number;
+  paidOrdersCount: number;
+  pendingCommissionHalalas: number;
+  paidCommissionHalalas: number;
+  bankAccountName: string | null;
+  bankName: string | null;
+  bankAccountNumber: string | null;
+  commissions: Array<{
+    id: string;
+    orderAmountHalalas: number;
+    commissionRate: number;
+    commissionAmountHalalas: number;
+    status: "pending" | "paid" | "cancelled";
+    paidAt: string | null;
+    createdAt: string;
+  }>;
+}
+
+export async function loadMarketerDashboardByToken(
+  token: string,
+): Promise<MarketerDashboardData | null> {
+  const affiliateId = verifyAffiliateDashboardToken(token);
+  if (!affiliateId) return null;
+
+  const svc = getServiceSupabase();
+  const [{ data: affiliate }, { data: commissions }] = await Promise.all([
+    svc.from("affiliates").select("*").eq("id", affiliateId).maybeSingle(),
+    svc
+      .from("affiliate_commissions")
+      .select("id, order_amount, commission_rate, commission_amount, status, paid_at, created_at")
+      .eq("affiliate_id", affiliateId)
+      .order("created_at", { ascending: false })
+      .limit(200),
+  ]);
+
+  if (!affiliate) return null;
+
+  const rows = commissions ?? [];
+  let paidOrdersCount = 0;
+  let pendingCommissionHalalas = 0;
+  let paidCommissionHalalas = 0;
+
+  for (const c of rows) {
+    if (c.status === "cancelled") continue;
+    paidOrdersCount += 1;
+    if (c.status === "paid") paidCommissionHalalas += c.commission_amount;
+    else pendingCommissionHalalas += c.commission_amount;
+  }
+
+  return {
+    id: affiliate.id,
+    name: affiliate.name,
+    code: affiliate.code,
+    link: buildAffiliateLink(affiliate.code),
+    dashboardUrl: buildAffiliateDashboardUrl(affiliate.id),
+    commissionRate: Number(affiliate.commission_rate),
+    status: affiliate.status === "paused" ? "paused" : "active",
+    visitsCount: affiliate.visits_count ?? 0,
+    paidOrdersCount,
+    pendingCommissionHalalas,
+    paidCommissionHalalas,
+    bankAccountName: affiliate.bank_account_name ?? null,
+    bankName: affiliate.bank_name ?? null,
+    bankAccountNumber: affiliate.bank_account_number ?? null,
+    commissions: rows.map((c) => ({
+      id: c.id,
+      orderAmountHalalas: c.order_amount,
+      commissionRate: Number(c.commission_rate),
+      commissionAmountHalalas: c.commission_amount,
+      status: c.status === "paid" ? "paid" : c.status === "cancelled" ? "cancelled" : "pending",
+      paidAt: c.paid_at,
+      createdAt: c.created_at,
+    })),
+  };
+}
+
+function phoneDigitsTail(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  return digits.length >= 9 ? digits.slice(-9) : digits;
+}
+
+export async function findMarketerDashboardTokenByCredentials(
+  codeRaw: unknown,
+  contactRaw: unknown,
+): Promise<{ ok: true; token: string } | { ok: false; error: string }> {
+  const code = normalizeAffiliateCode(codeRaw);
+  const contact = typeof contactRaw === "string" ? contactRaw.trim() : "";
+  if (!code || !contact) {
+    return { ok: false, error: "يرجى إدخال كود الإحالة والبريد الإلكتروني أو رقم الجوال." };
+  }
+
+  const { data: affiliate } = await getServiceSupabase()
+    .from("affiliates")
+    .select("id, email, phone")
+    .eq("code", code)
+    .maybeSingle();
+
+  if (!affiliate) {
+    return { ok: false, error: "لم نجد مسوّقاً بهذه البيانات. تأكد من كود الإحالة والبريد أو الجوال." };
+  }
+
+  const normalizedEmail = contact.toLowerCase();
+  const emailMatches = affiliate.email.toLowerCase() === normalizedEmail;
+  const inputTail = phoneDigitsTail(contact);
+  const storedTail = phoneDigitsTail(affiliate.phone);
+  const phoneMatches = inputTail.length >= 9 && inputTail === storedTail;
+
+  if (!emailMatches && !phoneMatches) {
+    return { ok: false, error: "لم نجد مسوّقاً بهذه البيانات. تأكد من كود الإحالة والبريد أو الجوال." };
+  }
+
+  return { ok: true, token: createAffiliateDashboardToken(affiliate.id) };
 }

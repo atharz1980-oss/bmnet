@@ -14,6 +14,7 @@ export interface AffiliateRegisterState {
     code: string;
     commissionRate: number;
     link: string;
+    dashboardUrl: string;
   };
 }
 
@@ -59,6 +60,7 @@ export async function registerBeautyAffiliateAction(
       code: res.affiliate.code,
       commissionRate: res.affiliate.commissionRate,
       link: res.affiliate.link,
+      dashboardUrl: res.affiliate.dashboardUrl,
     },
   };
 }
