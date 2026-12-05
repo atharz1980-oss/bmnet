@@ -2307,6 +2307,8 @@ export type Database = {
       workshop_orders: {
         Row: {
           admin_note: string
+          affiliate_code: string | null
+          affiliate_id: string | null
           balance_link_created_at: string | null
           balance_token_hash: string | null
           cancelled_at: string | null
@@ -2337,6 +2339,8 @@ export type Database = {
         }
         Insert: {
           admin_note?: string
+          affiliate_code?: string | null
+          affiliate_id?: string | null
           balance_link_created_at?: string | null
           balance_token_hash?: string | null
           cancelled_at?: string | null
@@ -2367,6 +2371,8 @@ export type Database = {
         }
         Update: {
           admin_note?: string
+          affiliate_code?: string | null
+          affiliate_id?: string | null
           balance_link_created_at?: string | null
           balance_token_hash?: string | null
           cancelled_at?: string | null
