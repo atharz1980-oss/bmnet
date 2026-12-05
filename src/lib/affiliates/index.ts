@@ -655,3 +655,59 @@ export async function findMarketerDashboardTokenByCredentials(
 
   return { ok: true, token: createAffiliateDashboardToken(affiliate.id) };
 }
+
+export async function updateMarketerBankDetails(input: {
+  token: unknown;
+  bankAccountName: unknown;
+  bankName: unknown;
+  bankAccountNumber: unknown;
+}): Promise<
+  | { ok: true }
+  | {
+      ok: false;
+      error: string | null;
+      fieldErrors?: Partial<Record<"bankAccountName" | "bankName" | "bankAccountNumber", string>>;
+    }
+> {
+  const token = typeof input.token === "string" ? input.token : "";
+  const affiliateId = verifyAffiliateDashboardToken(token);
+  if (!affiliateId) {
+    return { ok: false, error: "جلسة غير صالحة. أعد فتح لوحة التحكم." };
+  }
+
+  const bankAccountName =
+    typeof input.bankAccountName === "string" ? input.bankAccountName.trim() : "";
+  const bankName = typeof input.bankName === "string" ? input.bankName.trim() : "";
+  const bankAccountNumber =
+    typeof input.bankAccountNumber === "string"
+      ? input.bankAccountNumber.trim().replace(/\s+/g, " ")
+      : "";
+
+  const fieldErrors: Partial<Record<"bankAccountName" | "bankName" | "bankAccountNumber", string>> = {};
+  if (bankAccountName.length < 3) {
+    fieldErrors.bankAccountName = "يرجى كتابة الاسم الثلاثي أو الرباعي كما هو في البنك.";
+  }
+  if (bankName.length < 2) {
+    fieldErrors.bankName = "يرجى كتابة اسم البنك (مثال: بنك الراجحي).";
+  }
+  if (bankAccountNumber.replace(/\s+/g, "").length < 8) {
+    fieldErrors.bankAccountNumber = "يرجى إدخال رقم الحساب البنكي أو الآيبان بشكل صحيح.";
+  }
+  if (Object.keys(fieldErrors).length > 0) {
+    return { ok: false, error: null, fieldErrors };
+  }
+
+  const { data } = await getServiceSupabase()
+    .from("affiliates")
+    .update({
+      bank_account_name: bankAccountName,
+      bank_name: bankName,
+      bank_account_number: bankAccountNumber,
+    })
+    .eq("id", affiliateId)
+    .select("id");
+
+  return (data ?? []).length === 1
+    ? { ok: true }
+    : { ok: false, error: "تعذر حفظ البيانات البنكية. حاول مرة أخرى." };
+}

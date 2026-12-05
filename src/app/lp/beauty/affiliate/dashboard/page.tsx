@@ -5,6 +5,7 @@ import { ArrowRight, CalendarClock, Landmark, Share2, TrendingUp } from "lucide-
 import { Logo } from "@/components/brand/logo";
 import {
   CopyValueButton,
+  MarketerBankSection,
   MarketerLoginForm,
 } from "@/components/landing/beauty/marketer-dashboard-client";
 import { BEAUTY_PATH } from "@/data/landing/beauty";
@@ -157,32 +158,12 @@ export default async function MarketerDashboardPage({
                   <Landmark className="h-4 w-4 text-[#E65A2E]" />
                   <h2>الحساب البنكي المسجّل للتحويل</h2>
                 </div>
-                {data.bankAccountNumber ? (
-                  <dl className="space-y-2 text-xs">
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-gray-400">البنك:</dt>
-                      <dd className="font-semibold text-white">{data.bankName ?? "—"}</dd>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-gray-400">الاسم:</dt>
-                      <dd className="font-semibold text-white">{data.bankAccountName ?? "—"}</dd>
-                    </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-gray-400">الحساب / الآيبان:</dt>
-                      <dd dir="ltr" className="font-mono text-gray-200">
-                        {data.bankAccountNumber}
-                      </dd>
-                    </div>
-                  </dl>
-                ) : (
-                  <p className="text-xs leading-relaxed text-gray-400">
-                    لم تُضف بياناتك البنكية بعد. يمكنك إضافتها عبر إعادة التسجيل بنفس بريدك أو جوالك في{" "}
-                    <Link href={`${BEAUTY_PATH}/affiliate`} className="text-[#E65A2E] underline">
-                      نموذج المسوّق
-                    </Link>
-                    .
-                  </p>
-                )}
+                <MarketerBankSection
+                  token={token ?? ""}
+                  bankAccountName={data.bankAccountName}
+                  bankName={data.bankName}
+                  bankAccountNumber={data.bankAccountNumber}
+                />
               </div>
             </div>
 
