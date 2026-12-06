@@ -49,17 +49,10 @@ import {
 type EditorTab = "sections" | HomepageSectionId;
 
 const TAB_META: Array<{ value: EditorTab; label: string }> = [
-  { value: "sections", label: "ترتيب الأقسام" },
-  { value: "hero", label: "Hero" },
-  { value: "statistics", label: "الإحصائيات" },
-  { value: "upcoming-course", label: "الدورة القادمة" },
-  { value: "course-categories", label: "فئات الدورات" },
-  { value: "featured-courses", label: "المميزة" },
-  { value: "why-us", label: "لماذا نحن" },
-  { value: "accreditations", label: "الاعتمادات" },
-  { value: "partners", label: "الشركاء" },
-  { value: "testimonials", label: "التقييمات" },
-  { value: "cta", label: "CTA" },
+  { value: "hero", label: "الهيرو (Hero)" },
+  { value: "statistics", label: "إنجازاتنا بالأرقام" },
+  { value: "partners", label: "شركاء النجاح" },
+  { value: "testimonials", label: "آراء متدربينا" },
 ];
 
 export function HomepageEditor() {
@@ -67,7 +60,7 @@ export function HomepageEditor() {
   const { updateHomepage } = useAdminActions();
   const { toast } = useToast();
 
-  const [tab, setTab] = useState<EditorTab>("sections");
+  const [tab, setTab] = useState<EditorTab>("hero");
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState<HomepageContent | null>(() =>
     hydrated ? structuredClone(data.homepage) : null,
@@ -196,7 +189,7 @@ export function HomepageEditor() {
         eyebrow="المحتوى"
         index="02"
         title="الصفحة الرئيسية"
-        description="تحكم كامل بأقسام الصفحة الرئيسية من مكان واحد — الترتيب والتظليل والمحتوى، والمعاينة داخل لوحة التحكم."
+        description="تحرير الأقسام المتزامنة مع الصفحة الرئيسية الحالية: الهيرو، إنجازاتنا بالأرقام، شركاء النجاح، وآراء متدربينا."
       >
         <Button asChild variant="outline" size="sm">
           <Link href="/admin/preview/home">

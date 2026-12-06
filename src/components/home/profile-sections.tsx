@@ -274,8 +274,6 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
     content?.image && content.image !== "/images/hero.jpg"
       ? content.image
       : "/images/hero-profile.jpg";
-  const arTitle = content?.title?.trim();
-  const arSubtitle = content?.description?.trim();
   const arPrimaryCta = content?.primaryCta?.text?.trim() || "تعرّف على خدماتنا";
   const arSecondaryCta = content?.secondaryCta?.text?.trim() || "فرص الشراكة";
 
@@ -333,8 +331,6 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
                   </span>{" "}
                   in the Kingdom of Saudi Arabia
                 </>
-              ) : arTitle ? (
-                arTitle
               ) : (
                 <>
                   نصنع{" "}
@@ -347,8 +343,7 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-6 sm:text-lg">
               {isEn
                 ? "Bayt Al Mosawer — the first specialized place for photography and videography education in Saudi Arabia. A certified training partner for global brands and a platform empowering Saudi talent within Vision 2030."
-                : (arSubtitle ||
-                  "بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب السعودية ضمن رؤية 2030.")}
+                : "بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب السعودية ضمن رؤية 2030."}
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
