@@ -175,20 +175,35 @@ const WORKSHOP_GALLERY = [
   {
     src: "/images/workshops/workshop-1.jpg",
     alt: "ورشة تصوير البيوتي والإضاءة الزرقاء داخل استوديو بيت المصور",
+    altEn: "Beauty photography and blue lighting workshop inside Bayt Al Mosawer studio",
   },
   {
     src: "/images/workshops/workshop-2.jpg",
     alt: "تدريب عملي على التصوير في الاستوديو الأبيض (السايكلوراما)",
+    altEn: "Hands-on photography training in the white cyclorama studio",
   },
   {
     src: "/images/workshops/workshop-3.jpg",
     alt: "مجموعة متدربين يطبقون تصوير البورتريه والإضاءة في الورشة",
+    altEn: "Trainees practicing portrait photography and lighting during a workshop",
   },
   {
     src: "/images/workshops/workshop-4.jpg",
     alt: "ورشة الإضاءة الإبداعية بأنابيب RGB داخل الاستوديو",
+    altEn: "Creative RGB tube lighting workshop inside the studio",
   },
 ];
+
+const EN_STAT_LABELS: Record<string, string> = {
+  "متدرب ومتدربة": "Trainees",
+  "متدرب": "Trainees",
+  "دورة تدريبية": "Training courses",
+  "ورشة وبرنامج تدريبي": "Workshops & programs",
+  "سنوات خبرة": "Years of experience",
+  "سنوات في الصناعة": "Years in the industry",
+  "شريك نجاح": "Success partners",
+  "تقييم إيجابي": "Positive reviews",
+};
 
 const IMPACT_STATS = [
   { value: "+5,000", labelAr: "متدرب ومتدربة", labelEn: "Trainees" },
@@ -279,6 +294,13 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
   const arSubtitle = content?.description?.trim();
   const arPrimaryCta = content?.primaryCta?.text?.trim() || "تعرّف على خدماتنا";
   const arSecondaryCta = content?.secondaryCta?.text?.trim() || "فرص الشراكة";
+  const primaryHref = isEn ? "#services" : (content?.primaryCta?.url || "#services");
+  const rawSecondaryUrl = content?.secondaryCta?.url?.trim();
+  const secondaryHref = isEn
+    ? "/about"
+    : arSecondaryCta.includes("تواصل") && (!rawSecondaryUrl || rawSecondaryUrl === "/courses" || rawSecondaryUrl === primaryHref)
+      ? "/contact"
+      : (rawSecondaryUrl || "/about");
 
   const renderArabicTitle = (titleText?: string) => {
     const text = titleText || "نصنع مصوّري الجيل القادم في المملكة العربية السعودية";
@@ -357,7 +379,7 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
                 size="lg"
                 className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
               >
-                <a href={isEn ? "#services" : (content?.primaryCta?.url || "#services")}>
+                <a href={primaryHref}>
                   {isEn ? "Explore our services" : arPrimaryCta}
                   {isEn ? (
                     <ArrowRight aria-hidden="true" className="ms-2 h-4 w-4" />
@@ -372,7 +394,7 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
                 variant="outline"
                 className="h-12 w-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white sm:w-auto"
               >
-                <Link href={isEn ? "/about" : (content?.secondaryCta?.url || "/about")}>
+                <Link href={secondaryHref}>
                   {isEn ? "Partnership opportunities" : arSecondaryCta}
                 </Link>
               </Button>
@@ -706,14 +728,14 @@ export function ServicesAndCorporateSection({
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 grid gap-3.5 sm:mt-8 sm:gap-4 md:grid-cols-2">
+          <form onSubmit={handleSubmit} className="mt-6 grid gap-3.5 sm:mt-8 sm:gap-4 md:grid-cols-3">
             <Input
               required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder={isEn ? "Company name" : "اسم الشركة"}
               aria-label={isEn ? "Company name" : "اسم الشركة"}
-              className="h-12 border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70"
+              className="h-12 border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85"
             />
             <Input
               required
@@ -721,7 +743,7 @@ export function ServicesAndCorporateSection({
               onChange={(e) => setContactPerson(e.target.value)}
               placeholder={isEn ? "Contact person" : "اسم مسؤول التواصل"}
               aria-label={isEn ? "Contact person" : "اسم مسؤول التواصل"}
-              className="h-12 border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70"
+              className="h-12 border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85"
             />
             <Input
               required
@@ -733,11 +755,10 @@ export function ServicesAndCorporateSection({
               aria-label={isEn ? "Phone number" : "رقم الجوال"}
               className={
                 isEn
-                  ? "h-12 border-white/15 bg-white/5 text-left text-white placeholder:text-[var(--bm-gray-200)]/70"
-                  : "h-12 border-white/15 bg-white/5 text-right text-white placeholder:text-[var(--bm-gray-200)]/70"
+                  ? "h-12 border-white/15 bg-white/[0.07] text-left text-white placeholder:text-[var(--bm-gray-200)]/85"
+                  : "h-12 border-white/15 bg-white/[0.07] text-right text-white placeholder:text-[var(--bm-gray-200)]/85"
               }
             />
-            <div className="hidden md:block" aria-hidden="true" />
             <Textarea
               required
               rows={3}
@@ -749,12 +770,12 @@ export function ServicesAndCorporateSection({
                   : "الخدمة المطلوبة (مثال: تدريب مصوري الشركة)"
               }
               aria-label={isEn ? "Requested service" : "الخدمة المطلوبة"}
-              className="border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70 md:col-span-2"
+              className="border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85 md:col-span-3"
             />
             <Button
               type="submit"
               size="lg"
-              className="h-12 bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] md:col-span-2"
+              className="h-12 bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] md:col-span-3"
             >
               <Send aria-hidden="true" className="me-2 h-4 w-4" />
               {isEn ? "Send via WhatsApp" : "إرسال عبر واتساب"}
@@ -797,7 +818,7 @@ export function WorkshopGallerySection() {
             >
               <Image
                 src={photo.src}
-                alt={photo.alt}
+                alt={isEn ? photo.altEn : photo.alt}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
                 className="object-cover object-center transition-transform duration-300 hover:scale-105"
@@ -823,10 +844,10 @@ export function AchievementsSection({
   const { isEn } = usePublicLocale();
 
   const resolvedStats =
-    !isEn && stats && stats.length > 0
+    stats && stats.length > 0
       ? stats.map((s) => ({
           value: s.suffix === "%" ? `${s.value}%` : `${s.suffix ?? ""}${s.value}`,
-          label: s.label,
+          label: isEn ? (EN_STAT_LABELS[s.label.trim()] ?? s.label) : s.label,
         }))
       : IMPACT_STATS.map((s) => ({
           value: s.value,
@@ -846,9 +867,14 @@ export function AchievementsSection({
           logo: p.logo,
         }));
 
+  const cmsTestimonials =
+    testimonials?.items.filter(
+      (t) => t.name.trim() !== "" && t.name.trim() !== "مراجعة الإطلاق" && t.text.trim() !== "",
+    ) ?? [];
+
   const resolvedTestimonials =
-    !isEn && testimonials && testimonials.items.length > 0
-      ? testimonials.items.map((t) => ({
+    !isEn && cmsTestimonials.length > 0
+      ? cmsTestimonials.map((t) => ({
           initial: t.name.trim().charAt(0) || "م",
           name: t.name,
           role: t.role,
@@ -925,7 +951,7 @@ export function AchievementsSection({
               >
                 <div
                   data-partner-logo="true"
-                  className="relative flex aspect-[5/3] items-center justify-center bg-white p-4 sm:p-6"
+                  className="relative flex aspect-[5/3] items-center justify-center bg-[#f4f4f6] p-4 sm:p-6"
                 >
                   <Image
                     src={partner.logo}
@@ -953,7 +979,11 @@ export function AchievementsSection({
               : (testimonials?.title?.trim() || "آراء متدربينا")}
           </h3>
 
-          <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
+          <div
+            className={`mt-6 grid gap-4 sm:mt-8 sm:gap-5 ${
+              resolvedTestimonials.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+            }`}
+          >
             {resolvedTestimonials.map((item) => (
               <div
                 key={item.name}

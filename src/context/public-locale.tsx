@@ -16,10 +16,18 @@ function readStoredLocale(): PublicLocale {
   }
 }
 
+const DEFAULT_TITLE_AR = "بيت المصور | مركز التدريب على التصوير وصناعة المحتوى – جدة";
+const DEFAULT_TITLE_EN = "Bayt Al Mosawer | Photography & Content Creation Training Center – Jeddah";
+
 function applyDocumentLocale(locale: PublicLocale) {
   if (typeof document === "undefined") return;
   document.documentElement.lang = locale;
   document.documentElement.dir = locale === "en" ? "ltr" : "rtl";
+  if (locale === "en" && document.title === DEFAULT_TITLE_AR) {
+    document.title = DEFAULT_TITLE_EN;
+  } else if (locale === "ar" && document.title === DEFAULT_TITLE_EN) {
+    document.title = DEFAULT_TITLE_AR;
+  }
 }
 
 /**

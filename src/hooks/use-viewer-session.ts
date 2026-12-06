@@ -13,14 +13,29 @@
 import { useEffect, useState } from "react";
 
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { hasSupabaseSessionCookie } from "@/lib/supabase/session-cookie";
 
 export type ViewerSession = "guest" | "signed-in";
+
+function browserHasSessionCookie(): boolean {
+  if (typeof document === "undefined") return false;
+  const names = document.cookie
+    .split(";")
+    .map((part) => part.trim().split("=")[0])
+    .filter(Boolean);
+  return hasSupabaseSessionCookie(names);
+}
 
 export function useViewerSession(): ViewerSession {
   /* يبدأ زائرًا ليطابق ما رسمه الخادم — فلا اختلاف إرطاب. */
   const [session, setSession] = useState<ViewerSession>("guest");
 
   useEffect(() => {
+    if (!browserHasSessionCookie()) {
+      setSession("guest");
+      return;
+    }
+
     let active = true;
     let unsubscribe: (() => void) | undefined;
 

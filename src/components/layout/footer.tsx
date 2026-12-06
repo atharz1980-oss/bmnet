@@ -41,7 +41,7 @@ export function Footer() {
   const logoSrc = settings?.logo ?? images.logo;
   const quickLinks = (
     footer?.quickLinks ?? navLinks.map((l) => ({ label: l.label, href: l.href }))
-  ).filter((link) => link.href !== "/spaces" && link.href !== "/rentals");
+  ).filter((link) => link.href !== "/spaces" && link.href !== "/rentals" && link.href !== "/paths");
   const legalLinksNav = footer?.legalLinks ?? policyLinks;
   const socialItems = footer?.socialLinks ?? staticSocialLinks;
   const aboutText = isEn
@@ -55,7 +55,10 @@ export function Footer() {
   const phoneDisplay = settings?.phoneDisplay ?? siteConfig.phoneDisplay;
   const whatsappHref = settings?.whatsappHref ?? siteConfig.whatsappLink;
   const email = settings?.email ?? siteConfig.email;
-  const address = settings?.address ?? siteConfig.address;
+  const rawAddress = settings?.address ?? siteConfig.address;
+  const address = isEn && /[\u0600-\u06FF]/.test(rawAddress)
+    ? "Jeddah – Al-Faisaliyah District, Al-Sitteen St."
+    : rawAddress;
   const channels = settings?.channels;
 
   return (
@@ -73,13 +76,13 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)]"
-              aria-label={`${siteNameAr} – الصفحة الرئيسية`}
+              aria-label={isEn ? `${siteNameEn} – Home` : `${siteNameAr} – الصفحة الرئيسية`}
             >
               <Logo
                 variant="master"
                 mode="light-on-dark"
                 height={44}
-                alt={`${siteNameAr} — الصفحة الرئيسية`}
+                alt={isEn ? `${siteNameEn} — Home` : `${siteNameAr} — الصفحة الرئيسية`}
               />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed">{aboutText}</p>
@@ -93,7 +96,7 @@ export function Footer() {
           </div>
 
           {/* روابط سريعة */}
-          <nav aria-label="روابط سريعة" className="lg:col-span-2">
+          <nav aria-label={isEn ? "Quick Links" : "روابط سريعة"} className="lg:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">
               {isEn ? "Quick Links" : "روابط سريعة"}
             </h2>
@@ -189,7 +192,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-3 py-5 text-xs text-[var(--bm-gray-200)] sm:flex-row">
           <p>{copyright}</p>
-          <p className="font-latin">{siteNameEn} · {city}</p>
+          <p className="font-latin">{siteNameEn} · {isEn ? "Jeddah" : city}</p>
         </Container>
       </div>
     </footer>

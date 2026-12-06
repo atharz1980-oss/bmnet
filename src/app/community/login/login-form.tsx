@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { communityLoginAction } from "@/app/community/actions/auth";
+import { GoogleSignInButton } from "@/components/auth/google-signin-button";
 import { communitySignupHref } from "@/lib/community/auth-links";
 import { RECOVERY_REQUEST_PATH } from "@/lib/auth/recovery";
 
@@ -40,6 +41,7 @@ export function CommunityLoginForm({ next }: { next: string | null }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border bg-card p-6" noValidate>
+      <GoogleSignInButton next={next} />
       <div className="space-y-1.5">
         <Label htmlFor="login-email">البريد الإلكتروني</Label>
         <Input id="login-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}

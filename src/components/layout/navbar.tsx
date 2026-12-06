@@ -137,7 +137,7 @@ export function Navbar() {
           <Link
             href="/"
             className="flex shrink-0 items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)]"
-            aria-label={`${siteNameAr} – الصفحة الرئيسية`}
+            aria-label={isEn ? `${siteNameEn} – Home` : `${siteNameAr} – الصفحة الرئيسية`}
           >
             {/* الشعار الأفقي الكامل لسطح المكتب والأجهزة اللوحية (>= 640px) */}
             <Logo
@@ -158,7 +158,7 @@ export function Navbar() {
           </Link>
 
           {/* قائمة سطح المكتب */}
-          <nav aria-label="التنقل الرئيسي" className="hidden lg:block">
+          <nav aria-label={isEn ? "Main navigation" : "التنقل الرئيسي"} className="hidden lg:block">
             <ul className="flex items-center gap-0.5">
               {navLinks.map((link) =>
                 link.children ? (
@@ -177,7 +177,7 @@ export function Navbar() {
                       <Link
                         href={link.href}
                         className={cn(
-                          "relative rounded-md px-3 py-2 text-[15px] font-medium transition-colors",
+                          "relative whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
                           isActive(link.href) ? linkActive : linkIdle
                         )}
                         aria-haspopup="true"
@@ -242,7 +242,7 @@ export function Navbar() {
                     <Link
                       href={link.href}
                       className={cn(
-                        "relative rounded-md px-3 py-2 text-[15px] font-medium transition-colors",
+                        "relative whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-medium transition-colors xl:px-3",
                         isActive(link.href) ? linkActive : linkIdle
                       )}
                       aria-current={isActive(link.href) ? "page" : undefined}
@@ -294,7 +294,15 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              aria-label={mobileOpen ? "إغلاق القائمة" : "فتح القائمة"}
+              aria-label={
+                mobileOpen
+                  ? isEn
+                    ? "Close menu"
+                    : "إغلاق القائمة"
+                  : isEn
+                    ? "Open menu"
+                    : "فتح القائمة"
+              }
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -317,7 +325,7 @@ export function Navbar() {
       >
         {/* القائمة تصل إلى bottom-0، فآخر عنصر فيها يقع خلف شريط الهاتف المنزلق. */}
         <Container className="pb-[calc(2.5rem+env(safe-area-inset-bottom))] pt-4">
-          <nav aria-label="قائمة الجوال">
+          <nav aria-label={isEn ? "Mobile navigation" : "قائمة الجوال"}>
             <ul className="divide-y divide-white/10">
               {navLinks.map((link) =>
                 link.children ? (
@@ -409,7 +417,7 @@ export function Navbar() {
               <Button asChild size="lg" variant="outline" className="w-full gap-2 border-white/20 bg-transparent text-[var(--bm-white)] hover:bg-white/10 hover:text-[var(--bm-white)] focus-visible:ring-2 focus-visible:ring-[var(--bm-white)]">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="h-4 w-4" />
-                  تواصل عبر واتساب
+                  {isEn ? "Chat on WhatsApp" : "تواصل عبر واتساب"}
                 </a>
               </Button>
             )}

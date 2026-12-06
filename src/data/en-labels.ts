@@ -2,6 +2,7 @@ const EN_NAV_LABELS: Record<string, string> = {
   "/": "Home",
   "/about": "About",
   "/courses": "Courses",
+  "/paths": "Learning Paths",
   "/blog": "Blog",
   "/community": "Community",
   "/contact": "Contact",

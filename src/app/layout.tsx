@@ -93,11 +93,36 @@ export default async function RootLayout({
      أي فشل يُرجع null وتُعرض بيانات Phase 1 الثابتة — لا انهيار أبداً */
   const initialView = await loadPublicView();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: siteConfig.nameAr,
+    alternateName: siteConfig.nameEn,
+    url: siteConfig.url,
+    description: siteConfig.description,
+    email: siteConfig.email,
+    telephone: initialView?.settings?.phone ?? siteConfig.phone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: initialView?.settings?.address ?? siteConfig.address,
+      addressLocality: "Jeddah",
+      addressCountry: "SA",
+    },
+    sameAs: [
+      "https://instagram.com/baytalmosawer",
+      "https://tiktok.com/@baytalmosawer",
+    ],
+  };
+
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body
         className={`${ibmPlexArabic.variable} ${inter.variable} font-sans antialiased bg-background text-foreground flex min-h-screen flex-col`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {/* رابط تخطّي إلى المحتوى لمستخدمي لوحة المفاتيح */}
         <a
           href="#main-content"

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { communitySignupAction } from "@/app/community/actions/auth";
+import { GoogleSignInButton } from "@/components/auth/google-signin-button";
 import { communityLoginHref } from "@/lib/community/auth-links";
 
 export function CommunitySignupForm({ next }: { next: string | null }) {
@@ -58,6 +59,7 @@ export function CommunitySignupForm({ next }: { next: string | null }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border bg-card p-6" noValidate>
+      <GoogleSignInButton next={next} />
       <div className="space-y-1.5">
         <Label htmlFor="signup-email">البريد الإلكتروني</Label>
         <Input id="signup-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
