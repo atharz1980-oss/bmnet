@@ -1012,6 +1012,28 @@ body:has(> header) #main-content .bg-white:not([data-partner-logo]) {
   background-color: rgba(255, 255, 255, 0.04);
 }
 
+body:has(> header) #main-content .bg-background {
+  background-color: #1D1D1B;
+}
+
+body:has(> header) #main-content :is(a, button).bg-background {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+body:has(> header) #main-content .bg-surface {
+  background-color: #161614;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body:has(> header) #main-content .bg-surface-elevated {
+  background-color: #252523;
+}
+
+body:has(> header) #main-content .bg-surface-muted {
+  background-color: #232321;
+}
+
 body:has(> header) #main-content .bg-charcoal-50,
 body:has(> header) #main-content .bg-charcoal-100,
 body:has(> header) #main-content .bg-brand-50 {

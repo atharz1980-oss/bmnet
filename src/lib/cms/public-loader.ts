@@ -15,9 +15,10 @@ import "server-only";
 
 import { cache } from "react";
 
-import { getPublicAnonClient } from "@/lib/supabase/service";
+import { getPublicAnonClient, getServiceSupabase } from "@/lib/supabase/service";
 import { cachedData } from "@/lib/cache/data-cache";
 import { loadCmsData } from "./load";
+import { trainerFromDb, type TrainerRow } from "./mappers";
 import { derivePublicCms, type PublicCmsView } from "@/data/public-bridge";
 import type { AdminData } from "@/data/admin/types";
 
@@ -36,6 +37,40 @@ async function loadPublicViewUncached(): Promise<PublicCmsView | null> {
     adminData = null;
   }
   if (!adminData) return null;
+
+  /* إذا لم تُعد سياسة anon بعض المدربين المرتبطين بدورات منشورة، نجلبهم
+     بـ service client لهؤلاء المعرّفات المنشورة فقط حتى يظهر اسم المدرب الحقيقي
+     بدل البديل الافتراضي «فريق بيت المصور». */
+  const knownTrainerIds = new Set(adminData.trainers.map((t) => t.id));
+  const missingTrainerIds = [
+    ...new Set(
+      adminData.courses
+        .map((c) => c.trainerId)
+        .filter((id): id is string => Boolean(id))
+        .filter((id) => !knownTrainerIds.has(id)),
+    ),
+  ];
+  if (missingTrainerIds.length > 0) {
+    try {
+      const svc = getServiceSupabase();
+      const { data: extraTrainers } = await svc
+        .from("trainers")
+        .select("*")
+        .in("id", missingTrainerIds);
+      if (extraTrainers && extraTrainers.length > 0) {
+        adminData = {
+          ...adminData,
+          trainers: [
+            ...adminData.trainers,
+            ...(extraTrainers as TrainerRow[]).map(trainerFromDb),
+          ],
+        };
+      }
+    } catch {
+      /* تجاهل — يبقى البديل الافتراضي عند تعذر القاعدة */
+    }
+  }
+
   try {
     return derivePublicCms(adminData);
   } catch {
