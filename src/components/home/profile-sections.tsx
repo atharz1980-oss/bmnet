@@ -326,15 +326,6 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
       <Container className="relative">
         <div className="flex min-h-[480px] items-center py-14 sm:min-h-[600px] sm:py-24 lg:min-h-[680px]">
           <div className="w-full max-w-3xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[var(--bm-gray-200)] backdrop-blur sm:mb-6 sm:px-4 sm:text-sm">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--bm-orange)]" />
-              <span>
-                {isEn
-                  ? "Official Company Profile · 2026"
-                  : "الملف التعريفي الرسمي · 2026"}
-              </span>
-            </div>
-
             <h1
               id="hero-title"
               className="text-2xl font-bold leading-[1.25] tracking-tight text-white sm:text-5xl lg:text-6xl"
