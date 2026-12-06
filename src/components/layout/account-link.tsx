@@ -79,10 +79,7 @@ export function AccountLink({
       size="sm"
       variant="ghost"
       className={cn(
-        /* عرض أدنى يتجاوز أعرض النصين («تسجيل الدخول» ‎= 125px): النص
-           يتبدل بعد الإرطاب، وبلا حجز يسع الأطول يزحف شريط التنقل.
-           قِيس: 104px كان يُزحزح القائمة 10px عند ظهور «حسابي». */
-        "hidden min-w-[132px] justify-center gap-1.5 text-[var(--bm-gray-200)] hover:bg-white/10 hover:text-[var(--bm-white)] focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] lg:inline-flex lg:h-10",
+        "hidden shrink-0 justify-center gap-1.5 whitespace-nowrap px-2.5 text-[var(--bm-gray-200)] hover:bg-white/10 hover:text-[var(--bm-white)] focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] lg:inline-flex lg:h-9",
         className,
       )}
     >

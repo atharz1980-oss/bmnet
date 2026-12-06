@@ -261,27 +261,22 @@ export function Navbar() {
             </ul>
           </nav>
 
-          {/* الجانب الأيسر: تواصل + زر */}
-          <div className="flex items-center gap-1.5">
-            <SocialIcons
-              items={settings ? settings.footer.socialLinks : socialLinks}
-              className="hidden xl:flex"
-              iconClassName="text-[var(--bm-gray-200)] hover:bg-white/10 hover:text-[var(--bm-white)]"
-            />
+          {/* الجانب الأيسر: إجراءات سريعة */}
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href="https://gears.baytalmosawer.net/"
               target="_blank"
               rel="noopener noreferrer"
               title={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
               aria-label={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
-              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-medium text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] sm:inline-flex"
+              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-medium text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] sm:inline-flex lg:hidden xl:inline-flex"
             >
               <span>{isEn ? "Gear & Studios" : "المعدات والمساحات"}</span>
               <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-[var(--bm-orange)]" />
             </a>
             <LanguageSwitch />
             <AccountLink variant="navbar" />
-            <Button asChild size="sm" className={cn("hidden px-5 lg:inline-flex lg:h-10", ctaClass)}>
+            <Button asChild size="sm" className={cn("hidden whitespace-nowrap px-4 lg:inline-flex lg:h-9 xl:px-5", ctaClass)}>
               <Link href="/courses">{isEn ? "Book a Course" : "احجز دورتك"}</Link>
             </Button>
 
