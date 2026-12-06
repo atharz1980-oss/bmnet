@@ -39,7 +39,7 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: "الرئيسية", href: "/" },
-  // { label: "من نحن", href: "/about" },
+  { label: "من نحن", href: "/about" },
   { label: "الدورات", href: "/courses" },
   // {
   //   label: "الدورات",

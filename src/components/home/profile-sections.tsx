@@ -141,7 +141,7 @@ const WORKSHOP_GALLERY = [
 
 const IMPACT_STATS = [
   { value: "+5,000", label: "متدرب ومتدربة" },
-  { value: "+500", label: "ورشة وبرنامج تدريبي" },
+  { value: "+20", label: "ورشة وبرنامج تدريبي" },
   { value: "+10", label: "سنوات في الصناعة" },
   { value: "99%", label: "تقييم إيجابي" },
 ];
@@ -266,7 +266,7 @@ export function ProfileHero() {
                 variant="outline"
                 className="h-12 w-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white sm:w-auto"
               >
-                <a href="#about">فرص الشراكة</a>
+                <Link href="/about">فرص الشراكة</Link>
               </Button>
             </div>
           </div>
