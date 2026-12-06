@@ -211,8 +211,8 @@ export function HomepageEditor() {
         onValueChange={(value) => setTab(value as EditorTab)}
         className="gap-4"
       >
-        <div className="overflow-x-auto pb-1">
-          <TabsList className="inline-flex min-w-max">
+        <div className="pb-1">
+          <TabsList className="flex h-auto flex-wrap justify-start gap-1">
             {TAB_META.map((meta) => {
               const section = meta.value === "sections" ? undefined : sectionById.get(meta.value);
               return (

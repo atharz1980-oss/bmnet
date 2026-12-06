@@ -56,9 +56,6 @@ export const NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/courses", label: "الدورات", icon: GraduationCap, matchPrefix: true },
       { href: "/admin/trainers", label: "المدربون", icon: UserCog, matchPrefix: true },
       { href: "/admin/paths", label: "المسارات", icon: Route, matchPrefix: true },
-      { href: "/admin/spaces", label: "المساحات", icon: Frame, matchPrefix: true },
-      { href: "/admin/equipment", label: "المعدات", icon: Package, matchPrefix: true },
-      { href: "/admin/equipment-agreements", label: "عقود الإيجار", icon: ScrollText },
       { href: "/admin/blog", label: "المدونة", icon: FileText, matchPrefix: true },
       { href: "/admin/content/home", label: "الصفحة الرئيسية", icon: Home },
       { href: "/admin/testimonials", label: "التقييمات", icon: Star },
@@ -81,12 +78,6 @@ export const NAV_GROUPS: AdminNavGroup[] = [
       { href: "/admin/workshop-orders", label: "حجوزات الورش الحضورية", icon: ClipboardList },
       /* التسويق بالعمولة (الأفلييت): العرض بـpayments:view والإجراءات بـpayments:manage. */
       { href: "/admin/affiliates", label: "التسويق بالعمولة", icon: Percent },
-      /* حجوزات المساحات: العرض بصلاحيات spaces.view وإدارتها spaces.edit. */
-      { href: "/admin/space-bookings", label: "حجوزات المساحات", icon: ClipboardList },
-      /* إيجارات المعدات: العرض بصلاحيات equipment.view وإدارتها equipment.manage. */
-      { href: "/admin/equipment-rentals", label: "إيجارات المعدات", icon: ClipboardList },
-      /* طلبات السلة المجمّعة (قراءة فقط) — تحرسها صلاحية payments:view. */
-      { href: "/admin/shopping-orders", label: "طلبات السلة", icon: ClipboardList },
     ],
   },
   {

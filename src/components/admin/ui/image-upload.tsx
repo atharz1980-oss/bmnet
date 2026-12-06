@@ -27,6 +27,10 @@ interface ImageUploadProps {
   hint?: string;
   /** نسبة عرض المعاينة */
   aspect?: "video" | "square" | "wide";
+  /** طريقة احتواء الصورة في المعاينة */
+  fit?: "cover" | "contain";
+  /** خلفية المعاينة (فاتحة أو داكنة للشعارات الفاتحة) */
+  previewBg?: "light" | "dark";
   /** مجلد التخزين في bm-media — يحدد مكان الملف ولا يؤثر على الرابط المعروض. */
   folder?: "courses" | "trainers" | "paths" | "spaces" | "equipment" | "blog" | "homepage" | "testimonials" | "site" | "misc";
 }
@@ -46,6 +50,8 @@ export function ImageUpload({
   withAlt = true,
   hint,
   aspect = "video",
+  fit = "cover",
+  previewBg = "light",
   folder = "misc",
 }: ImageUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,7 +97,8 @@ export function ImageUpload({
 
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-xl border border-dashed bg-surface",
+          "relative w-full overflow-hidden rounded-xl border border-dashed",
+          previewBg === "dark" ? "bg-[#1D1D1B]" : "bg-surface",
           value ? "border-input" : "border-charcoal-200",
           ASPECT_CLASS[aspect],
         )}
@@ -100,7 +107,7 @@ export function ImageUpload({
           <img
             src={value}
             alt={alt || "معاينة الصورة المختارة"}
-            className="h-full w-full object-cover"
+            className={cn("h-full w-full", fit === "contain" ? "object-contain p-4" : "object-cover")}
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-charcoal-400">

@@ -10,7 +10,6 @@ import { useAdminActions, useAdminState } from "@/context/admin-store";
 import type { SeoSettings } from "@/data/admin/types";
 import { useSettingsDraft } from "@/components/admin/settings/use-settings-draft";
 import {
-  SettingsPageLayout,
   SettingsSaveBar,
 } from "@/components/admin/settings/settings-shared";
 import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
@@ -33,14 +32,12 @@ export default function SeoSettingsPage() {
 
   if (!draft) {
     return (
-      <SettingsPageLayout>
-        <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
-      </SettingsPageLayout>
+      <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
     );
   }
 
   return (
-    <SettingsPageLayout>
+    <>
       <AdminPageHeader
         eyebrow="النظام"
         index="05"
@@ -158,6 +155,6 @@ export default function SeoSettingsPage() {
           onConfirm: confirmCancel,
         }}
       />
-    </SettingsPageLayout>
+    </>
   );
 }

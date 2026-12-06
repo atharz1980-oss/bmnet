@@ -13,7 +13,6 @@ import type { ContactChannels, ContactSettings } from "@/data/admin/types";
 import { formatDateTime, normalizePhone, phoneDigits } from "@/lib/format";
 import { useSettingsDraft } from "@/components/admin/settings/use-settings-draft";
 import {
-  SettingsPageLayout,
   SettingsSaveBar,
 } from "@/components/admin/settings/settings-shared";
 import { SocialLinksEditor } from "@/components/admin/settings/social-links-editor";
@@ -119,9 +118,7 @@ export default function ContactSettingsPage() {
 
   if (!draft) {
     return (
-      <SettingsPageLayout>
-        <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
-      </SettingsPageLayout>
+      <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
     );
   }
 
@@ -134,7 +131,7 @@ export default function ContactSettingsPage() {
   const channelEnabled = (key: keyof ContactChannels) => draft.channels[key];
 
   return (
-    <SettingsPageLayout>
+    <>
       <AdminPageHeader
         eyebrow="النظام"
         index="05"
@@ -313,6 +310,6 @@ export default function ContactSettingsPage() {
           onConfirm: confirmCancel,
         }}
       />
-    </SettingsPageLayout>
+    </>
   );
 }

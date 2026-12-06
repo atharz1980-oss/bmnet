@@ -207,7 +207,7 @@ export function CoursesList({ courses, paths, onDuplicate, onDelete }: CoursesLi
   return (
     <>
       {/* ── Desktop: جدول — ورقة تواصل بلا صندوق ── */}
-      <div className="brand-table hidden md:block">
+      <div className="brand-table hidden overflow-x-auto md:block">
         <table className="w-full text-start text-sm">
           <thead>
             <tr>

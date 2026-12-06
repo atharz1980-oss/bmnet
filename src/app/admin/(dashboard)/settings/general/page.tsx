@@ -12,7 +12,6 @@ import { useAdminActions, useAdminState } from "@/context/admin-store";
 import type { GeneralSettings } from "@/data/admin/types";
 import { useSettingsDraft } from "@/components/admin/settings/use-settings-draft";
 import {
-  SettingsPageLayout,
   SettingsSaveBar,
 } from "@/components/admin/settings/settings-shared";
 import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
@@ -59,14 +58,12 @@ export default function GeneralSettingsPage() {
 
   if (!draft) {
     return (
-      <SettingsPageLayout>
-        <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
-      </SettingsPageLayout>
+      <div className="py-24 text-center text-sm text-charcoal-400">جارٍ تحميل الإعدادات…</div>
     );
   }
 
   return (
-    <SettingsPageLayout>
+    <>
       <AdminPageHeader
         eyebrow="النظام"
         index="05"
@@ -115,8 +112,9 @@ export default function GeneralSettingsPage() {
               value={draft.logoDark}
               alt="شعار بيت المصور"
               aspect="square"
+              fit="contain"
               onChange={({ value }) => patchDraft({ logoDark: value })}
-              hint="رفع تجريبي — يُفقد بعد التحديث حتى ربط Storage."
+              hint="يُرفع مباشرة إلى مكتبة الوسائط (bm-media)."
             />
             <ImageUpload
               folder="site"
@@ -125,8 +123,10 @@ export default function GeneralSettingsPage() {
               value={draft.logoLight}
               alt="شعار بيت المصور"
               aspect="square"
+              fit="contain"
+              previewBg="dark"
               onChange={({ value }) => patchDraft({ logoLight: value })}
-              hint="رفع تجريبي — يُفقد بعد التحديث حتى ربط Storage."
+              hint="يُرفع مباشرة إلى مكتبة الوسائط (bm-media)."
             />
           </div>
           <div className="mt-4 max-w-sm">
@@ -137,8 +137,9 @@ export default function GeneralSettingsPage() {
               value={draft.favicon}
               alt="أيقونة الموقع"
               aspect="square"
+              fit="contain"
               onChange={({ value }) => patchDraft({ favicon: value })}
-              hint="مربع صغير — رفع تجريبي."
+              hint="مربع صغير — يُرفع مباشرة إلى مكتبة الوسائط."
             />
           </div>
         </section>
@@ -220,6 +221,6 @@ export default function GeneralSettingsPage() {
           onConfirm: confirmCancel,
         }}
       />
-    </SettingsPageLayout>
+    </>
   );
 }
