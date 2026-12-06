@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
  * عدا --bm-ink-72 المشتق (الفحمي بشفافية 72% على الأبيض) لنص ثانوي يجتاز 4.5:1.
  */
 export const brandTokens = {
-  "--bm-orange": "#E50914", // Red — بطلب المستخدم
+  "--bm-orange": "#E60023", // Red — بطلب المستخدم
   "--bm-ink": "#1D1D1B", // Dark — لون الأشكال في .ai
   "--bm-black": "#000000", // Black — مربع اللون في .ai
   "--bm-white": "#FFFFFF",
