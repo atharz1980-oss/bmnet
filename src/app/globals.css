@@ -198,16 +198,16 @@
   /* Brand orange scale — 600 is the official #E65A2E (Brand assets.ai), the rest mixed
      from it toward white/black. Text on light backgrounds uses 700+ (700 = 5.50:1 on
      white); 600/500 are for fills, borders and icons (3:1). Fills carry ink text. */
-  --brand-50: #FFF0F0;
-  --brand-100: #FFE0E0;
-  --brand-200: #FFC2C2;
-  --brand-300: #FF9494;
-  --brand-400: #FF5252;
-  --brand-500: #FF1F1F;
-  --brand-600: #FF0000;
-  --brand-700: #CC0000;
-  --brand-800: #A30000;
-  --brand-900: #7A0000;
+  --brand-50: #FDF2F2;
+  --brand-100: #FCE4E5;
+  --brand-200: #F9C6C9;
+  --brand-300: #F4979C;
+  --brand-400: #EE5D65;
+  --brand-500: #EB2B35;
+  --brand-600: #E50914;
+  --brand-700: #B80710;
+  --brand-800: #92060D;
+  --brand-900: #6E040A;
 
   /* Danger scale — the former red, kept for errors, delete and failed states only */
   --danger-50: #FDF2F3;
