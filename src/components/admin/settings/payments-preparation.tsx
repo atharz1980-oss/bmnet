@@ -11,7 +11,6 @@ import { useState, useTransition } from "react";
 
 import { AdminPageHeader } from "@/components/admin/ui/admin-page-header";
 import { Field } from "@/components/admin/ui/field";
-import { SettingsPageLayout } from "@/components/admin/settings/settings-shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -108,7 +107,7 @@ export function PaymentsPreparation({
   canManage: boolean;
 }) {
   return (
-    <SettingsPageLayout>
+    <>
       <AdminPageHeader
         eyebrow="النظام"
         index="05"
@@ -147,7 +146,7 @@ export function PaymentsPreparation({
         encryptionReady={encryptionReady}
         canManage={canManage}
       />
-    </SettingsPageLayout>
+    </>
   );
 }
 

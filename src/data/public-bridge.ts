@@ -480,9 +480,33 @@ function deriveHomepage(data: AdminData, courses: Course[]): PublicHomepageView 
  * كان يقارن uuid صف الفوتر باسم المنصة فيسقط كل رابط — أُزيل بالكامل.
  */
 function deriveSocial(data: AdminData): SocialLink[] {
-  return data.social
+  const fromSocial = data.social
     .filter((link) => link.enabled && isDisplayableSocialHref(link.url))
     .map((link) => ({ id: link.platform, label: link.label, href: link.url.trim() }));
+  if (fromSocial.length > 0) return fromSocial;
+
+  const liveWhatsapp = buildWhatsAppHref(
+    data.contact.whatsappNumber,
+    data.contact.whatsappMessage,
+  );
+
+  return data.footer.socialLinks
+    .filter((link) => link.enabled !== false && isDisplayableSocialHref(link.href))
+    .map((link) => {
+      const rawHref = link.href.trim();
+      const isWa = rawHref.includes("wa.me/") || link.label.includes("واتساب");
+      const href = isWa && rawHref.includes("966551234567") ? liveWhatsapp : rawHref;
+      const id: SocialLink["id"] = isWa
+        ? "whatsapp"
+        : rawHref.includes("instagram")
+          ? "instagram"
+          : rawHref.includes("tiktok")
+            ? "tiktok"
+            : rawHref.startsWith("mailto:")
+              ? "email"
+              : "website";
+      return { id, label: link.label, href };
+    });
 }
 
 function deriveSettings(data: AdminData): PublicSettingsView {
