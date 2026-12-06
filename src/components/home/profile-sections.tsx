@@ -122,20 +122,20 @@ const TRAINING_PROGRAMS = [
 
 const WORKSHOP_GALLERY = [
   {
-    src: "/images/course-portrait.jpg",
-    alt: "ورشة تصوير البورتريه والجمال في استوديو بيت المصور",
+    src: "/images/workshops/workshop-1.jpg",
+    alt: "ورشة تصوير البيوتي والإضاءة الزرقاء داخل استوديو بيت المصور",
   },
   {
-    src: "/images/course-lighting.jpg",
-    alt: "تطبيق عملي على أنظمة الإضاءة الاحترافية في الاستوديو",
+    src: "/images/workshops/workshop-2.jpg",
+    alt: "تدريب عملي على التصوير في الاستوديو الأبيض (السايكلوراما)",
   },
   {
-    src: "/images/course-products.jpg",
-    alt: "ورشة تصوير المنتجات والمحتوى التجاري",
+    src: "/images/workshops/workshop-3.jpg",
+    alt: "مجموعة متدربين يطبقون تصوير البورتريه والإضاءة في الورشة",
   },
   {
-    src: "/images/course-video.jpg",
-    alt: "ورشة تصوير الفيديو وصناعة المحتوى السينمائي",
+    src: "/images/workshops/workshop-4.jpg",
+    alt: "ورشة الإضاءة الإبداعية بأنابيب RGB داخل الاستوديو",
   },
 ];
 
@@ -209,7 +209,7 @@ export function ProfileHero() {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/hero.jpg"
+          src="/images/hero-profile.jpg"
           alt="استوديو التدريب الاحترافي في بيت المصور"
           fill
           priority
@@ -339,7 +339,7 @@ export function AboutSection() {
           <Reveal delay={150}>
             <div className="relative mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden rounded-2xl border border-charcoal-200/80 bg-charcoal-900 shadow-xl shadow-charcoal-900/10">
               <Image
-                src="/images/about-studio.jpeg"
+                src="/images/about-profile.jpg"
                 alt="ورشة عمل تدريبية داخل استوديو بيت المصور"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
