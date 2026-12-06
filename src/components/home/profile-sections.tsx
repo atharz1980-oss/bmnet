@@ -377,7 +377,7 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
               <Button
                 asChild
                 size="lg"
-                className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
+                className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-white hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
               >
                 <a href={primaryHref}>
                   {isEn ? "Explore our services" : arPrimaryCta}
@@ -697,7 +697,7 @@ export function ServicesAndCorporateSection({
             asChild
             size="lg"
             variant="outline"
-            className="h-11 w-full shrink-0 gap-2 border-[var(--bm-orange)]/50 bg-white/5 px-6 text-sm font-bold text-white hover:bg-[var(--bm-orange)] hover:text-[var(--bm-ink)] sm:w-auto"
+            className="h-11 w-full shrink-0 gap-2 border-[var(--bm-orange)]/50 bg-white/5 px-6 text-sm font-bold text-white hover:bg-[var(--bm-orange)] hover:text-white sm:w-auto"
           >
             <a
               href="https://gears.baytalmosawer.net/"
@@ -775,7 +775,7 @@ export function ServicesAndCorporateSection({
             <Button
               type="submit"
               size="lg"
-              className="h-12 bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] md:col-span-3"
+              className="h-12 bg-[var(--bm-orange)] text-base font-bold text-white hover:bg-white hover:text-[var(--bm-ink)] md:col-span-3"
             >
               <Send aria-hidden="true" className="me-2 h-4 w-4" />
               {isEn ? "Send via WhatsApp" : "إرسال عبر واتساب"}

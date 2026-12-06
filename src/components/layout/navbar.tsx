@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
  * (forced-colors) يُلغى لون الخلفية، فيُعطى حدًّا وإطار تركيز بألوان النظام فيه وحده.
  */
 const ctaClass =
-  "bg-[var(--bm-orange)] font-bold text-[var(--bm-ink)] shadow-none hover:bg-[var(--bm-white)] hover:text-[var(--bm-ink)] focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bm-ink)] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[3px] forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight]";
+  "bg-[var(--bm-orange)] font-bold text-white shadow-none hover:bg-[var(--bm-white)] hover:text-[var(--bm-ink)] focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bm-ink)] forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[3px] forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight]";
 /* الرابط النشط: برتقالي (4.72:1 على الفحمي، و3.58:1 مقابل الأبيض) مع خط سفلي على سطح المكتب */
 const linkIdle = "text-[var(--bm-gray-200)] hover:text-[var(--bm-white)]";
 const linkActive = "text-[var(--bm-orange)]";

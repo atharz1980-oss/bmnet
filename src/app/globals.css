@@ -152,10 +152,9 @@
   --text-secondary: #555562;
   --text-muted: #808090;
 
-  /* Functional Accent: Restrained for primary CTAs and active states.
-     Ink on the official orange — white on it is only 3.58:1. */
+  /* Functional Accent: Restrained for primary CTAs and active states. */
   --accent: var(--brand-600);
-  --accent-foreground: var(--brand-ink);
+  --accent-foreground: var(--brand-white);
 
   /* Status feedback */
   --success: #15803D;
@@ -164,7 +163,7 @@
 
   /* shadcn mapping */
   --primary: var(--brand-600);
-  --primary-foreground: var(--brand-ink);
+  --primary-foreground: var(--brand-white);
   --secondary: #F3F3F6;
   --secondary-foreground: #0E0E12;
   --muted: #F3F3F6;
@@ -189,7 +188,7 @@
   --sidebar: #F6F6F7;
   --sidebar-foreground: #0E0E12;
   --sidebar-primary: var(--brand-600);
-  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-primary-foreground: var(--brand-white);
   --sidebar-accent: #F3F3F5;
   --sidebar-accent-foreground: #0E0E12;
   --sidebar-border: #E8E8EB;
@@ -257,14 +256,14 @@
   --text-muted: #727282;
 
   --accent: var(--brand-600);
-  --accent-foreground: var(--brand-ink);
+  --accent-foreground: var(--brand-white);
 
   --success: #22C55E;
   --warning: #F59E0B;
   --danger: #EF4444;
 
   --primary: var(--brand-600);
-  --primary-foreground: var(--brand-ink);
+  --primary-foreground: var(--brand-white);
   --secondary: #18181E;
   --secondary-foreground: #F5F5F7;
   --muted: #18181E;
