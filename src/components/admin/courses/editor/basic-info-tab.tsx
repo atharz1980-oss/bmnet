@@ -58,6 +58,11 @@ export function BasicInfoTab({ draft, update, errors }: TabProps) {
             id="course-name"
             value={draft.name}
             onChange={(event) => update({ name: event.target.value })}
+            onBlur={() => {
+              if (!draft.slug.trim() && draft.name.trim()) {
+                generateSlug();
+              }
+            }}
             placeholder="مثال: ورشة أساسيات التصوير"
             aria-invalid={Boolean(errors.name)}
           />
@@ -241,6 +246,85 @@ export function BasicInfoTab({ draft, update, errors }: TabProps) {
           </p>
         ) : null}
       </Field>
+
+      <div className="rounded-xl border border-border bg-surface/60 p-4">
+        <p className="text-sm font-semibold text-charcoal-900">التسعير والمدة (إعداد سريع)</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          أدخل السعر والمدة هنا مباشرة دون الحاجة للتنقل بين التبويبات — تبقى متزامنة مع تبويبي «التسعير» و«المدة».
+        </p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Field id="quick-price" label="السعر الأساسي (ريال)" error={errors["pricing.price"]}>
+            <Input
+              id="quick-price"
+              type="number"
+              min={0}
+              dir="ltr"
+              className="num-ltr"
+              value={draft.pricing.price}
+              onChange={(event) => {
+                const price = Math.max(0, Number(event.target.value) || 0);
+                const orig = draft.pricing.originalPrice;
+                const discountPercent =
+                  orig && orig > price ? Math.round(((orig - price) / orig) * 100) : undefined;
+                update({ pricing: { ...draft.pricing, price, discountPercent } });
+              }}
+            />
+          </Field>
+          <Field id="quick-original-price" label="السعر قبل الخصم (اختياري)">
+            <Input
+              id="quick-original-price"
+              type="number"
+              min={0}
+              dir="ltr"
+              className="num-ltr"
+              placeholder="مثال: 1800"
+              value={draft.pricing.originalPrice ?? ""}
+              onChange={(event) => {
+                const raw = event.target.value;
+                const originalPrice = raw === "" ? undefined : Math.max(0, Number(raw) || 0);
+                const discountPercent =
+                  originalPrice && originalPrice > draft.pricing.price
+                    ? Math.round(((originalPrice - draft.pricing.price) / originalPrice) * 100)
+                    : undefined;
+                update({ pricing: { ...draft.pricing, originalPrice, discountPercent } });
+              }}
+            />
+          </Field>
+          <Field id="quick-days" label="عدد الأيام" error={errors["duration.days"]}>
+            <Input
+              id="quick-days"
+              type="number"
+              min={1}
+              dir="ltr"
+              className="num-ltr"
+              value={draft.duration.days}
+              onChange={(event) =>
+                update({
+                  duration: { ...draft.duration, days: Math.max(1, Number(event.target.value) || 1) },
+                })
+              }
+            />
+          </Field>
+          <Field id="quick-hours" label="إجمالي الساعات" error={errors["duration.totalHours"]}>
+            <Input
+              id="quick-hours"
+              type="number"
+              min={0}
+              dir="ltr"
+              className="num-ltr"
+              value={draft.duration.totalHours}
+              onChange={(event) =>
+                update({
+                  duration: {
+                    ...draft.duration,
+                    totalHours: Math.max(0, Number(event.target.value) || 0),
+                  },
+                })
+              }
+            />
+          </Field>
+        </div>
+      </div>
 
       <div className="flex items-center justify-between gap-4 rounded-xl border border-border bg-surface/60 p-4">
         <div>

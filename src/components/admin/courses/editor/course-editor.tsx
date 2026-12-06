@@ -19,7 +19,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LoaderCircle } from "lucide-react";
+import { ExternalLink, LoaderCircle } from "lucide-react";
 
 import type { AdminCourse } from "@/data/admin/types";
 import type { CourseInput } from "@/context/admin-store";
@@ -326,22 +326,30 @@ export function CourseEditor({ mode, courseId }: CourseEditorProps) {
       return;
     }
 
-    if (mode === "create") {
-      const result = await addCourse(draft);
-      if (!result.ok) {
-        toast({ title: "تعذر إنشاء الدورة", description: result.error, variant: "destructive" });
-        return;
+    try {
+      if (mode === "create") {
+        const result = await addCourse(draft);
+        if (!result.ok) {
+          toast({ title: "تعذر إنشاء الدورة", description: result.error, variant: "destructive" });
+          return;
+        }
+        toast({ title: "تم إنشاء الدورة", description: `أُضيفت «${draft.name}» إلى قائمة الدورات.` });
+        router.push(`/admin/courses/${result.data}`);
+      } else if (courseId) {
+        const result = await updateCourse(courseId, draft);
+        if (!result.ok) {
+          toast({ title: "تعذر الحفظ", description: result.error, variant: "destructive" });
+          return;
+        }
+        toast({ title: "تم حفظ الدورة", description: `حُدّثت «${draft.name}» بنجاح.` });
+        router.push("/admin/courses");
       }
-      toast({ title: "تم إنشاء الدورة", description: `أُضيفت «${draft.name}» إلى قائمة الدورات.` });
-      router.push(`/admin/courses/${result.data}`);
-    } else if (courseId) {
-      const result = await updateCourse(courseId, draft);
-      if (!result.ok) {
-        toast({ title: "تعذر الحفظ", description: result.error, variant: "destructive" });
-        return;
-      }
-      toast({ title: "تم حفظ الدورة", description: `حُدّثت «${draft.name}» بنجاح.` });
-      router.push("/admin/courses");
+    } catch {
+      toast({
+        title: "تعذر الاتصال بالخادم",
+        description: "حدّث الصفحة (F5) ثم أعد المحاولة.",
+        variant: "destructive",
+      });
     }
   }
 
@@ -354,7 +362,7 @@ export function CourseEditor({ mode, courseId }: CourseEditorProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl pb-24">
+    <div className="mx-auto w-full max-w-6xl pb-36">
       <AdminPageHeader
         eyebrow="المحتوى"
         index="02"
@@ -366,9 +374,19 @@ export function CourseEditor({ mode, courseId }: CourseEditorProps) {
         }
       >
         {mode === "edit" && course ? (
-          <Button asChild variant="outline" size="sm">
-            <Link href="/admin/courses">قائمة الدورات</Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {draft.slug ? (
+              <Button asChild variant="outline" size="sm">
+                <a href={`/courses/${draft.slug}`} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink aria-hidden="true" className="me-1.5 h-3.5 w-3.5" />
+                  عرض في الموقع
+                </a>
+              </Button>
+            ) : null}
+            <Button asChild variant="outline" size="sm">
+              <Link href="/admin/courses">قائمة الدورات</Link>
+            </Button>
+          </div>
         ) : null}
       </AdminPageHeader>
 
@@ -377,9 +395,8 @@ export function CourseEditor({ mode, courseId }: CourseEditorProps) {
         onValueChange={(value) => setActiveTab(value as TabKey)}
         className="w-full"
       >
-        {/* تمرير أفقي داخلي للتبويبات على الموبايل — لا overflow للصفحة */}
-        <div className="-mx-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-          <TabsList className="inline-flex min-w-max">
+        <div className="pb-1">
+          <TabsList className="flex h-auto flex-wrap justify-start gap-1">
             {visibleTabs.map((tab) => (
               <TabsTrigger key={tab} value={tab} className="gap-1.5 px-3 sm:px-4">
                 {TAB_LABELS[tab]}
