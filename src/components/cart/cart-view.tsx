@@ -528,14 +528,11 @@ export function CartView({ view, notice }: { view: CartPageView; notice: string 
         <ShoppingBag aria-hidden="true" className="mx-auto h-10 w-10 text-charcoal-300" />
         <h2 className="mt-4 text-lg font-bold text-charcoal-900">سلتك فارغة</h2>
         <p className="mt-2 text-sm leading-relaxed text-charcoal-500">
-          أضف دورات أو مواعيد مساحات ثم أتمم الدفع مرة واحدة.
+          أضف دورات ثم أتمم الدفع مرة واحدة.
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Button asChild>
             <Link href="/courses">تصفّح الدورات</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/spaces">تصفّح المساحات</Link>
           </Button>
         </div>
       </div>

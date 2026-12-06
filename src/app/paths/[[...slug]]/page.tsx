@@ -12,5 +12,5 @@ import { permanentRedirect } from "next/navigation";
 export default function PathsToSpacesRedirect() {
   /* الوجهة قائمة المساحات مطلقًا: أسماء المسارات الدراسية لا تطابق
      أسماء المساحات، وإسقاط slug قديم على صفحة مساحة كان يعطي 404. */
-  permanentRedirect("/spaces");
+  permanentRedirect("/");
 }

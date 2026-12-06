@@ -36,7 +36,9 @@ export function Footer() {
   const siteNameEn = settings?.siteNameEn ?? siteConfig.nameEn;
   const city = settings?.city ?? siteConfig.city;
   const logoSrc = settings?.logo ?? images.logo;
-  const quickLinks = footer?.quickLinks ?? navLinks.map((l) => ({ label: l.label, href: l.href }));
+  const quickLinks = (
+    footer?.quickLinks ?? navLinks.map((l) => ({ label: l.label, href: l.href }))
+  ).filter((link) => link.href !== "/spaces" && link.href !== "/rentals");
   const legalLinksNav = footer?.legalLinks ?? policyLinks;
   const socialItems = footer?.socialLinks ?? staticSocialLinks;
   const aboutText =

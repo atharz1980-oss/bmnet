@@ -18,7 +18,6 @@ import { StatsBar } from "./stats-bar";
 // import { VisualShowcase } from "./visual-showcase";
 import { UpcomingCourse } from "./upcoming-course";
 // import { FeaturedCourses } from "./featured-courses";
-import { StudiosSection } from "./studios-section";
 import { ProductionSection } from "./production-section";
 // import { CommunitySection } from "./community-section";
 import { accreditations as staticAccreditations, partners as staticPartners } from "@/data/content";
@@ -47,8 +46,6 @@ export function HomePage() {
         <UpcomingCourse />
         {/* 4. الأكاديمية التدريبية — الدورات المميزة */}
         {/* <FeaturedCourses /> */}
-        {/* 5. الاستوديوهات والتجهيزات */}
-        <StudiosSection />
         {/* 6. الإنتاج وصناعة المحتوى التجاري */}
         <ProductionSection />
         {/* 7. مجتمع المصورين وصنّاع المحتوى */}
@@ -80,7 +77,6 @@ export function HomePage() {
     ),
     "why-us": (
       <>
-        <StudiosSection />
         <ProductionSection />
         {/* <CommunitySection /> */}
         <WhyUs content={home.whyUs} />
