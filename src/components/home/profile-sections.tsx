@@ -227,33 +227,33 @@ export function ProfileHero() {
       </div>
 
       <Container className="relative">
-        <div className="flex min-h-[580px] items-center py-20 sm:min-h-[640px] sm:py-24 lg:min-h-[700px]">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-[var(--bm-gray-200)] backdrop-blur sm:text-sm">
-              <Sparkles aria-hidden="true" className="h-3.5 w-3.5 text-[var(--bm-orange)]" />
+        <div className="flex min-h-[480px] items-center py-14 sm:min-h-[600px] sm:py-24 lg:min-h-[680px]">
+          <div className="w-full max-w-3xl">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[var(--bm-gray-200)] backdrop-blur sm:mb-6 sm:px-4 sm:text-sm">
+              <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--bm-orange)]" />
               <span>الملف التعريفي الرسمي · 2026</span>
             </div>
 
             <h1
               id="hero-title"
-              className="text-3xl font-bold leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="text-2xl font-bold leading-[1.25] tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
               نصنع{" "}
               <span className="text-[var(--bm-orange)]">مصوّري الجيل القادم</span>{" "}
               في المملكة العربية السعودية
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--bm-gray-200)] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-6 sm:text-lg">
               بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في
               المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب
               السعودية ضمن رؤية 2030.
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
               <Button
                 asChild
                 size="lg"
-                className="h-12 bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)]"
+                className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
               >
                 <a href="#services">
                   تعرّف على خدماتنا
@@ -264,7 +264,7 @@ export function ProfileHero() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-12 border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white"
+                className="h-12 w-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white sm:w-auto"
               >
                 <a href="#about">فرص الشراكة</a>
               </Button>
@@ -283,10 +283,10 @@ export function AboutSection() {
       id="about"
       style={brandTokens}
       aria-labelledby="about-title"
-      className="bg-surface py-20 sm:py-24 lg:py-28"
+      className="overflow-x-clip bg-[var(--bm-ink)] py-14 text-white sm:py-20 lg:py-28"
     >
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
@@ -294,15 +294,15 @@ export function AboutSection() {
               </p>
               <h2
                 id="about-title"
-                className="mt-3 text-3xl font-bold leading-snug tracking-tight text-charcoal-900 sm:text-4xl lg:text-5xl"
+                className="mt-3 text-2xl font-bold leading-snug tracking-tight text-white sm:text-4xl lg:text-5xl"
               >
                 بيت لكل من يرى العالم{" "}
                 <span className="text-[var(--bm-orange)]">من خلف العدسة</span>
               </h2>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-charcoal-600">
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--bm-gray-200)]">
                 <p>
-                  <strong className="font-bold text-charcoal-900">بيت المصور</strong> هو
+                  <strong className="font-bold text-white">بيت المصور</strong> هو
                   أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة
                   العربية السعودية، تأسس عام 2018 في مدينة جدة على يد نخبة من المصوّرين
                   والمدرّبين المحترفين.
@@ -314,7 +314,7 @@ export function AboutSection() {
                 </p>
                 <p>
                   على مدى أكثر من سبع سنوات، خرّجنا أكثر من{" "}
-                  <strong className="font-bold text-charcoal-900">5,000 مصوّر ومصوّرة</strong>
+                  <strong className="font-bold text-white">5,000 مصوّر ومصوّرة</strong>
                   ، وشاركنا في تدريب فرق تابعة لجهات حكومية ومؤسسات دولية، مساهمين
                   بذلك في تحقيق أهداف رؤية المملكة 2030 لتمكين الكوادر الإبداعية.
                 </p>
@@ -327,7 +327,7 @@ export function AboutSection() {
                       aria-hidden="true"
                       className="mt-0.5 h-5 w-5 shrink-0 text-[var(--bm-orange)]"
                     />
-                    <span className="text-sm font-medium text-charcoal-800 sm:text-base">
+                    <span className="text-sm font-medium text-[var(--bm-gray-100)] sm:text-base">
                       {item}
                     </span>
                   </li>
@@ -337,7 +337,7 @@ export function AboutSection() {
           </Reveal>
 
           <Reveal delay={150}>
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden rounded-2xl border border-charcoal-200/80 bg-charcoal-900 shadow-xl shadow-charcoal-900/10">
+            <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl shadow-[var(--bm-orange)]/10 sm:aspect-[3/4]">
               <Image
                 src="/images/about-profile.jpg"
                 alt="ورشة عمل تدريبية داخل استوديو بيت المصور"
@@ -359,17 +359,17 @@ export function VisionMissionValuesSection() {
     <section
       style={brandTokens}
       aria-label="الرؤية والرسالة والقيم"
-      className="bg-[var(--bm-offwhite)] py-16 sm:py-20"
+      className="overflow-x-clip bg-[var(--bm-ink)] py-12 text-white sm:py-16 lg:py-20"
     >
       <Container>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {VISION_MISSION_VALUES.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 90}>
-              <div className="h-full rounded-2xl border border-charcoal-200/80 bg-white p-8 shadow-sm transition-shadow hover:shadow-md">
+              <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:border-[var(--bm-orange)]/40 sm:p-8">
                 <h3 className="text-xl font-bold text-[var(--bm-orange)]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal-600 sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
                   {item.description}
                 </p>
               </div>
@@ -387,22 +387,22 @@ export function CorePillarsSection() {
     <section
       style={brandTokens}
       aria-label="ركائز القيمة"
-      className="bg-surface py-16 sm:py-20"
+      className="overflow-x-clip bg-[var(--bm-ink)] py-12 text-white sm:py-16 lg:py-20"
     >
       <Container>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {CORE_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <Reveal key={pillar.title} delay={idx * 90}>
-                <div className="h-full rounded-2xl border border-charcoal-200/80 bg-white p-8 shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:shadow-md">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-sm">
+                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-charcoal-900 sm:text-xl">
+                  <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
                     {pillar.description}
                   </p>
                 </div>
@@ -446,7 +446,7 @@ export function ServicesAndCorporateSection({
       id="services"
       style={brandTokens}
       aria-labelledby="services-title"
-      className="border-y border-charcoal-200/70 bg-[var(--bm-offwhite)] py-20 sm:py-24 lg:py-28"
+      className="overflow-x-clip border-y border-white/10 bg-[var(--bm-ink)] py-14 text-white sm:py-20 lg:py-28"
     >
       <Container>
         <div className="max-w-2xl">
@@ -455,32 +455,32 @@ export function ServicesAndCorporateSection({
           </p>
           <h2
             id="services-title"
-            className="mt-3 text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl lg:text-5xl"
+            className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
             برامج تدريبية احترافية
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-charcoal-600 sm:text-lg">
+          <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-4 sm:text-lg">
             مسارات تعليمية مصمّمة بمعايير الصناعة العالمية، نُقدّمها حضورياً وأونلاين.
           </p>
           <SectionDivider />
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TRAINING_PROGRAMS.map((program, idx) => {
             const Icon = program.icon;
             return (
               <Reveal key={program.title} delay={idx * 50}>
                 <Link
                   href="/courses"
-                  className="group block h-full rounded-2xl border border-charcoal-200/80 bg-white p-7 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60 hover:shadow-md"
+                  className="group block h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60 sm:p-7"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] transition-transform group-hover:scale-105">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20 transition-transform group-hover:scale-105">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold text-charcoal-900 group-hover:text-[var(--bm-orange)]">
+                  <h3 className="mt-5 text-lg font-bold text-white group-hover:text-[var(--bm-orange)]">
                     {program.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-charcoal-600">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
                     {program.description}
                   </p>
                 </Link>
@@ -492,10 +492,10 @@ export function ServicesAndCorporateSection({
         {/* بطاقة الحلول المخصصة للشركات */}
         <div
           id="corporate-inquiry"
-          className="mt-16 rounded-2xl border border-white/10 bg-[var(--bm-ink)] p-8 text-white shadow-xl sm:p-10 md:p-14"
+          className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-white shadow-xl backdrop-blur sm:mt-16 sm:p-10 md:p-14"
         >
           <div className="max-w-2xl">
-            <h3 className="text-2xl font-bold text-white sm:text-3xl">
+            <h3 className="text-xl font-bold text-white sm:text-3xl">
               حلول مخصصة للشركات والعلامات التجارية
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
@@ -504,7 +504,7 @@ export function ServicesAndCorporateSection({
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 grid gap-4 md:grid-cols-2">
+          <form onSubmit={handleSubmit} className="mt-6 grid gap-3.5 sm:mt-8 sm:gap-4 md:grid-cols-2">
             <Input
               required
               value={company}
@@ -524,11 +524,12 @@ export function ServicesAndCorporateSection({
             <Input
               required
               type="tel"
+              dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="رقم الجوال"
               aria-label="رقم الجوال"
-              className="h-12 border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70"
+              className="h-12 border-white/15 bg-white/5 text-right text-white placeholder:text-[var(--bm-gray-200)]/70"
             />
             <div className="hidden md:block" aria-hidden="true" />
             <Textarea
@@ -561,7 +562,7 @@ export function WorkshopGallerySection() {
     <section
       style={brandTokens}
       aria-labelledby="gallery-title"
-      className="bg-surface py-20 sm:py-24"
+      className="overflow-x-clip bg-[var(--bm-ink)] py-14 text-white sm:py-20 lg:py-24"
     >
       <Container>
         <div>
@@ -570,17 +571,17 @@ export function WorkshopGallerySection() {
           </p>
           <h2
             id="gallery-title"
-            className="mt-3 text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl lg:text-5xl"
+            className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
             من داخل الورش التدريبية
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-4">
           {WORKSHOP_GALLERY.map((photo) => (
             <div
               key={photo.src}
-              className="relative aspect-[3/4] overflow-hidden rounded-xl border border-charcoal-200/80 bg-charcoal-900 shadow-sm"
+              className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-black/40 shadow-sm"
             >
               <Image
                 src={photo.src}
@@ -604,7 +605,7 @@ export function AchievementsSection() {
       id="achievements"
       style={brandTokens}
       aria-labelledby="achievements-title"
-      className="bg-[var(--bm-offwhite)] py-20 sm:py-24 lg:py-28"
+      className="overflow-x-clip bg-[var(--bm-ink)] pb-24 pt-14 text-white sm:py-20 lg:py-28"
     >
       <Container>
         {/* 7a. أثرنا بالأرقام */}
@@ -614,25 +615,25 @@ export function AchievementsSection() {
           </p>
           <h2
             id="achievements-title"
-            className="mt-3 text-3xl font-bold tracking-tight text-charcoal-900 sm:text-4xl lg:text-5xl"
+            className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
             إنجازاتنا بالأرقام
           </h2>
           <SectionDivider />
 
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-4 md:gap-5">
             {IMPACT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-charcoal-200/80 bg-white p-6 text-center shadow-sm sm:p-8"
+                className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur sm:p-6 lg:p-8"
               >
                 <p
                   dir="ltr"
-                  className="text-3xl font-bold tracking-tight text-[var(--bm-orange)] sm:text-4xl lg:text-5xl"
+                  className="text-2xl font-bold tracking-tight text-[var(--bm-orange)] sm:text-3xl lg:text-4xl xl:text-5xl"
                 >
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm font-medium text-charcoal-600 sm:text-base">
+                <p className="mt-1.5 text-xs font-medium text-[var(--bm-gray-200)] sm:mt-2 sm:text-base">
                   {stat.label}
                 </p>
               </div>
@@ -641,34 +642,34 @@ export function AchievementsSection() {
         </div>
 
         {/* 7b. شركاء النجاح */}
-        <div className="mt-20">
+        <div className="mt-14 sm:mt-20">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
             بثقة
           </p>
-          <h3 className="mt-3 text-2xl font-bold tracking-tight text-charcoal-900 sm:text-4xl">
+          <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
             شركاء النجاح
           </h3>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-charcoal-600 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
             فخورون بثقة جهات حكومية وعلامات عالمية في الصناعة البصرية.
           </p>
           <SectionDivider />
 
-          <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-4">
             {SUCCESS_PARTNERS.map((partner) => (
               <div
                 key={partner.name}
-                className="overflow-hidden rounded-2xl border border-charcoal-200/80 bg-white shadow-sm"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm"
               >
-                <div className="relative flex aspect-[5/3] items-center justify-center bg-white p-6">
+                <div className="relative flex aspect-[5/3] items-center justify-center bg-white p-4 sm:p-6">
                   <Image
                     src={partner.logo}
                     alt={partner.name}
                     fill
                     sizes="(max-width: 768px) 45vw, 22vw"
-                    className="object-contain p-5"
+                    className="object-contain p-3 sm:p-5"
                   />
                 </div>
-                <div className="border-t border-charcoal-200/70 bg-[var(--bm-ink)] px-4 py-3 text-center">
+                <div className="border-t border-white/10 bg-white/[0.04] px-3 py-2.5 text-center sm:px-4 sm:py-3">
                   <p className="text-xs font-semibold text-white sm:text-sm">
                     {partner.name}
                   </p>
@@ -679,18 +680,18 @@ export function AchievementsSection() {
         </div>
 
         {/* 7c. آراء المتدربين */}
-        <div className="mt-20">
-          <h3 className="text-2xl font-bold tracking-tight text-charcoal-900 sm:text-3xl">
+        <div className="mt-14 sm:mt-20">
+          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             آراء متدربينا
           </h3>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
             {TRAINEE_TESTIMONIALS.map((item) => (
               <div
                 key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-charcoal-200/80 bg-white p-7 shadow-sm"
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
               >
-                <p className="text-base leading-relaxed text-charcoal-700">
+                <p className="text-base leading-relaxed text-[var(--bm-gray-100)]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3">
@@ -698,8 +699,8 @@ export function AchievementsSection() {
                     {item.initial}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-charcoal-900">{item.name}</p>
-                    <p className="text-xs text-charcoal-500">{item.role}</p>
+                    <p className="text-sm font-bold text-white">{item.name}</p>
+                    <p className="text-xs text-[var(--bm-gray-200)]">{item.role}</p>
                   </div>
                 </div>
               </div>
@@ -708,11 +709,11 @@ export function AchievementsSection() {
         </div>
 
         {/* 7d. بطاقة رؤية 2030 */}
-        <div className="mt-16 rounded-2xl border border-white/10 bg-[var(--bm-ink)] p-8 text-white shadow-xl sm:p-10 md:p-14">
-          <h3 className="text-2xl font-bold text-[var(--bm-orange)] sm:text-3xl">
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white shadow-xl backdrop-blur sm:mt-16 sm:p-10 md:p-14">
+          <h3 className="text-xl font-bold text-[var(--bm-orange)] sm:text-3xl">
             رؤية 2030
           </h3>
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--bm-gray-200)] sm:text-lg">
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-4 sm:text-lg">
             نساهم بشكل مباشر في تحقيق أهداف رؤية المملكة 2030 من خلال تأهيل الكوادر
             السعودية في قطاع الصناعة الإبداعية والترفيه، وتمكينهم من المنافسة في سوق
             العمل المحلي والإقليمي، وبناء صناعة محتوى بصري تعكس هوية المملكة الجديدة.
