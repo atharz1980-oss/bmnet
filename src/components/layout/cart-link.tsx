@@ -14,6 +14,7 @@ import { useEffect, useState } from "react";
 import { ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePublicLocale } from "@/context/public-locale";
 import { cn } from "@/lib/utils";
 
 type Variant = "navbar" | "mobile";
@@ -28,6 +29,7 @@ export function CartLink({
   className?: string;
 }) {
   const [count, setCount] = useState(0);
+  const { isEn } = usePublicLocale();
 
   useEffect(() => {
     let cancelled = false;
@@ -50,7 +52,7 @@ export function CartLink({
     };
   }, []);
 
-  const label = count > 0 ? `السلة (${count})` : "السلة";
+  const label = count > 0 ? (isEn ? `Cart (${count})` : `السلة (${count})`) : (isEn ? "Cart" : "السلة");
 
   if (variant === "mobile") {
     return (

@@ -17,6 +17,7 @@ import { LogIn, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useViewerSession } from "@/hooks/use-viewer-session";
+import { usePublicLocale } from "@/context/public-locale";
 import { communityLoginHref } from "@/lib/community/auth-links";
 import { cn } from "@/lib/utils";
 
@@ -33,10 +34,11 @@ export function AccountLink({
 }) {
   const session = useViewerSession();
   const pathname = usePathname();
+  const { isEn } = usePublicLocale();
 
   const signedIn = session === "signed-in";
   const href = signedIn ? "/account" : communityLoginHref(pathname);
-  const label = signedIn ? "حسابي" : "تسجيل الدخول";
+  const label = signedIn ? (isEn ? "Account" : "حسابي") : (isEn ? "Sign in" : "تسجيل الدخول");
   const Icon = signedIn ? UserRound : LogIn;
 
   if (variant === "footer") {

@@ -42,7 +42,9 @@ export default function CorporateTrainingPage() {
     <>
       <PageHeader
         title="تدريب الشركات"
+        titleEn="Corporate Training"
         description="برامج تدريبية متخصصة للجهات والشركات في التصوير والفيديو وصناعة المحتوى."
+        descriptionEn="Specialized training programs for organizations and companies in photography, video, and content creation."
         breadcrumb={[{ label: "الرئيسية", href: "/" }, { label: "تدريب الشركات" }]}
         backgroundImage={images.corporate.src}
         imageAlt={images.corporate.alt}

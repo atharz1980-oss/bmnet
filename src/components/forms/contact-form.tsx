@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   submitContactMessageAction,
 } from "@/app/admin/actions/public-form";
+import { usePublicLocale } from "@/context/public-locale";
 
 /**
  * نموذج التواصل — إرسال حقيقي إلى قاعدة البيانات (مراجعة الإطلاق)
@@ -28,6 +29,7 @@ const fieldClass =
 const labelClass = "text-sm font-semibold text-[var(--bm-ink)]";
 
 export function ContactForm() {
+  const { isEn } = usePublicLocale();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,9 +67,13 @@ export function ContactForm() {
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--bm-white)] text-[var(--bm-orange)]">
           <CheckCircle2 aria-hidden="true" className="h-7 w-7" />
         </span>
-        <h2 className="mt-4 text-lg font-bold text-[var(--bm-ink)]">تم استلام رسالتك بنجاح</h2>
+        <h2 className="mt-4 text-lg font-bold text-[var(--bm-ink)]">
+          {isEn ? "Message received successfully" : "تم استلام رسالتك بنجاح"}
+        </h2>
         <p className="mt-2 max-w-sm text-base leading-relaxed text-[var(--bm-ink-72)]">
-          شكراً لتواصلك مع بيت المصور، سيتم مراجعة رسالتك والرد عليك في أقرب وقت.
+          {isEn
+            ? "Thank you for contacting Bayt Al Mosawer. Our team will review your message and reply shortly."
+            : "شكراً لتواصلك مع بيت المصور، سيتم مراجعة رسالتك والرد عليك في أقرب وقت."}
         </p>
       </div>
     );
@@ -87,11 +93,11 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="contact-name" className={labelClass}>الاسم الكامل</Label>
-          <Input id="contact-name" name="name" required placeholder="اكتب اسمك الكامل" autoComplete="name" className={fieldClass} />
+          <Label htmlFor="contact-name" className={labelClass}>{isEn ? "Full Name" : "الاسم الكامل"}</Label>
+          <Input id="contact-name" name="name" required placeholder={isEn ? "Enter your full name" : "اكتب اسمك الكامل"} autoComplete="name" className={fieldClass} />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="contact-phone" className={labelClass}>رقم الجوال</Label>
+          <Label htmlFor="contact-phone" className={labelClass}>{isEn ? "Phone Number" : "رقم الجوال"}</Label>
           <Input
             id="contact-phone"
             name="phone"
@@ -106,7 +112,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-email" className={labelClass}>البريد الإلكتروني</Label>
+        <Label htmlFor="contact-email" className={labelClass}>{isEn ? "Email" : "البريد الإلكتروني"}</Label>
         <Input
           id="contact-email"
           name="email"
@@ -121,14 +127,14 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="contact-message" className={labelClass}>رسالتك</Label>
+        <Label htmlFor="contact-message" className={labelClass}>{isEn ? "Your Message" : "رسالتك"}</Label>
         <Textarea
           id="contact-message"
           name="message"
           required
           rows={6}
           minLength={10}
-          placeholder="اكتب استفسارك أو ملاحظتك هنا..."
+          placeholder={isEn ? "Write your inquiry or note here..." : "اكتب استفسارك أو ملاحظتك هنا..."}
           className={`${fieldClass} h-auto lg:h-auto min-h-36 resize-y py-3 leading-relaxed`}
         />
       </div>
@@ -145,7 +151,7 @@ export function ContactForm() {
         ) : (
           <Send aria-hidden="true" className="h-4 w-4" />
         )}
-        {submitting ? "جارٍ الإرسال…" : "إرسال الرسالة"}
+        {submitting ? (isEn ? "Sending..." : "جارٍ الإرسال…") : (isEn ? "Send Message" : "إرسال الرسالة")}
       </Button>
     </form>
   );

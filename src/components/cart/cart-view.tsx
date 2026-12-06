@@ -43,6 +43,7 @@ import { formatPrice } from "@/lib/format";
 import { SignaturePad } from "@/components/rentals/signature-pad";
 import { SPACE_CUSTOMER_TYPES, SPACE_CUSTOMER_TYPE_LIST, type SpaceCustomerType } from "@/lib/spaces/customer-types";
 import { cn } from "@/lib/utils";
+import { usePublicLocale } from "@/context/public-locale";
 import type { CartContact, CartPageItem, CartPageView, CartOrderSummary } from "@/lib/cart/types";
 
 function ContactFields({
@@ -505,6 +506,7 @@ function ItemCard({
 }
 
 export function CartView({ view, notice }: { view: CartPageView; notice: string | null }) {
+  const { isEn } = usePublicLocale();
   const { cart, items, checkoutReady, checkoutNotice } = view;
   const [payState, payAction, payPending] = useActionState<CartActionState, FormData>(
     startCartCheckoutAction,
@@ -526,13 +528,17 @@ export function CartView({ view, notice }: { view: CartPageView; notice: string 
     return (
       <div className="mx-auto max-w-md rounded-2xl border border-dashed border-charcoal-200 p-10 text-center">
         <ShoppingBag aria-hidden="true" className="mx-auto h-10 w-10 text-charcoal-300" />
-        <h2 className="mt-4 text-lg font-bold text-charcoal-900">سلتك فارغة</h2>
+        <h2 className="mt-4 text-lg font-bold text-charcoal-900">
+          {isEn ? "Your cart is empty" : "سلتك فارغة"}
+        </h2>
         <p className="mt-2 text-sm leading-relaxed text-charcoal-500">
-          أضف دورات ثم أتمم الدفع مرة واحدة.
+          {isEn
+            ? "Add courses to your cart and complete checkout in one step."
+            : "أضف دورات ثم أتمم الدفع مرة واحدة."}
         </p>
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
           <Button asChild>
-            <Link href="/courses">تصفّح الدورات</Link>
+            <Link href="/courses">{isEn ? "Browse Courses" : "تصفّح الدورات"}</Link>
           </Button>
         </div>
       </div>

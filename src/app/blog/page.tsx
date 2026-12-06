@@ -15,7 +15,9 @@ export default function BlogPage() {
     <>
       <PageHeader
         title="المدونة"
+        titleEn="Blog"
         description="نصائح عملية ومقالات مبسطة في التصوير والفيديو وصناعة المحتوى."
+        descriptionEn="Practical tips and articles on photography, videography, and content creation."
         breadcrumb={[{ label: "الرئيسية", href: "/" }, { label: "المدونة" }]}
         backgroundImage={images.upcomingCourse.src}
         imageAlt={images.upcomingCourse.alt}

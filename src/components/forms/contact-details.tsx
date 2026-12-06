@@ -13,8 +13,10 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { SocialIcons, WhatsAppIcon } from "@/components/shared/social-icons";
 import { siteConfig, socialLinks as staticSocialLinks } from "@/data/site";
 import { usePublicCms } from "@/context/public-cms";
+import { usePublicLocale } from "@/context/public-locale";
 
 export function ContactDetails() {
+  const { isEn } = usePublicLocale();
   const { view } = usePublicCms();
   const settings = view?.settings;
 
@@ -31,7 +33,7 @@ export function ContactDetails() {
       ? null
       : {
           icon: Phone,
-          label: "الهاتف",
+          label: isEn ? "Phone" : "الهاتف",
           value: phoneDisplay,
           href: phoneHref,
           ltr: true,
@@ -40,7 +42,7 @@ export function ContactDetails() {
       ? null
       : {
           icon: WhatsAppIcon,
-          label: "واتساب",
+          label: isEn ? "WhatsApp" : "واتساب",
           value: phoneDisplay,
           href: whatsappHref,
           ltr: true,
@@ -49,7 +51,7 @@ export function ContactDetails() {
       ? null
       : {
           icon: Mail,
-          label: "البريد الإلكتروني",
+          label: isEn ? "Email" : "البريد الإلكتروني",
           value: email,
           href: `mailto:${email}`,
           ltr: true,
@@ -58,7 +60,7 @@ export function ContactDetails() {
       ? null
       : {
           icon: MapPin,
-          label: "المقر",
+          label: isEn ? "Location" : "المقر",
           value: address,
           /* رابط الخريطة إن فُعّل ووُجد — وإلا عنصر نصي */
           href: channels?.maps && settings?.mapsUrl ? settings.mapsUrl : undefined,
@@ -68,7 +70,7 @@ export function ContactDetails() {
       ? null
       : {
           icon: Clock3,
-          label: "أوقات العمل",
+          label: isEn ? "Working Hours" : "أوقات العمل",
           value: workingHours,
           href: undefined,
           ltr: false,
@@ -89,9 +91,13 @@ export function ContactDetails() {
         {/* بيانات التواصل */}
         {/* min-w-0: عنصر الشبكة لا يتمدد بعرض أطول سطر (كان يقص النص على الجوال). */}
         <Reveal className="min-w-0 lg:col-span-2">
-          <h2 className="text-2xl font-bold leading-snug text-[var(--bm-ink)]">بيانات التواصل</h2>
+          <h2 className="text-2xl font-bold leading-snug text-[var(--bm-ink)]">
+            {isEn ? "Contact Details" : "بيانات التواصل"}
+          </h2>
           <p className="mt-3 text-base leading-[1.9] text-[var(--bm-ink-72)]">
-            يمكنك التواصل مباشرة عبر أي من القنوات التالية، أو زيارتنا في مقر المركز بجدة.
+            {isEn
+              ? "Reach out directly through any of the channels below, or visit us at our Jeddah center."
+              : "يمكنك التواصل مباشرة عبر أي من القنوات التالية، أو زيارتنا في مقر المركز بجدة."}
           </p>
           <ul className="mt-8 space-y-3">
             {contactItems.map((item) => {
@@ -134,7 +140,7 @@ export function ContactDetails() {
           </ul>
           {socialItems.length > 0 && (
             <div className="mt-8 border-t border-[var(--bm-gray-200)] pt-6">
-              <p className="text-sm text-[var(--bm-ink-72)]">تابعنا على</p>
+              <p className="text-sm text-[var(--bm-ink-72)]">{isEn ? "Follow us" : "تابعنا على"}</p>
               <SocialIcons
                 items={socialItems}
                 className="mt-3 flex-wrap gap-2"
@@ -147,9 +153,13 @@ export function ContactDetails() {
         {/* النموذج */}
         <Reveal delay={100} className="min-w-0 lg:col-span-3">
           <div className="rounded-3xl bg-[var(--bm-white)] p-5 shadow-[0_1px_2px_rgba(29,29,27,0.06)] ring-1 ring-[var(--bm-gray-200)] sm:p-8 lg:p-10">
-            <h2 className="text-2xl font-bold leading-snug text-[var(--bm-ink)]">أرسل رسالتك</h2>
+            <h2 className="text-2xl font-bold leading-snug text-[var(--bm-ink)]">
+              {isEn ? "Send your message" : "أرسل رسالتك"}
+            </h2>
             <p className="mb-8 mt-3 text-base leading-[1.9] text-[var(--bm-ink-72)]">
-              عبّئ البيانات التالية وسنعود إليك في أقرب وقت.
+              {isEn
+                ? "Fill in the details below and we will get back to you shortly."
+                : "عبّئ البيانات التالية وسنعود إليك في أقرب وقت."}
             </p>
             <ContactForm />
           </div>
