@@ -175,8 +175,10 @@ const FAQS = [
   { q: "هل توجد متابعة بعد الورشة؟", a: "نعم، من خلال جروب مخصص للمتابعة بعد انتهاء الورشة." },
 ];
 
+const BEAUTY_WHATSAPP_NUMBER = "966533515176";
+
 const TABBY_WHATSAPP_LINK =
-  "https://wa.me/966551234567?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%AA%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D8%B9%D8%A8%D8%B1%20%D8%AA%D8%A7%D8%A8%D9%8A%20(Tabby)";
+  `https://wa.me/${BEAUTY_WHATSAPP_NUMBER}?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%AA%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%B3%D9%8A%D8%B7%20%D8%B9%D8%A8%D8%B1%20%D8%AA%D8%A7%D8%A8%D9%8A%20(Tabby)`;
 
 const GOOGLE_REVIEWS = [
   {
@@ -226,7 +228,7 @@ export function BeautyLanding() {
     const baseText =
       "مرحباً، أود الاشتراك في ورشة البيوتي والتقسيط عبر تابي (Tabby)";
     setTabbyWhatsappHref(
-      `https://wa.me/966551234567?text=${encodeURIComponent(`${baseText} — كود المسوق: ${code}`)}`,
+      `https://wa.me/${BEAUTY_WHATSAPP_NUMBER}?text=${encodeURIComponent(`${baseText} — كود المسوق: ${code}`)}`,
     );
   }, []);
 
@@ -1189,7 +1191,7 @@ export function BeautyLanding() {
           <p className="text-xs text-center sm:text-start" style={{ color: "#6B7280" }}>
             © <span className="js-year">{new Date().getFullYear()}</span> ورشة البيوتي الاحترافي / بيت المصوّر. جميع الحقوق محفوظة.
           </p>
-          <a href="https://wa.me/966551234567" target="_blank" rel="noopener noreferrer"
+          <a href={`https://wa.me/${BEAUTY_WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs font-semibold transition-all rounded-full px-4 py-2"
             style={{ color: "#9CA3AF", border: "1px solid rgba(255,255,255,0.15)", minHeight: "36px" }}>
             <svg className="w-4 h-4" fill="#E65A2E" viewBox="0 0 24 24">
