@@ -27,6 +27,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { usePublicLocale } from "@/context/public-locale";
 import { siteConfig } from "@/data/site";
+import { staticOrgLogo } from "@/data/content";
+import type { HeroContent } from "@/data/admin/types";
+import type { PartnerOrg, StatItem, Testimonial } from "@/types";
 
 const ABOUT_CHECKS = [
   {
@@ -265,8 +268,16 @@ function SectionDivider() {
 }
 
 /** 1. الافتتاحية (Hero) */
-export function ProfileHero() {
+export function ProfileHero({ content }: { content?: HeroContent }) {
   const { isEn } = usePublicLocale();
+  const heroImage =
+    content?.image && content.image !== "/images/hero.jpg"
+      ? content.image
+      : "/images/hero-profile.jpg";
+  const arTitle = content?.title?.trim();
+  const arSubtitle = content?.description?.trim();
+  const arPrimaryCta = content?.primaryCta?.text?.trim() || "تعرّف على خدماتنا";
+  const arSecondaryCta = content?.secondaryCta?.text?.trim() || "فرص الشراكة";
 
   return (
     <section
@@ -277,11 +288,11 @@ export function ProfileHero() {
     >
       <div className="absolute inset-0">
         <Image
-          src="/images/hero-profile.jpg"
+          src={heroImage}
           alt={
             isEn
               ? "Bayt Al Mosawer professional training studio"
-              : "استوديو التدريب الاحترافي في بيت المصور"
+              : (content?.imageAlt || "استوديو التدريب الاحترافي في بيت المصور")
           }
           fill
           priority
@@ -322,6 +333,8 @@ export function ProfileHero() {
                   </span>{" "}
                   in the Kingdom of Saudi Arabia
                 </>
+              ) : arTitle ? (
+                arTitle
               ) : (
                 <>
                   نصنع{" "}
@@ -334,7 +347,8 @@ export function ProfileHero() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-6 sm:text-lg">
               {isEn
                 ? "Bayt Al Mosawer — the first specialized place for photography and videography education in Saudi Arabia. A certified training partner for global brands and a platform empowering Saudi talent within Vision 2030."
-                : "بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب السعودية ضمن رؤية 2030."}
+                : (arSubtitle ||
+                  "بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب السعودية ضمن رؤية 2030.")}
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
@@ -343,8 +357,8 @@ export function ProfileHero() {
                 size="lg"
                 className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
               >
-                <a href="#services">
-                  {isEn ? "Explore our services" : "تعرّف على خدماتنا"}
+                <a href={isEn ? "#services" : (content?.primaryCta?.url || "#services")}>
+                  {isEn ? "Explore our services" : arPrimaryCta}
                   {isEn ? (
                     <ArrowRight aria-hidden="true" className="ms-2 h-4 w-4" />
                   ) : (
@@ -358,8 +372,8 @@ export function ProfileHero() {
                 variant="outline"
                 className="h-12 w-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white sm:w-auto"
               >
-                <Link href="/about">
-                  {isEn ? "Partnership opportunities" : "فرص الشراكة"}
+                <Link href={isEn ? "/about" : (content?.secondaryCta?.url || "/about")}>
+                  {isEn ? "Partnership opportunities" : arSecondaryCta}
                 </Link>
               </Button>
             </div>
@@ -763,8 +777,55 @@ export function WorkshopGallerySection() {
 }
 
 /** 7. إنجازاتنا: الأرقام، شركاء النجاح، آراء المتدربين، رؤية 2030 */
-export function AchievementsSection() {
+export function AchievementsSection({
+  stats,
+  partners,
+  testimonials,
+}: {
+  stats?: StatItem[];
+  partners?: PartnerOrg[];
+  testimonials?: { title: string; description: string; items: Testimonial[] };
+}) {
   const { isEn } = usePublicLocale();
+
+  const resolvedStats =
+    !isEn && stats && stats.length > 0
+      ? stats.map((s) => ({
+          value: s.suffix === "%" ? `${s.value}%` : `${s.suffix ?? ""}${s.value}`,
+          label: s.label,
+        }))
+      : IMPACT_STATS.map((s) => ({
+          value: s.value,
+          label: isEn ? s.labelEn : s.labelAr,
+        }));
+
+  const resolvedPartners =
+    !isEn && partners && partners.length > 0
+      ? partners
+          .map((p) => ({
+            name: p.name,
+            logo: p.logo || staticOrgLogo(p.name) || "",
+          }))
+          .filter((p) => Boolean(p.logo))
+      : SUCCESS_PARTNERS.map((p) => ({
+          name: isEn ? p.nameEn : p.nameAr,
+          logo: p.logo,
+        }));
+
+  const resolvedTestimonials =
+    !isEn && testimonials && testimonials.items.length > 0
+      ? testimonials.items.map((t) => ({
+          initial: t.name.trim().charAt(0) || "م",
+          name: t.name,
+          role: t.role,
+          quote: t.text,
+        }))
+      : TRAINEE_TESTIMONIALS.map((t) => ({
+          initial: isEn ? t.initialEn : t.initialAr,
+          name: isEn ? t.nameEn : t.nameAr,
+          role: isEn ? t.roleEn : t.roleAr,
+          quote: isEn ? t.quoteEn : t.quoteAr,
+        }));
 
   return (
     <section
@@ -788,9 +849,9 @@ export function AchievementsSection() {
           <SectionDivider />
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-4 md:gap-5">
-            {IMPACT_STATS.map((stat) => (
+            {resolvedStats.map((stat) => (
               <div
-                key={stat.labelAr}
+                key={stat.label}
                 className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur sm:p-6 lg:p-8"
               >
                 <p
@@ -800,7 +861,7 @@ export function AchievementsSection() {
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-[var(--bm-gray-200)] sm:mt-2 sm:text-base">
-                  {isEn ? stat.labelEn : stat.labelAr}
+                  {stat.label}
                 </p>
               </div>
             ))}
@@ -823,9 +884,9 @@ export function AchievementsSection() {
           <SectionDivider />
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-4">
-            {SUCCESS_PARTNERS.map((partner) => (
+            {resolvedPartners.map((partner) => (
               <div
-                key={partner.nameEn}
+                key={partner.name}
                 className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm"
               >
                 <div
@@ -834,7 +895,7 @@ export function AchievementsSection() {
                 >
                   <Image
                     src={partner.logo}
-                    alt={isEn ? partner.nameEn : partner.nameAr}
+                    alt={partner.name}
                     fill
                     sizes="(max-width: 768px) 45vw, 22vw"
                     className="object-contain p-3 sm:p-5"
@@ -842,7 +903,7 @@ export function AchievementsSection() {
                 </div>
                 <div className="border-t border-white/10 bg-white/[0.04] px-3 py-2.5 text-center sm:px-4 sm:py-3">
                   <p className="text-xs font-semibold text-white sm:text-sm">
-                    {isEn ? partner.nameEn : partner.nameAr}
+                    {partner.name}
                   </p>
                 </div>
               </div>
@@ -853,28 +914,30 @@ export function AchievementsSection() {
         {/* 7c. آراء المتدربين */}
         <div className="mt-14 sm:mt-20">
           <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            {isEn ? "Trainee testimonials" : "آراء متدربينا"}
+            {isEn
+              ? "Trainee testimonials"
+              : (testimonials?.title?.trim() || "آراء متدربينا")}
           </h3>
 
           <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
-            {TRAINEE_TESTIMONIALS.map((item) => (
+            {resolvedTestimonials.map((item) => (
               <div
-                key={item.nameAr}
+                key={item.name}
                 className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
               >
                 <p className="text-base leading-relaxed text-[var(--bm-gray-100)]">
-                  &ldquo;{isEn ? item.quoteEn : item.quoteAr}&rdquo;
+                  &ldquo;{item.quote}&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)]">
-                    {isEn ? item.initialEn : item.initialAr}
+                    {item.initial}
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">
-                      {isEn ? item.nameEn : item.nameAr}
+                      {item.name}
                     </p>
                     <p className="text-xs text-[var(--bm-gray-200)]">
-                      {isEn ? item.roleEn : item.roleAr}
+                      {item.role}
                     </p>
                   </div>
                 </div>

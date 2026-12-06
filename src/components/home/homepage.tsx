@@ -18,14 +18,19 @@ import {
 
 export function HomePage() {
   const { view } = usePublicCms();
+  const home = view?.homepage;
 
   return (
     <>
-      <ProfileHero />
+      <ProfileHero content={home?.hero} />
       <VisionMissionValuesSection />
       <ServicesAndCorporateSection whatsappHref={view?.settings.whatsappHref} />
       <WorkshopGallerySection />
-      <AchievementsSection />
+      <AchievementsSection
+        stats={home?.stats}
+        partners={home?.partners}
+        testimonials={home?.testimonials}
+      />
     </>
   );
 }
