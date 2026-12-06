@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ArrowRight,
   Award,
   Camera,
   CheckCircle2,
@@ -24,99 +25,145 @@ import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { usePublicLocale } from "@/context/public-locale";
 import { siteConfig } from "@/data/site";
 
 const ABOUT_CHECKS = [
-  "منهج تدريبي عملي مبني على معايير الصناعة العالمية",
-  "بيئة استوديو احترافية مجهزة بأحدث المعدات والإضاءة",
-  "شراكات مع كبرى الجهات الحكومية والعلامات العالمية",
-  "شهادات معتمدة وتمكين فعلي لدخول سوق العمل",
+  {
+    ar: "منهج تدريبي عملي مبني على معايير الصناعة العالمية",
+    en: "Practical curriculum built on global industry standards",
+  },
+  {
+    ar: "بيئة استوديو احترافية مجهزة بأحدث المعدات والإضاءة",
+    en: "Professional studio with state-of-the-art gear & lighting",
+  },
+  {
+    ar: "شراكات مع كبرى الجهات الحكومية والعلامات العالمية",
+    en: "Strategic partnerships with government bodies and global brands",
+  },
+  {
+    ar: "شهادات معتمدة وتمكين فعلي لدخول سوق العمل",
+    en: "Certified programs that genuinely open the job market",
+  },
 ];
 
 const VISION_MISSION_VALUES = [
   {
-    title: "رؤيتنا",
-    description:
+    titleAr: "رؤيتنا",
+    titleEn: "Our Vision",
+    descAr:
       "أن نكون المرجع الإقليمي الأول في تأهيل المصوّرين والمنتجين البصريين بمعايير عالمية.",
+    descEn:
+      "To be the regional reference for training photographers and visual producers to international standards.",
   },
   {
-    title: "رسالتنا",
-    description:
+    titleAr: "رسالتنا",
+    titleEn: "Our Mission",
+    descAr:
       "تمكين المواهب السعودية والعربية بتدريب احترافي يفتح لهم أبواب سوق العمل العالمي.",
+    descEn:
+      "Empowering Saudi and Arab talent with professional training that opens global market opportunities.",
   },
   {
-    title: "قيمنا",
-    description:
+    titleAr: "قيمنا",
+    titleEn: "Our Values",
+    descAr:
       "الجودة، الشغف، الاحترافية، والشراكة طويلة الأمد مع كل من يثق بنا.",
+    descEn:
+      "Quality, passion, professionalism, and long-term partnership with everyone who trusts us.",
   },
 ];
 
 const CORE_PILLARS = [
   {
     icon: Camera,
-    title: "خبرة احترافية",
-    description: "مدربون محترفون معتمدون وذوو خبرة طويلة في الصناعة.",
+    titleAr: "خبرة احترافية",
+    titleEn: "Professional Expertise",
+    descAr: "مدربون محترفون معتمدون وذوو خبرة طويلة في الصناعة.",
+    descEn: "Certified professional trainers with deep industry experience.",
   },
   {
     icon: Users,
-    title: "تمكين الكفاءات",
-    description: "تمكين أكثر من 5,000 موهبة سعودية لدخول سوق العمل.",
+    titleAr: "تمكين الكفاءات",
+    titleEn: "Empowering Talent",
+    descAr: "تمكين أكثر من 5,000 موهبة سعودية لدخول سوق العمل.",
+    descEn: "Over 5,000 Saudi creatives empowered to enter the market.",
   },
   {
     icon: Award,
-    title: "جودة معتمدة",
-    description: "برامج تدريبية تتماشى مع معايير الصناعة العالمية.",
+    titleAr: "جودة معتمدة",
+    titleEn: "Certified Quality",
+    descAr: "برامج تدريبية تتماشى مع معايير الصناعة العالمية.",
+    descEn: "Programs aligned with global industry standards.",
   },
 ];
 
 const TRAINING_PROGRAMS = [
   {
     icon: Camera,
-    title: "أساسيات التصوير الفوتوغرافي",
-    description:
+    titleAr: "أساسيات التصوير الفوتوغرافي",
+    titleEn: "Photography Fundamentals",
+    descAr:
       "البوابة الأولى لاحتراف التصوير: الكاميرا، التكوين، التعريض، والإبداع البصري.",
+    descEn:
+      "Your gateway to professional photography: camera, composition, exposure, and visual creativity.",
   },
   {
     icon: Lightbulb,
-    title: "احتراف الإضاءة الشاملة",
-    description:
+    titleAr: "احتراف الإضاءة الشاملة",
+    titleEn: "Mastering Lighting",
+    descAr:
       "ورشة مكثفة من الصفر إلى السينمائي والفاشن — التحكم الكامل في كل لوك.",
+    descEn:
+      "An intensive workshop from the basics to cinematic and fashion lighting.",
   },
   {
     icon: Heart,
-    title: "تصوير البيوتي والفاشن",
-    description:
-      "تقنيات الاستوديو، التنقيح المتقدم، والعمل مع العارضين.",
+    titleAr: "تصوير البيوتي والفاشن",
+    titleEn: "Beauty & Fashion Photography",
+    descAr: "تقنيات الاستوديو، التنقيح المتقدم، والعمل مع العارضين.",
+    descEn: "Studio techniques, high-end retouching, and working with models.",
   },
   {
     icon: Sparkles,
-    title: "تصوير الأعراس",
-    description:
-      "توثيق احترافي للحظات الإنسانية في أصعب ظروف الإضاءة.",
+    titleAr: "تصوير الأعراس",
+    titleEn: "Wedding Photography",
+    descAr: "توثيق احترافي للحظات الإنسانية في أصعب ظروف الإضاءة.",
+    descEn:
+      "Professional documentation of human moments in challenging lighting conditions.",
   },
   {
     icon: Utensils,
-    title: "تصوير الأطعمة والمنتجات",
-    description:
+    titleAr: "تصوير الأطعمة والمنتجات",
+    titleEn: "Food & Product Photography",
+    descAr:
       "محتوى تجاري احترافي للمطاعم، العلامات التجارية، والتسويق الرقمي.",
+    descEn:
+      "Professional commercial content for restaurants, brands, and digital marketing.",
   },
   {
     icon: Film,
-    title: "احتراف الفيديو والمونتاج",
-    description:
-      "رحلة شاملة من التصوير إلى المونتاج بمستوى الإنتاج السينمائي.",
+    titleAr: "احتراف الفيديو والمونتاج",
+    titleEn: "Video & Editing Mastery",
+    descAr: "رحلة شاملة من التصوير إلى المونتاج بمستوى الإنتاج السينمائي.",
+    descEn:
+      "A complete journey from filming to editing at cinematic production quality.",
   },
   {
     icon: Smartphone,
-    title: "التصوير بالجوال",
-    description:
-      "إنتاج محتوى احترافي بأبسط الأدوات لصنّاع المحتوى.",
+    titleAr: "التصوير بالجوال",
+    titleEn: "Mobile Photography",
+    descAr: "إنتاج محتوى احترافي بأبسط الأدوات لصنّاع المحتوى.",
+    descEn:
+      "Producing professional content with the simplest tools — for content creators.",
   },
   {
     icon: GraduationCap,
-    title: "الدبلومة الشاملة",
-    description:
-      "برنامج متكامل يجمع كل المسارات لتأهيل مصوّر محترف بشكل كامل.",
+    titleAr: "الدبلومة الشاملة",
+    titleEn: "The Comprehensive Diploma",
+    descAr: "برنامج متكامل يجمع كل المسارات لتأهيل مصوّر محترف بشكل كامل.",
+    descEn:
+      "An integrated program that combines all tracks to build a fully fledged professional.",
   },
 ];
 
@@ -140,52 +187,71 @@ const WORKSHOP_GALLERY = [
 ];
 
 const IMPACT_STATS = [
-  { value: "+5,000", label: "متدرب ومتدربة" },
-  { value: "+20", label: "ورشة وبرنامج تدريبي" },
-  { value: "+10", label: "سنوات في الصناعة" },
-  { value: "99%", label: "تقييم إيجابي" },
+  { value: "+5,000", labelAr: "متدرب ومتدربة", labelEn: "Trainees" },
+  { value: "+20", labelAr: "ورشة وبرنامج تدريبي", labelEn: "Workshops & programs" },
+  { value: "+10", labelAr: "سنوات في الصناعة", labelEn: "Years in the industry" },
+  { value: "99%", labelAr: "تقييم إيجابي", labelEn: "Positive reviews" },
 ];
 
 const SUCCESS_PARTNERS = [
   {
-    name: "NANLITE",
+    nameAr: "NANLITE",
+    nameEn: "NANLITE",
     logo: "/images/nanlite-logo_brandlogos.net_jey7u.png",
   },
   {
-    name: "نيوم (NEOM)",
+    nameAr: "نيوم (NEOM)",
+    nameEn: "NEOM",
     logo: "/images/Neom.png",
   },
   {
-    name: "SONY",
+    nameAr: "SONY",
+    nameEn: "SONY",
     logo: "/images/Sony-01.png",
   },
   {
-    name: "جامعة الأعمال والتكنولوجيا (UBT)",
+    nameAr: "جامعة الأعمال والتكنولوجيا (UBT)",
+    nameEn: "University of Business & Technology (UBT)",
     logo: "/images/ubt_logo-26009518.png",
   },
 ];
 
 const TRAINEE_TESTIMONIALS = [
   {
-    initial: "ح",
-    name: "حنين",
-    role: "متدربة — تصوير البيوتي",
-    quote:
+    initialAr: "ح",
+    initialEn: "H",
+    nameAr: "حنين",
+    nameEn: "Haneen",
+    roleAr: "متدربة — تصوير البيوتي",
+    roleEn: "Trainee — Beauty Photography",
+    quoteAr:
       "بيت المصور فعلاً بيت لكل مصور. المدرب متعاون ومحترم وأمين في توصيل المعلومة.",
+    quoteEn:
+      "Bayt Al Mosawer truly is a home for every photographer. The trainer is collaborative, respectful, and faithful in delivering knowledge.",
   },
   {
-    initial: "م",
-    name: "مشاعل المشعل",
-    role: "مصوّرة محترفة",
-    quote:
+    initialAr: "م",
+    initialEn: "M",
+    nameAr: "مشاعل المشعل",
+    nameEn: "Mashael Almeshal",
+    roleAr: "مصوّرة محترفة",
+    roleEn: "Professional photographer",
+    quoteAr:
       "من أجمل الورش التدريبية. تنظيم رائع، اهتمام بأدق التفاصيل، أنصح به الجميع.",
+    quoteEn:
+      "One of the most beautiful training workshops. Great organization and attention to the smallest details. I recommend it to everyone.",
   },
   {
-    initial: "ن",
-    name: "نوف",
-    role: "متدربة — احتراف الإضاءة",
-    quote:
+    initialAr: "ن",
+    initialEn: "N",
+    nameAr: "نوف",
+    nameEn: "Nouf",
+    roleAr: "متدربة — احتراف الإضاءة",
+    roleEn: "Trainee — Mastering Lighting",
+    quoteAr:
       "أكاديمية محترمة جداً والمدرب متمكن. حسيت إن كل ريال دفعته رجع لي أضعاف.",
+    quoteEn:
+      "A very professional academy and a capable trainer. I felt every riyal I paid came back to me multiplied.",
   },
 ];
 
@@ -200,6 +266,8 @@ function SectionDivider() {
 
 /** 1. الافتتاحية (Hero) */
 export function ProfileHero() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       id="top"
@@ -210,7 +278,11 @@ export function ProfileHero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero-profile.jpg"
-          alt="استوديو التدريب الاحترافي في بيت المصور"
+          alt={
+            isEn
+              ? "Bayt Al Mosawer professional training studio"
+              : "استوديو التدريب الاحترافي في بيت المصور"
+          }
           fill
           priority
           sizes="100vw"
@@ -231,22 +303,38 @@ export function ProfileHero() {
           <div className="w-full max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[var(--bm-gray-200)] backdrop-blur sm:mb-6 sm:px-4 sm:text-sm">
               <Sparkles aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[var(--bm-orange)]" />
-              <span>الملف التعريفي الرسمي · 2026</span>
+              <span>
+                {isEn
+                  ? "Official Company Profile · 2026"
+                  : "الملف التعريفي الرسمي · 2026"}
+              </span>
             </div>
 
             <h1
               id="hero-title"
               className="text-2xl font-bold leading-[1.25] tracking-tight text-white sm:text-5xl lg:text-6xl"
             >
-              نصنع{" "}
-              <span className="text-[var(--bm-orange)]">مصوّري الجيل القادم</span>{" "}
-              في المملكة العربية السعودية
+              {isEn ? (
+                <>
+                  Crafting the{" "}
+                  <span className="text-[var(--bm-orange)]">
+                    next generation of photographers
+                  </span>{" "}
+                  in the Kingdom of Saudi Arabia
+                </>
+              ) : (
+                <>
+                  نصنع{" "}
+                  <span className="text-[var(--bm-orange)]">مصوّري الجيل القادم</span>{" "}
+                  في المملكة العربية السعودية
+                </>
+              )}
             </h1>
 
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-6 sm:text-lg">
-              بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في
-              المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب
-              السعودية ضمن رؤية 2030.
+              {isEn
+                ? "Bayt Al Mosawer — the first specialized place for photography and videography education in Saudi Arabia. A certified training partner for global brands and a platform empowering Saudi talent within Vision 2030."
+                : "بيت المصور — أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة. شريك تدريبي معتمد للعلامات العالمية، ومنصة لتمكين المواهب السعودية ضمن رؤية 2030."}
             </p>
 
             <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
@@ -256,8 +344,12 @@ export function ProfileHero() {
                 className="h-12 w-full bg-[var(--bm-orange)] px-7 text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] sm:w-auto"
               >
                 <a href="#services">
-                  تعرّف على خدماتنا
-                  <ArrowLeft aria-hidden="true" className="ms-2 h-4 w-4" />
+                  {isEn ? "Explore our services" : "تعرّف على خدماتنا"}
+                  {isEn ? (
+                    <ArrowRight aria-hidden="true" className="ms-2 h-4 w-4" />
+                  ) : (
+                    <ArrowLeft aria-hidden="true" className="ms-2 h-4 w-4" />
+                  )}
                 </a>
               </Button>
               <Button
@@ -266,7 +358,9 @@ export function ProfileHero() {
                 variant="outline"
                 className="h-12 w-full border-white/25 bg-white/5 px-7 text-base font-semibold text-white hover:bg-white/15 hover:text-white sm:w-auto"
               >
-                <Link href="/about">فرص الشراكة</Link>
+                <Link href="/about">
+                  {isEn ? "Partnership opportunities" : "فرص الشراكة"}
+                </Link>
               </Button>
             </div>
           </div>
@@ -278,6 +372,8 @@ export function ProfileHero() {
 
 /** 2. من نحن */
 export function AboutSection() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       id="about"
@@ -290,45 +386,81 @@ export function AboutSection() {
           <Reveal>
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
-                من نحن
+                {isEn ? "ABOUT US" : "من نحن"}
               </p>
               <h2
                 id="about-title"
                 className="mt-3 text-2xl font-bold leading-snug tracking-tight text-white sm:text-4xl lg:text-5xl"
               >
-                بيت لكل من يرى العالم{" "}
-                <span className="text-[var(--bm-orange)]">من خلف العدسة</span>
+                {isEn ? (
+                  <>
+                    A home for everyone who sees the world{" "}
+                    <span className="text-[var(--bm-orange)]">through the lens</span>
+                  </>
+                ) : (
+                  <>
+                    بيت لكل من يرى العالم{" "}
+                    <span className="text-[var(--bm-orange)]">من خلف العدسة</span>
+                  </>
+                )}
               </h2>
 
               <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--bm-gray-200)]">
-                <p>
-                  <strong className="font-bold text-white">بيت المصور</strong> هو
-                  أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة
-                  العربية السعودية، تأسس عام 2018 في مدينة جدة على يد نخبة من المصوّرين
-                  والمدرّبين المحترفين.
-                </p>
-                <p>
-                  نؤمن بأن الإبداع البصري يُتعلَّم، ولذلك صمّمنا برامجنا لتكون تجربة
-                  عملية متكاملة، تجمع بين المعرفة الأكاديمية والتطبيق الميداني داخل
-                  بيئة استوديو مجهّزة بأحدث المعدّات والإضاءة الاحترافية.
-                </p>
-                <p>
-                  على مدى أكثر من سبع سنوات، خرّجنا أكثر من{" "}
-                  <strong className="font-bold text-white">5,000 مصوّر ومصوّرة</strong>
-                  ، وشاركنا في تدريب فرق تابعة لجهات حكومية ومؤسسات دولية، مساهمين
-                  بذلك في تحقيق أهداف رؤية المملكة 2030 لتمكين الكوادر الإبداعية.
-                </p>
+                {isEn ? (
+                  <>
+                    <p>
+                      <strong className="font-bold text-white">Bayt Al Mosawer</strong> is
+                      the first specialized place for photography and videography education
+                      in the Kingdom of Saudi Arabia, founded in 2018 in Jeddah by a group
+                      of professional photographers and trainers.
+                    </p>
+                    <p>
+                      We believe creative vision can be taught. Our programs combine
+                      academic foundations with field practice inside a studio equipped
+                      with the latest gear and professional lighting.
+                    </p>
+                    <p>
+                      Over more than seven years, we have graduated more than{" "}
+                      <strong className="font-bold text-white">5,000 photographers</strong>
+                      , trained teams from government and international institutions, and
+                      contributed to Vision 2030&apos;s mission of empowering creative
+                      talent.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong className="font-bold text-white">بيت المصور</strong> هو
+                      أول مكان متخصص في تعليم التصوير الفوتوغرافي والفيديو في المملكة
+                      العربية السعودية، تأسس عام 2018 في مدينة جدة على يد نخبة من
+                      المصوّرين والمدرّبين المحترفين.
+                    </p>
+                    <p>
+                      نؤمن بأن الإبداع البصري يُتعلَّم، ولذلك صمّمنا برامجنا لتكون تجربة
+                      عملية متكاملة، تجمع بين المعرفة الأكاديمية والتطبيق الميداني داخل
+                      بيئة استوديو مجهّزة بأحدث المعدّات والإضاءة الاحترافية.
+                    </p>
+                    <p>
+                      على مدى أكثر من سبع سنوات، خرّجنا أكثر من{" "}
+                      <strong className="font-bold text-white">
+                        5,000 مصوّر ومصوّرة
+                      </strong>
+                      ، وشاركنا في تدريب فرق تابعة لجهات حكومية ومؤسسات دولية، مساهمين
+                      بذلك في تحقيق أهداف رؤية المملكة 2030 لتمكين الكوادر الإبداعية.
+                    </p>
+                  </>
+                )}
               </div>
 
               <ul className="mt-7 space-y-3">
                 {ABOUT_CHECKS.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
+                  <li key={item.ar} className="flex items-start gap-3">
                     <CheckCircle2
                       aria-hidden="true"
                       className="mt-0.5 h-5 w-5 shrink-0 text-[var(--bm-orange)]"
                     />
                     <span className="text-sm font-medium text-[var(--bm-gray-100)] sm:text-base">
-                      {item}
+                      {isEn ? item.en : item.ar}
                     </span>
                   </li>
                 ))}
@@ -340,7 +472,11 @@ export function AboutSection() {
             <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-2xl shadow-[var(--bm-orange)]/10 sm:aspect-[3/4]">
               <Image
                 src="/images/about-profile.jpg"
-                alt="ورشة عمل تدريبية داخل استوديو بيت المصور"
+                alt={
+                  isEn
+                    ? "Hands-on training workshop inside Bayt Al Mosawer studio"
+                    : "ورشة عمل تدريبية داخل استوديو بيت المصور"
+                }
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover object-center"
@@ -355,22 +491,24 @@ export function AboutSection() {
 
 /** 3. الرؤية والرسالة والقيم */
 export function VisionMissionValuesSection() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       style={brandTokens}
-      aria-label="الرؤية والرسالة والقيم"
+      aria-label={isEn ? "Vision, Mission and Values" : "الرؤية والرسالة والقيم"}
       className="overflow-x-clip bg-[var(--bm-ink)] py-12 text-white sm:py-16 lg:py-20"
     >
       <Container>
         <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {VISION_MISSION_VALUES.map((item, idx) => (
-            <Reveal key={item.title} delay={idx * 90}>
+            <Reveal key={item.titleAr} delay={idx * 90}>
               <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-colors hover:border-[var(--bm-orange)]/40 sm:p-8">
                 <h3 className="text-xl font-bold text-[var(--bm-orange)]">
-                  {item.title}
+                  {isEn ? item.titleEn : item.titleAr}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
-                  {item.description}
+                  {isEn ? item.descEn : item.descAr}
                 </p>
               </div>
             </Reveal>
@@ -383,10 +521,12 @@ export function VisionMissionValuesSection() {
 
 /** 4. ركائز القيمة الأساسية */
 export function CorePillarsSection() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       style={brandTokens}
-      aria-label="ركائز القيمة"
+      aria-label={isEn ? "Core Value Pillars" : "ركائز القيمة"}
       className="overflow-x-clip bg-[var(--bm-ink)] py-12 text-white sm:py-16 lg:py-20"
     >
       <Container>
@@ -394,16 +534,16 @@ export function CorePillarsSection() {
           {CORE_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <Reveal key={pillar.title} delay={idx * 90}>
+              <Reveal key={pillar.titleAr} delay={idx * 90}>
                 <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
-                    {pillar.title}
+                    {isEn ? pillar.titleEn : pillar.titleAr}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
-                    {pillar.description}
+                    {isEn ? pillar.descEn : pillar.descAr}
                   </p>
                 </div>
               </Reveal>
@@ -421,6 +561,7 @@ export function ServicesAndCorporateSection({
 }: {
   whatsappHref?: string;
 }) {
+  const { isEn } = usePublicLocale();
   const [company, setCompany] = useState("");
   const [contactPerson, setContactPerson] = useState("");
   const [phone, setPhone] = useState("");
@@ -428,13 +569,21 @@ export function ServicesAndCorporateSection({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const message = [
-      "السلام عليكم، طلب خدمة مخصصة للشركات:",
-      `اسم الشركة: ${company}`,
-      `مسؤول التواصل: ${contactPerson}`,
-      `رقم الجوال: ${phone}`,
-      `الخدمة المطلوبة: ${serviceDetails}`,
-    ].join("\n");
+    const message = isEn
+      ? [
+          "Hello, Corporate Custom Training Inquiry:",
+          `Company name: ${company}`,
+          `Contact person: ${contactPerson}`,
+          `Phone number: ${phone}`,
+          `Requested service: ${serviceDetails}`,
+        ].join("\n")
+      : [
+          "السلام عليكم، طلب خدمة مخصصة للشركات:",
+          `اسم الشركة: ${company}`,
+          `مسؤول التواصل: ${contactPerson}`,
+          `رقم الجوال: ${phone}`,
+          `الخدمة المطلوبة: ${serviceDetails}`,
+        ].join("\n");
 
     const baseHref = whatsappHref?.split("?")[0] || `https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`;
     const url = `${baseHref}?text=${encodeURIComponent(message)}`;
@@ -451,16 +600,18 @@ export function ServicesAndCorporateSection({
       <Container>
         <div className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
-            خدماتنا
+            {isEn ? "OUR SERVICES" : "خدماتنا"}
           </p>
           <h2
             id="services-title"
             className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
-            برامج تدريبية احترافية
+            {isEn ? "Professional training programs" : "برامج تدريبية احترافية"}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-4 sm:text-lg">
-            مسارات تعليمية مصمّمة بمعايير الصناعة العالمية، نُقدّمها حضورياً وأونلاين.
+            {isEn
+              ? "Learning tracks designed to global industry standards, delivered both on-site and online."
+              : "مسارات تعليمية مصمّمة بمعايير الصناعة العالمية، نُقدّمها حضورياً وأونلاين."}
           </p>
           <SectionDivider />
         </div>
@@ -469,7 +620,7 @@ export function ServicesAndCorporateSection({
           {TRAINING_PROGRAMS.map((program, idx) => {
             const Icon = program.icon;
             return (
-              <Reveal key={program.title} delay={idx * 50}>
+              <Reveal key={program.titleAr} delay={idx * 50}>
                 <Link
                   href="/courses"
                   className="group block h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60 sm:p-7"
@@ -478,10 +629,10 @@ export function ServicesAndCorporateSection({
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-white group-hover:text-[var(--bm-orange)]">
-                    {program.title}
+                    {isEn ? program.titleEn : program.titleAr}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
-                    {program.description}
+                    {isEn ? program.descEn : program.descAr}
                   </p>
                 </Link>
               </Reveal>
@@ -496,11 +647,14 @@ export function ServicesAndCorporateSection({
         >
           <div className="max-w-2xl">
             <h3 className="text-xl font-bold text-white sm:text-3xl">
-              حلول مخصصة للشركات والعلامات التجارية
+              {isEn
+                ? "Tailored solutions for brands & corporations"
+                : "حلول مخصصة للشركات والعلامات التجارية"}
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
-              نُصمّم برامج تدريبية وفعاليات احترافية بناءً على احتياجات شركائنا. اكتب
-              بيانات شركتك والخدمة المطلوبة وسنتواصل معك مباشرة عبر واتساب.
+              {isEn
+                ? "We design custom training programs and events for our partners. Fill in your company details and the service you need — we'll get back to you on WhatsApp."
+                : "نُصمّم برامج تدريبية وفعاليات احترافية بناءً على احتياجات شركائنا. اكتب بيانات شركتك والخدمة المطلوبة وسنتواصل معك مباشرة عبر واتساب."}
             </p>
           </div>
 
@@ -509,16 +663,16 @@ export function ServicesAndCorporateSection({
               required
               value={company}
               onChange={(e) => setCompany(e.target.value)}
-              placeholder="اسم الشركة"
-              aria-label="اسم الشركة"
+              placeholder={isEn ? "Company name" : "اسم الشركة"}
+              aria-label={isEn ? "Company name" : "اسم الشركة"}
               className="h-12 border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70"
             />
             <Input
               required
               value={contactPerson}
               onChange={(e) => setContactPerson(e.target.value)}
-              placeholder="اسم مسؤول التواصل"
-              aria-label="اسم مسؤول التواصل"
+              placeholder={isEn ? "Contact person" : "اسم مسؤول التواصل"}
+              aria-label={isEn ? "Contact person" : "اسم مسؤول التواصل"}
               className="h-12 border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70"
             />
             <Input
@@ -527,9 +681,13 @@ export function ServicesAndCorporateSection({
               dir="ltr"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="رقم الجوال"
-              aria-label="رقم الجوال"
-              className="h-12 border-white/15 bg-white/5 text-right text-white placeholder:text-[var(--bm-gray-200)]/70"
+              placeholder={isEn ? "Phone number" : "رقم الجوال"}
+              aria-label={isEn ? "Phone number" : "رقم الجوال"}
+              className={
+                isEn
+                  ? "h-12 border-white/15 bg-white/5 text-left text-white placeholder:text-[var(--bm-gray-200)]/70"
+                  : "h-12 border-white/15 bg-white/5 text-right text-white placeholder:text-[var(--bm-gray-200)]/70"
+              }
             />
             <div className="hidden md:block" aria-hidden="true" />
             <Textarea
@@ -537,8 +695,12 @@ export function ServicesAndCorporateSection({
               rows={3}
               value={serviceDetails}
               onChange={(e) => setServiceDetails(e.target.value)}
-              placeholder="الخدمة المطلوبة (مثال: تدريب مصوري الشركة)"
-              aria-label="الخدمة المطلوبة"
+              placeholder={
+                isEn
+                  ? "Requested service (e.g. corporate photographer training)"
+                  : "الخدمة المطلوبة (مثال: تدريب مصوري الشركة)"
+              }
+              aria-label={isEn ? "Requested service" : "الخدمة المطلوبة"}
               className="border-white/15 bg-white/5 text-white placeholder:text-[var(--bm-gray-200)]/70 md:col-span-2"
             />
             <Button
@@ -547,7 +709,7 @@ export function ServicesAndCorporateSection({
               className="h-12 bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)] hover:bg-white hover:text-[var(--bm-ink)] md:col-span-2"
             >
               <Send aria-hidden="true" className="me-2 h-4 w-4" />
-              إرسال عبر واتساب
+              {isEn ? "Send via WhatsApp" : "إرسال عبر واتساب"}
             </Button>
           </form>
         </div>
@@ -558,6 +720,8 @@ export function ServicesAndCorporateSection({
 
 /** 6. أعمالنا — من داخل ورش العمل */
 export function WorkshopGallerySection() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       style={brandTokens}
@@ -567,13 +731,13 @@ export function WorkshopGallerySection() {
       <Container>
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
-            أعمالنا
+            {isEn ? "OUR WORK" : "أعمالنا"}
           </p>
           <h2
             id="gallery-title"
             className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
-            من داخل الورش التدريبية
+            {isEn ? "From inside our workshops" : "من داخل الورش التدريبية"}
           </h2>
         </div>
 
@@ -600,6 +764,8 @@ export function WorkshopGallerySection() {
 
 /** 7. إنجازاتنا: الأرقام، شركاء النجاح، آراء المتدربين، رؤية 2030 */
 export function AchievementsSection() {
+  const { isEn } = usePublicLocale();
+
   return (
     <section
       id="achievements"
@@ -611,20 +777,20 @@ export function AchievementsSection() {
         {/* 7a. أثرنا بالأرقام */}
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
-            الإنجازات
+            {isEn ? "ACHIEVEMENTS" : "الإنجازات"}
           </p>
           <h2
             id="achievements-title"
             className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
-            إنجازاتنا بالأرقام
+            {isEn ? "Our impact in numbers" : "إنجازاتنا بالأرقام"}
           </h2>
           <SectionDivider />
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 md:grid-cols-4 md:gap-5">
             {IMPACT_STATS.map((stat) => (
               <div
-                key={stat.label}
+                key={stat.labelAr}
                 className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-center backdrop-blur sm:p-6 lg:p-8"
               >
                 <p
@@ -634,7 +800,7 @@ export function AchievementsSection() {
                   {stat.value}
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-[var(--bm-gray-200)] sm:mt-2 sm:text-base">
-                  {stat.label}
+                  {isEn ? stat.labelEn : stat.labelAr}
                 </p>
               </div>
             ))}
@@ -644,26 +810,31 @@ export function AchievementsSection() {
         {/* 7b. شركاء النجاح */}
         <div className="mt-14 sm:mt-20">
           <p className="text-xs font-bold uppercase tracking-widest text-[var(--bm-orange)]">
-            بثقة
+            {isEn ? "TRUSTED BY" : "بثقة"}
           </p>
           <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl">
-            شركاء النجاح
+            {isEn ? "Success Partners" : "شركاء النجاح"}
           </h3>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:text-base">
-            فخورون بثقة جهات حكومية وعلامات عالمية في الصناعة البصرية.
+            {isEn
+              ? "Proud to be trusted by government bodies and global brands in the visual industry."
+              : "فخورون بثقة جهات حكومية وعلامات عالمية في الصناعة البصرية."}
           </p>
           <SectionDivider />
 
           <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 md:grid-cols-4">
             {SUCCESS_PARTNERS.map((partner) => (
               <div
-                key={partner.name}
+                key={partner.nameEn}
                 className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-sm"
               >
-                <div className="relative flex aspect-[5/3] items-center justify-center bg-white p-4 sm:p-6">
+                <div
+                  data-partner-logo="true"
+                  className="relative flex aspect-[5/3] items-center justify-center bg-white p-4 sm:p-6"
+                >
                   <Image
                     src={partner.logo}
-                    alt={partner.name}
+                    alt={isEn ? partner.nameEn : partner.nameAr}
                     fill
                     sizes="(max-width: 768px) 45vw, 22vw"
                     className="object-contain p-3 sm:p-5"
@@ -671,7 +842,7 @@ export function AchievementsSection() {
                 </div>
                 <div className="border-t border-white/10 bg-white/[0.04] px-3 py-2.5 text-center sm:px-4 sm:py-3">
                   <p className="text-xs font-semibold text-white sm:text-sm">
-                    {partner.name}
+                    {isEn ? partner.nameEn : partner.nameAr}
                   </p>
                 </div>
               </div>
@@ -682,25 +853,29 @@ export function AchievementsSection() {
         {/* 7c. آراء المتدربين */}
         <div className="mt-14 sm:mt-20">
           <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            آراء متدربينا
+            {isEn ? "Trainee testimonials" : "آراء متدربينا"}
           </h3>
 
           <div className="mt-6 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
             {TRAINEE_TESTIMONIALS.map((item) => (
               <div
-                key={item.name}
+                key={item.nameAr}
                 className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
               >
                 <p className="text-base leading-relaxed text-[var(--bm-gray-100)]">
-                  &ldquo;{item.quote}&rdquo;
+                  &ldquo;{isEn ? item.quoteEn : item.quoteAr}&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)]">
-                    {item.initial}
+                    {isEn ? item.initialEn : item.initialAr}
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white">{item.name}</p>
-                    <p className="text-xs text-[var(--bm-gray-200)]">{item.role}</p>
+                    <p className="text-sm font-bold text-white">
+                      {isEn ? item.nameEn : item.nameAr}
+                    </p>
+                    <p className="text-xs text-[var(--bm-gray-200)]">
+                      {isEn ? item.roleEn : item.roleAr}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -711,12 +886,12 @@ export function AchievementsSection() {
         {/* 7d. بطاقة رؤية 2030 */}
         <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white shadow-xl backdrop-blur sm:mt-16 sm:p-10 md:p-14">
           <h3 className="text-xl font-bold text-[var(--bm-orange)] sm:text-3xl">
-            رؤية 2030
+            {isEn ? "Vision 2030" : "رؤية 2030"}
           </h3>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--bm-gray-200)] sm:mt-4 sm:text-lg">
-            نساهم بشكل مباشر في تحقيق أهداف رؤية المملكة 2030 من خلال تأهيل الكوادر
-            السعودية في قطاع الصناعة الإبداعية والترفيه، وتمكينهم من المنافسة في سوق
-            العمل المحلي والإقليمي، وبناء صناعة محتوى بصري تعكس هوية المملكة الجديدة.
+            {isEn
+              ? "We contribute directly to Saudi Vision 2030 by qualifying Saudi talent in the creative and entertainment industries, enabling them to compete in local and regional markets, and helping build a visual content industry that reflects the Kingdom's new identity."
+              : "نساهم بشكل مباشر في تحقيق أهداف رؤية المملكة 2030 من خلال تأهيل الكوادر السعودية في قطاع الصناعة الإبداعية والترفيه، وتمكينهم من المنافسة في سوق العمل المحلي والإقليمي، وبناء صناعة محتوى بصري تعكس الهوية الجديدة للمملكة."}
           </p>
         </div>
       </Container>

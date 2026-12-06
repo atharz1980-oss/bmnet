@@ -971,3 +971,87 @@ html:has([data-admin-root]) {
     scrollbar-color: var(--charcoal-300) transparent;
   }
 }
+
+/* ============================================================
+   PUBLIC SITE UNIFIED DARK THEME
+   يُطبَّق على صفحات الموقع العام فقط (التي تحتوي Navbar في ChromeGate)،
+   ولا يمس /admin أو /lp.
+   ============================================================ */
+html:has(> body > header) {
+  --background: #1D1D1B;
+  --foreground: #F5F5F7;
+
+  --surface: #1D1D1B;
+  --surface-elevated: #252523;
+  --surface-muted: #2B2B29;
+
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #DADADA;
+  --text-muted: #A1A1AA;
+
+  --card: #252523;
+  --card-foreground: #F5F5F7;
+  --popover: #252523;
+  --popover-foreground: #F5F5F7;
+  --secondary: #252523;
+  --secondary-foreground: #F5F5F7;
+  --muted: #252523;
+  --muted-foreground: #B2B2C0;
+  --input: rgba(255, 255, 255, 0.14);
+}
+
+html:has(> body > header) body {
+  background-color: #1D1D1B;
+  color: #F5F5F7;
+}
+
+body:has(> header) #main-content .bg-white:not([data-partner-logo]) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+body:has(> header) #main-content .bg-charcoal-50,
+body:has(> header) #main-content .bg-charcoal-100,
+body:has(> header) #main-content .bg-brand-50 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+body:has(> header) #main-content .text-charcoal-950,
+body:has(> header) #main-content .text-charcoal-900,
+body:has(> header) #main-content .text-charcoal-800 {
+  color: #FFFFFF;
+}
+
+body:has(> header) #main-content .text-charcoal-700,
+body:has(> header) #main-content .text-charcoal-600,
+body:has(> header) #main-content .text-charcoal-500 {
+  color: #D4D4D8;
+}
+
+body:has(> header) #main-content .text-charcoal-400 {
+  color: #A1A1AA;
+}
+
+body:has(> header) #main-content .text-brand-700 {
+  color: var(--brand-400);
+}
+
+body:has(> header) #main-content .border-charcoal-100,
+body:has(> header) #main-content .border-charcoal-200,
+body:has(> header) #main-content .border-charcoal-200\/70,
+body:has(> header) #main-content .border-charcoal-200\/80,
+body:has(> header) #main-content .border-charcoal-300 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body:has(> header) #main-content :is(input, textarea, select) {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body:has(> header) #main-content select option {
+  background-color: #1D1D1B;
+  color: #FFFFFF;
+}

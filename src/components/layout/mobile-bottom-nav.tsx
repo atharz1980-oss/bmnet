@@ -5,16 +5,18 @@ import { usePathname } from "next/navigation";
 import { Home, GraduationCap, Users, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { brandTokens } from "@/components/brand/brand-tokens";
+import { usePublicLocale } from "@/context/public-locale";
 
 const TABS = [
-  { href: "/", label: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629", icon: Home, match: (p: string) => p === "/" },
-  { href: "/courses", label: "\u0627\u0644\u062f\u0648\u0631\u0627\u062a", icon: GraduationCap, match: (p: string) => p.startsWith("/courses") },
-  { href: "/community", label: "\u0627\u0644\u0645\u062c\u062a\u0645\u0639", icon: Users, match: (p: string) => p.startsWith("/community") },
-  { href: "/account", label: "\u062d\u0633\u0627\u0628\u064a", icon: User, match: (p: string) => p.startsWith("/account") },
+  { href: "/", labelAr: "الرئيسية", labelEn: "Home", icon: Home, match: (p: string) => p === "/" },
+  { href: "/courses", labelAr: "الدورات", labelEn: "Courses", icon: GraduationCap, match: (p: string) => p.startsWith("/courses") },
+  { href: "/community", labelAr: "المجتمع", labelEn: "Community", icon: Users, match: (p: string) => p.startsWith("/community") },
+  { href: "/account", labelAr: "حسابي", labelEn: "Account", icon: User, match: (p: string) => p.startsWith("/account") },
 ];
 
 export function PublicMobileBottomNav() {
   const pathname = usePathname() ?? "";
+  const { isEn } = usePublicLocale();
 
   return (
     <nav
@@ -38,7 +40,7 @@ export function PublicMobileBottomNav() {
               >
                 {active ? <span aria-hidden="true" className="absolute inset-x-3 top-0 h-0.5 bg-[var(--bm-orange)]" /> : null}
                 <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
-                <span className="truncate">{tab.label}</span>
+                <span className="truncate">{isEn ? tab.labelEn : tab.labelAr}</span>
               </Link>
             </li>
           );

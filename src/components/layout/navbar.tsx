@@ -16,6 +16,9 @@ import { CartLink } from "@/components/layout/cart-link";
 import { Logo } from "@/components/brand/logo";
 import { brandTokens } from "@/components/brand/brand-tokens";
 import { PublicMobileBottomNav } from "./mobile-bottom-nav";
+import { LanguageSwitch } from "./language-switch";
+import { usePublicLocale } from "@/context/public-locale";
+import { translateNavLabel } from "@/data/en-labels";
 import { cn } from "@/lib/utils";
 
 /*
@@ -36,6 +39,7 @@ export function Navbar() {
   const [coursesOpen, setCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   /* Checkpoint 7: اسم الموقع والشعار والهاتف/واتساب من إعدادات الـ CMS بعد الترطيب */
+  const { isEn } = usePublicLocale();
   const { view } = usePublicCms();
   const settings = view?.settings;
   const siteNameAr = settings?.siteNameAr ?? siteConfig.nameAr;
@@ -172,7 +176,7 @@ export function Navbar() {
                         aria-haspopup="true"
                         aria-expanded={coursesOpen}
                       >
-                        {link.label}
+                        {translateNavLabel(link.href, link.label, isEn)}
                         {isActive(link.href) && (
                           <span
                             aria-hidden="true"
@@ -236,7 +240,7 @@ export function Navbar() {
                       )}
                       aria-current={isActive(link.href) ? "page" : undefined}
                     >
-                      {link.label}
+                      {translateNavLabel(link.href, link.label, isEn)}
                       {isActive(link.href) && (
                         <span
                           aria-hidden="true"
@@ -257,10 +261,11 @@ export function Navbar() {
               className="hidden xl:flex"
               iconClassName="text-[var(--bm-gray-200)] hover:bg-white/10 hover:text-[var(--bm-white)]"
             />
+            <LanguageSwitch />
             <AccountLink variant="navbar" />
             <CartLink variant="navbar" />
             <Button asChild size="sm" className={cn("hidden px-5 lg:inline-flex lg:h-10", ctaClass)}>
-              <Link href="/courses">احجز دورتك</Link>
+              <Link href="/courses">{isEn ? "Book a Course" : "احجز دورتك"}</Link>
             </Button>
 
             {/* زر قائمة الموبايل */}
@@ -309,7 +314,7 @@ export function Navbar() {
                           isActive(link.href) ? linkActive : "text-[var(--bm-white)]"
                         )}
                       >
-                        {link.label}
+                        {translateNavLabel(link.href, link.label, isEn)}
                       </Link>
                       {/* هدف لمس 44px (كان 36px) */}
                       <button
@@ -352,7 +357,7 @@ export function Navbar() {
                       )}
                       aria-current={isActive(link.href) ? "page" : undefined}
                     >
-                      {link.label}
+                      {translateNavLabel(link.href, link.label, isEn)}
                     </Link>
                   </li>
                 )
@@ -362,7 +367,9 @@ export function Navbar() {
 
           <div className="mt-6 space-y-3 border-t border-white/10 pt-6">
             <Button asChild size="lg" className={cn("w-full", ctaClass)}>
-              <Link href="/courses" onClick={closeMobileMenu}>احجز دورتك</Link>
+              <Link href="/courses" onClick={closeMobileMenu}>
+                {isEn ? "Book a Course" : "احجز دورتك"}
+              </Link>
             </Button>
             <AccountLink variant="mobile" onNavigate={closeMobileMenu} />
             <CartLink variant="mobile" onNavigate={closeMobileMenu} />

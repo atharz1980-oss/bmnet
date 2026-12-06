@@ -18,6 +18,8 @@ import { AccountLink } from "@/components/layout/account-link";
 import { Logo } from "@/components/brand/logo";
 import { brandTokens } from "@/components/brand/brand-tokens";
 import { BrandCoreShape } from "@/components/brand/brand-shape";
+import { usePublicLocale } from "@/context/public-locale";
+import { translateNavLabel } from "@/data/en-labels";
 
 /*
  * المرحلة B2: ألوان الهوية الرسمية (رموز --bm-* من brand-tokens على الفوتر وحده).
@@ -28,6 +30,7 @@ const footerLink = "inline-flex min-h-11 items-center transition-colors hover:te
 /** تذييل الموقع — نبذة، روابط، سياسات، بيانات تواصل */
 export function Footer() {
   const year = 2026; // تثبيت السنة لتجنّب اختلاف الخادم والمتصفح — بيانات تجريبية
+  const { isEn } = usePublicLocale();
   const { view } = usePublicCms();
   const settings = view?.settings;
   const footer = settings?.footer;
@@ -41,10 +44,13 @@ export function Footer() {
   ).filter((link) => link.href !== "/spaces" && link.href !== "/rentals");
   const legalLinksNav = footer?.legalLinks ?? policyLinks;
   const socialItems = footer?.socialLinks ?? staticSocialLinks;
-  const aboutText =
-    footer?.aboutText ??
-    "مركز متخصص في التدريب على التصوير الفوتوغرافي والفيديو وصناعة المحتوى في جدة، ببرامج عملية للأفراد والشركات يقدمها مدربون محترفون.";
-  const copyright = footer?.copyright ?? `© ${year} ${siteConfig.nameAr} — جميع الحقوق محفوظة`;
+  const aboutText = isEn
+    ? "The first specialized place for teaching photography, videography, and content creation in Jeddah, Saudi Arabia — offering hands-on programs for individuals and corporations."
+    : (footer?.aboutText ??
+      "مركز متخصص في التدريب على التصوير الفوتوغرافي والفيديو وصناعة المحتوى في جدة، ببرامج عملية للأفراد والشركات يقدمها مدربون محترفون.");
+  const copyright = isEn
+    ? `© ${year} ${siteNameEn} — All rights reserved`
+    : (footer?.copyright ?? `© ${year} ${siteConfig.nameAr} — جميع الحقوق محفوظة`);
   const phoneHref = `tel:${settings?.phone ?? siteConfig.phone}`;
   const phoneDisplay = settings?.phoneDisplay ?? siteConfig.phoneDisplay;
   const whatsappHref = settings?.whatsappHref ?? siteConfig.whatsappLink;
@@ -89,13 +95,13 @@ export function Footer() {
           {/* روابط سريعة */}
           <nav aria-label="روابط سريعة" className="lg:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">
-              روابط سريعة
+              {isEn ? "Quick Links" : "روابط سريعة"}
             </h2>
             <ul className="mt-4 space-y-1 text-sm lg:space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={footerLink}>
-                    {link.label}
+                    {translateNavLabel(link.href, link.label, isEn)}
                   </Link>
                 </li>
               ))}
@@ -107,13 +113,15 @@ export function Footer() {
           </nav>
 
           {/* السياسات */}
-          <nav aria-label="السياسات" className="lg:col-span-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">السياسات</h2>
+          <nav aria-label={isEn ? "Policies" : "السياسات"} className="lg:col-span-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">
+              {isEn ? "Policies" : "السياسات"}
+            </h2>
             <ul className="mt-4 space-y-1 text-sm lg:space-y-2.5">
               {legalLinksNav.map((policy) => (
                 <li key={policy.href}>
                   <Link href={policy.href} className={footerLink}>
-                    {policy.label}
+                    {translateNavLabel(policy.href, policy.label, isEn)}
                   </Link>
                 </li>
               ))}
@@ -122,7 +130,9 @@ export function Footer() {
 
           {/* بيانات التواصل */}
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">تواصل معنا</h2>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[var(--bm-white)]">
+              {isEn ? "Contact Us" : "تواصل معنا"}
+            </h2>
             <ul className="mt-4 space-y-3 text-sm">
               {(!channels || channels.phone) && (
                 <li>
@@ -146,7 +156,7 @@ export function Footer() {
                     className="flex min-h-11 items-center gap-2.5 transition-colors hover:text-[var(--bm-white)] lg:min-h-6"
                   >
                     <WhatsAppIcon className="h-4 w-4 shrink-0 text-[var(--bm-orange)]" />
-                    <span>واتساب</span>
+                    <span>{isEn ? "WhatsApp" : "واتساب"}</span>
                     <span className="num-ltr" dir="ltr">
                       {phoneDisplay}
                     </span>
