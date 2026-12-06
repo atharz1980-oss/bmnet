@@ -10,7 +10,6 @@ import { usePublicCms } from "@/context/public-cms";
 
 import {
   AchievementsSection,
-  CorePillarsSection,
   ProfileHero,
   ServicesAndCorporateSection,
   VisionMissionValuesSection,
@@ -24,7 +23,6 @@ export function HomePage() {
     <>
       <ProfileHero />
       <VisionMissionValuesSection />
-      <CorePillarsSection />
       <ServicesAndCorporateSection whatsappHref={view?.settings.whatsappHref} />
       <WorkshopGallerySection />
       <AchievementsSection />

@@ -883,6 +883,28 @@ export function AchievementsSection() {
           </div>
         </div>
 
+        {/* 7c-2. ركائز القيمة الأساسية (تحت آراء متدربينا) */}
+        <div className="mt-14 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-3">
+          {CORE_PILLARS.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <Reveal key={pillar.titleAr} delay={idx * 90}>
+                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
+                    <Icon aria-hidden="true" className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
+                    {isEn ? pillar.titleEn : pillar.titleAr}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
+                    {isEn ? pillar.descEn : pillar.descAr}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
         {/* 7d. بطاقة رؤية 2030 */}
         <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white shadow-xl backdrop-blur sm:mt-16 sm:p-10 md:p-14">
           <h3 className="text-xl font-bold text-[var(--bm-orange)] sm:text-3xl">

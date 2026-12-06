@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "./container";
 import { usePublicLocale } from "@/context/public-locale";
-import { translateBreadcrumbLabel } from "@/data/en-labels";
+import { translateBreadcrumbLabel, translatePageHeaderText } from "@/data/en-labels";
 
 interface PageHeaderProps {
   title: string;
@@ -30,8 +30,12 @@ export function PageHeader({
   imageAlt,
 }: PageHeaderProps) {
   const { isEn } = usePublicLocale();
-  const displayTitle = isEn && titleEn ? titleEn : title;
-  const displayDescription = isEn && descriptionEn ? descriptionEn : description;
+  const displayTitle = isEn
+    ? (titleEn ?? translatePageHeaderText(title, true))
+    : title;
+  const displayDescription = isEn
+    ? (descriptionEn ?? (description ? translatePageHeaderText(description, true) : undefined))
+    : description;
 
   return (
     <header className="relative overflow-hidden bg-charcoal-950 text-white">
