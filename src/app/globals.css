@@ -1012,6 +1012,33 @@ body:has(> header) #main-content .bg-white:not([data-partner-logo]) {
   background-color: rgba(255, 255, 255, 0.04);
 }
 
+body:has(> header) #main-content .bg-card {
+  background-color: #252523;
+  color: #F5F5F7;
+}
+
+body:has(> header) #main-content .bg-muted {
+  background-color: #2B2B29;
+}
+
+body:has(> header) #main-content .text-foreground,
+body:has(> header) #main-content .text-card-foreground {
+  color: #FFFFFF;
+}
+
+body:has(> header) #main-content .text-muted-foreground {
+  color: #C4C4CE;
+}
+
+body:has(> header) #main-content .border-border,
+body:has(> header) #main-content .border-input {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+body:has(> header) #main-content :is(input, textarea)::placeholder {
+  color: #9CA3AF;
+}
+
 body:has(> header) #main-content .bg-background {
   background-color: #1D1D1B;
 }
