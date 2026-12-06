@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ChevronDown, ExternalLink, Menu, Phone, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { SocialIcons, WhatsAppIcon } from "@/components/shared/social-icons";
@@ -57,6 +57,14 @@ export function Navbar() {
     setMobileOpen(false);
     setMobileCoursesOpen(false);
   };
+
+  // تسجيل Service Worker لتفعيل تثبيت التطبيق (PWA) على المتصفحات والهواتف
+  useEffect(() => {
+    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      /* تجاهل فشل التسجيل في التصفح الخاص أو البيئات غير المدعومة */
+    });
+  }, []);
 
   // منع تمرير الصفحة عند فتح قائمة الموبايل
   useEffect(() => {
@@ -260,6 +268,17 @@ export function Navbar() {
               className="hidden xl:flex"
               iconClassName="text-[var(--bm-gray-200)] hover:bg-white/10 hover:text-[var(--bm-white)]"
             />
+            <a
+              href="https://gears.baytalmosawer.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
+              aria-label={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
+              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-medium text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] sm:inline-flex"
+            >
+              <span>{isEn ? "Gear & Studios" : "المعدات والمساحات"}</span>
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-[var(--bm-orange)]" />
+            </a>
             <LanguageSwitch />
             <AccountLink variant="navbar" />
             <Button asChild size="sm" className={cn("hidden px-5 lg:inline-flex lg:h-10", ctaClass)}>
@@ -368,6 +387,22 @@ export function Navbar() {
               <Link href="/courses" onClick={closeMobileMenu}>
                 {isEn ? "Book a Course" : "احجز دورتك"}
               </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full gap-2 border-white/20 bg-white/5 text-[var(--bm-white)] hover:bg-white/10 hover:text-[var(--bm-white)]"
+            >
+              <a
+                href="https://gears.baytalmosawer.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMobileMenu}
+              >
+                <ExternalLink aria-hidden="true" className="h-4 w-4 text-[var(--bm-orange)]" />
+                {isEn ? "Rent Studios & Gear" : "تأجير المساحات والمعدات"}
+              </a>
             </Button>
             <AccountLink variant="mobile" onNavigate={closeMobileMenu} />
             {(!settings || settings.channels.whatsapp) && (

@@ -9,6 +9,7 @@ import {
   Award,
   Camera,
   CheckCircle2,
+  ExternalLink,
   Film,
   GraduationCap,
   Heart,
@@ -651,6 +652,40 @@ export function ServicesAndCorporateSection({
               </Reveal>
             );
           })}
+        </div>
+
+        {/* بطاقة منصة تأجير المساحات والمعدات المنفصلة */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[var(--bm-orange)]/25 bg-gradient-to-l from-[var(--bm-orange)]/10 via-white/[0.04] to-white/[0.02] p-6 backdrop-blur sm:mt-12 sm:flex-row sm:items-center sm:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
+              <Camera aria-hidden="true" className="h-6 w-6" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white sm:text-xl">
+                {isEn ? "Studios & Gear Rental Platform" : "تأجير المساحات ومعدات التصوير"}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--bm-gray-200)]">
+                {isEn
+                  ? "Need an equipped studio or professional camera gear? Book directly through our dedicated rental platform."
+                  : "تبحث عن استوديو مجهّز أو معدات تصوير احترافية؟ احجز مباشرة عبر منصتنا المتخصصة للتأجير."}
+              </p>
+            </div>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            variant="outline"
+            className="h-11 w-full shrink-0 gap-2 border-[var(--bm-orange)]/50 bg-white/5 px-6 text-sm font-bold text-white hover:bg-[var(--bm-orange)] hover:text-[var(--bm-ink)] sm:w-auto"
+          >
+            <a
+              href="https://gears.baytalmosawer.net/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isEn ? "Visit Rental Platform" : "زيارة منصة التأجير"}
+              <ExternalLink aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </Button>
         </div>
 
         {/* بطاقة الحلول المخصصة للشركات */}
