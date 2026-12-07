@@ -199,7 +199,7 @@ export function CoursesExplorer({ initialCategory }: { initialCategory?: string 
                 {isEn ? "Filters & Sort" : "تصفية وترتيب"}
               </span>
               {activeAdvancedCount > 0 ? (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-bold text-brand-ink">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-bold text-white">
                   {activeAdvancedCount}
                 </span>
               ) : null}
@@ -303,7 +303,7 @@ export function CoursesExplorer({ initialCategory }: { initialCategory?: string 
                 className={cn(
                   "min-h-11 shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm lg:min-h-9",
                   active
-                    ? "border-brand-600 bg-brand-600 text-brand-ink"
+                    ? "border-brand-600 bg-brand-600 text-white"
                     : "border-charcoal-200 bg-white text-charcoal-600 hover:border-charcoal-400 hover:text-charcoal-900",
                 )}
               >
@@ -311,7 +311,7 @@ export function CoursesExplorer({ initialCategory }: { initialCategory?: string 
                 <span
                   className={cn(
                     "ms-1.5 text-xs",
-                    active ? "text-brand-ink" : "text-charcoal-400",
+                    active ? "text-white" : "text-charcoal-400",
                   )}
                 >
                   ({tab.count})

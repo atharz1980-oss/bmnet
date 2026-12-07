@@ -144,7 +144,7 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={submitting}
-        className="h-[3.25rem] lg:h-[3.25rem] w-full gap-2 rounded-xl bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)] shadow-none hover:bg-[var(--bm-ink)] hover:text-[var(--bm-white)] focus-visible:ring-2 focus-visible:ring-[var(--bm-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bm-white)] disabled:opacity-70 motion-reduce:transition-none sm:w-auto sm:px-12 forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[3px] forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight]"
+        className="h-[3.25rem] lg:h-[3.25rem] w-full gap-2 rounded-xl bg-[var(--bm-orange)] text-base font-bold text-white shadow-none hover:bg-[var(--bm-ink)] hover:text-[var(--bm-white)] focus-visible:ring-2 focus-visible:ring-[var(--bm-ink)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bm-white)] disabled:opacity-70 motion-reduce:transition-none sm:w-auto sm:px-12 forced-colors:border-2 forced-colors:border-solid forced-colors:border-[ButtonText] forced-colors:focus-visible:outline-solid forced-colors:focus-visible:outline-[3px] forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight]"
       >
         {submitting ? (
           <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" />

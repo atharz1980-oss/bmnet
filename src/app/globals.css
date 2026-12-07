@@ -130,8 +130,8 @@
   /* Brand monochrome anchors */
   --brand-black: #0A0A0C;
   --brand-white: #FFFFFF;
-  /* Official charcoal (Brand assets.ai) — foreground on the orange: 4.72:1 */
-  --brand-ink: #1D1D1B;
+  /* Foreground on brand accent (#E60023) — white */
+  --brand-ink: #FFFFFF;
 
   /* ============================================================
      LIGHT EDITORIAL (Default)
