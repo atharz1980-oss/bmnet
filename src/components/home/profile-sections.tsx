@@ -572,7 +572,7 @@ export function CorePillarsSection() {
             return (
               <Reveal key={pillar.titleAr} delay={idx * 90}>
                 <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
@@ -661,7 +661,7 @@ export function ServicesAndCorporateSection({
                   href="/courses"
                   className="group block h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60 sm:p-7"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20 transition-transform group-hover:scale-105">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20 transition-transform group-hover:scale-105">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-white group-hover:text-[var(--bm-orange)]">
@@ -679,7 +679,7 @@ export function ServicesAndCorporateSection({
         {/* بطاقة منصة تأجير المساحات والمعدات المنفصلة */}
         <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[var(--bm-orange)]/25 bg-gradient-to-l from-[var(--bm-orange)]/10 via-white/[0.04] to-white/[0.02] p-6 backdrop-blur sm:mt-12 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20">
               <Camera aria-hidden="true" className="h-6 w-6" />
             </div>
             <div>
@@ -993,7 +993,7 @@ export function AchievementsSection({
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <div className="mt-6 flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-base font-bold text-[var(--bm-ink)]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-base font-bold text-white">
                     {item.initial}
                   </div>
                   <div>
@@ -1017,7 +1017,7 @@ export function AchievementsSection({
             return (
               <Reveal key={pillar.titleAr} delay={idx * 90}>
                 <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-[var(--bm-ink)] shadow-lg shadow-[var(--bm-orange)]/20">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
