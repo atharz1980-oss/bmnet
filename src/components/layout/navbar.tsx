@@ -269,10 +269,10 @@ export function Navbar() {
               rel="noopener noreferrer"
               title={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
               aria-label={isEn ? "Studios & Gear Rental" : "تأجير المساحات والمعدات"}
-              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-xs font-medium text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] sm:inline-flex lg:hidden xl:inline-flex"
+              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#E65A2E]/45 bg-[#E65A2E]/10 px-3 text-xs font-medium text-[#E65A2E] transition-colors hover:border-[#E65A2E] hover:bg-[#E65A2E] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bm-white)] sm:inline-flex lg:hidden xl:inline-flex"
             >
               <span>{isEn ? "Gear & Studios" : "المعدات والمساحات"}</span>
-              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-[var(--bm-orange)]" />
+              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 text-current" />
             </a>
             <LanguageSwitch />
             <AccountLink variant="navbar" />
@@ -395,7 +395,7 @@ export function Navbar() {
               asChild
               size="lg"
               variant="outline"
-              className="w-full gap-2 border-white/20 bg-white/5 text-[var(--bm-white)] hover:bg-white/10 hover:text-[var(--bm-white)]"
+              className="w-full gap-2 border-[#E65A2E]/45 bg-[#E65A2E]/10 text-[#E65A2E] hover:bg-[#E65A2E] hover:text-white"
             >
               <a
                 href="https://gears.baytalmosawer.net/"
@@ -403,7 +403,7 @@ export function Navbar() {
                 rel="noopener noreferrer"
                 onClick={closeMobileMenu}
               >
-                <ExternalLink aria-hidden="true" className="h-4 w-4 text-[var(--bm-orange)]" />
+                <ExternalLink aria-hidden="true" className="h-4 w-4 text-current" />
                 {isEn ? "Rent Studios & Gear" : "تأجير المساحات والمعدات"}
               </a>
             </Button>

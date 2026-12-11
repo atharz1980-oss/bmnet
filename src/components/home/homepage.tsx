@@ -15,6 +15,7 @@ import {
   VisionMissionValuesSection,
   WorkshopGallerySection,
 } from "./profile-sections";
+import { UpcomingCoursesSection } from "./upcoming-courses-section";
 
 export function HomePage() {
   const { view } = usePublicCms();
@@ -23,6 +24,7 @@ export function HomePage() {
   return (
     <>
       <ProfileHero content={home?.hero} />
+      <UpcomingCoursesSection cmsCourses={view?.courses} />
       <VisionMissionValuesSection />
       <ServicesAndCorporateSection whatsappHref={view?.settings.whatsappHref} />
       <WorkshopGallerySection />

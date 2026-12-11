@@ -29,6 +29,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { usePublicLocale } from "@/context/public-locale";
 import { siteConfig } from "@/data/site";
 import { staticOrgLogo } from "@/data/content";
+import { GoogleReviewsSlider, type ReviewSlideItem } from "./google-reviews-slider";
+import { TrainingProgramsSlider } from "./training-programs-slider";
 import type { HeroContent } from "@/data/admin/types";
 import type { PartnerOrg, StatItem, Testimonial } from "@/types";
 
@@ -290,7 +292,13 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
     content?.image && content.image !== "/images/hero.jpg"
       ? content.image
       : "/images/hero-profile.jpg";
-  const arTitle = content?.title?.trim();
+  const rawArTitle = content?.title?.trim();
+  const arTitle =
+    !rawArTitle ||
+    rawArTitle === "نصنع مصوّري الجيل القادم في المملكة العربية السعودية" ||
+    rawArTitle === "نصنع مصوري الجيل القادم في المملكة العربية السعودية"
+      ? "نصنع محتوى الجيل القادم في المملكة العربية السعودية"
+      : rawArTitle;
   const arSubtitle = content?.description?.trim();
   const arPrimaryCta = content?.primaryCta?.text?.trim() || "تعرّف على خدماتنا";
   const arSecondaryCta = content?.secondaryCta?.text?.trim() || "فرص الشراكة";
@@ -303,8 +311,10 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
       : (rawSecondaryUrl || "/about");
 
   const renderArabicTitle = (titleText?: string) => {
-    const text = titleText || "نصنع مصوّري الجيل القادم في المملكة العربية السعودية";
-    const highlight = "مصوّري الجيل القادم";
+    const text = titleText || "نصنع محتوى الجيل القادم في المملكة العربية السعودية";
+    const highlight = text.includes("محتوى الجيل القادم")
+      ? "محتوى الجيل القادم"
+      : "مصوّري الجيل القادم";
     const idx = text.indexOf(highlight);
     if (idx === -1) return text;
     return (
@@ -351,13 +361,13 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
           <div className="w-full max-w-3xl">
             <h1
               id="hero-title"
-              className="text-2xl font-bold leading-[1.25] tracking-tight text-white sm:text-5xl lg:text-6xl"
+              className="text-3xl font-bold leading-[1.22] tracking-tight text-white sm:text-5xl lg:text-[4rem]"
             >
               {isEn ? (
                 <>
-                  Crafting the{" "}
+                  Crafting{" "}
                   <span className="text-[var(--bm-orange)]">
-                    next generation of photographers
+                    content for the next generation
                   </span>{" "}
                   in the Kingdom of Saudi Arabia
                 </>
@@ -652,34 +662,12 @@ export function ServicesAndCorporateSection({
           <SectionDivider />
         </div>
 
-        <div className="mt-10 grid gap-4 sm:mt-12 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {TRAINING_PROGRAMS.map((program, idx) => {
-            const Icon = program.icon;
-            return (
-              <Reveal key={program.titleAr} delay={idx * 50}>
-                <Link
-                  href="/courses"
-                  className="group block h-full rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60 sm:p-7"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20 transition-transform group-hover:scale-105">
-                    <Icon aria-hidden="true" className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-white group-hover:text-[var(--bm-orange)]">
-                    {isEn ? program.titleEn : program.titleAr}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
-                    {isEn ? program.descEn : program.descAr}
-                  </p>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
+        <TrainingProgramsSlider programs={TRAINING_PROGRAMS} />
 
-        {/* بطاقة منصة تأجير المساحات والمعدات المنفصلة */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[var(--bm-orange)]/25 bg-gradient-to-l from-[var(--bm-orange)]/10 via-white/[0.04] to-white/[0.02] p-6 backdrop-blur sm:mt-12 sm:flex-row sm:items-center sm:p-8">
+        {/* بطاقة منصة تأجير المساحات والمعدات المنفصلة — بهوية منصة التأجير البرتقالية (#E65A2E) */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl border border-[#E65A2E]/35 bg-gradient-to-l from-[#E65A2E]/12 via-white/[0.04] to-white/[0.02] p-6 backdrop-blur sm:mt-12 sm:flex-row sm:items-center sm:p-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E65A2E] text-white shadow-lg shadow-[#E65A2E]/25">
               <Camera aria-hidden="true" className="h-6 w-6" />
             </div>
             <div>
@@ -697,7 +685,7 @@ export function ServicesAndCorporateSection({
             asChild
             size="lg"
             variant="outline"
-            className="h-11 w-full shrink-0 gap-2 border-[var(--bm-orange)]/50 bg-white/5 px-6 text-sm font-bold text-white hover:bg-[var(--bm-orange)] hover:text-white sm:w-auto"
+            className="h-11 w-full shrink-0 gap-2 border-[#E65A2E]/60 bg-[#E65A2E]/10 px-6 text-sm font-bold text-[#E65A2E] hover:bg-[#E65A2E] hover:text-white sm:w-auto"
           >
             <a
               href="https://gears.baytalmosawer.net/"
@@ -872,15 +860,17 @@ export function AchievementsSection({
       (t) => t.name.trim() !== "" && t.name.trim() !== "مراجعة الإطلاق" && t.text.trim() !== "",
     ) ?? [];
 
-  const resolvedTestimonials =
+  const resolvedTestimonials: ReviewSlideItem[] =
     !isEn && cmsTestimonials.length > 0
-      ? cmsTestimonials.map((t) => ({
+      ? cmsTestimonials.map((t, idx) => ({
+          id: `cms-${idx}-${t.name}`,
           initial: t.name.trim().charAt(0) || "م",
           name: t.name,
           role: t.role,
           quote: t.text,
         }))
-      : TRAINEE_TESTIMONIALS.map((t) => ({
+      : TRAINEE_TESTIMONIALS.map((t, idx) => ({
+          id: `static-${idx}-${t.nameEn}`,
           initial: isEn ? t.initialEn : t.initialAr,
           name: isEn ? t.nameEn : t.nameAr,
           role: isEn ? t.roleEn : t.roleAr,
@@ -971,66 +961,15 @@ export function AchievementsSection({
           </div>
         </div>
 
-        {/* 7c. آراء المتدربين */}
-        <div className="mt-14 sm:mt-20">
-          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            {isEn
-              ? "Trainee testimonials"
-              : (testimonials?.title?.trim() || "آراء متدربينا")}
-          </h3>
-
-          <div
-            className={`mt-6 grid gap-4 sm:mt-8 sm:gap-5 ${
-              resolvedTestimonials.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
-            }`}
-          >
-            {resolvedTestimonials.map((item) => (
-              <div
-                key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-7"
-              >
-                <p className="text-base leading-relaxed text-[var(--bm-gray-100)]">
-                  &ldquo;{item.quote}&rdquo;
-                </p>
-                <div className="mt-6 flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-base font-bold text-white">
-                    {item.initial}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-white">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-[var(--bm-gray-200)]">
-                      {item.role}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* 7c-2. ركائز القيمة الأساسية (تحت آراء متدربينا) */}
-        <div className="mt-14 grid gap-4 sm:mt-16 sm:gap-6 md:grid-cols-3">
-          {CORE_PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <Reveal key={pillar.titleAr} delay={idx * 90}>
-                <div className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/40 sm:p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--bm-orange)] text-white shadow-lg shadow-[var(--bm-orange)]/20">
-                    <Icon aria-hidden="true" className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold text-white sm:text-xl">
-                    {isEn ? pillar.titleEn : pillar.titleAr}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--bm-gray-200)]">
-                    {isEn ? pillar.descEn : pillar.descAr}
-                  </p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        {/* 7c. آراء المتدربين — سلايدر تقييمات جوجل */}
+        <GoogleReviewsSlider
+          title={
+            isEn
+              ? "What our trainees say"
+              : (testimonials?.title?.trim() || "ماذا قالوا عن تجربتهم معنا")
+          }
+          fallbackItems={resolvedTestimonials}
+        />
 
         {/* 7d. بطاقة رؤية 2030 */}
         <div className="mt-12 rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-white shadow-xl backdrop-blur sm:mt-16 sm:p-10 md:p-14">
