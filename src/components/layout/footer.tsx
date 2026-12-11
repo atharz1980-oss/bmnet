@@ -64,7 +64,7 @@ export function Footer() {
   return (
     <footer
       style={brandTokens}
-      className="relative isolate mt-auto overflow-hidden border-t border-white/10 bg-[var(--bm-ink)] text-[var(--bm-gray-200)]"
+      className="relative isolate mt-auto overflow-hidden border-t border-white/10 bg-[var(--bm-ink)] pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-[var(--bm-gray-200)] md:pb-0"
     >
       {/* عنصر هوية واحد (Brand Core) زخرفي: يطل من الحافة العلوية في الزاوية، والجزء الظاهر منه
           أقصر من الحشوة العلوية للفوتر فلا يلامس أي نص أو رابط. */}

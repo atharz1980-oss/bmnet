@@ -417,7 +417,7 @@ export function ProfileHero({ content }: { content?: HeroContent }) {
       </div>
 
       <Container className="relative">
-        <div className="flex min-h-[480px] items-center py-14 sm:min-h-[600px] sm:py-24 lg:min-h-[680px]">
+        <div className="flex min-h-[440px] items-center py-12 sm:min-h-[600px] sm:py-24 lg:min-h-[680px]">
           <div className="w-full max-w-3xl">
             <h1
               id="hero-title"
@@ -783,7 +783,7 @@ export function ServicesAndCorporateSection({
               onChange={(e) => setCompany(e.target.value)}
               placeholder={isEn ? "Company name" : "اسم الشركة"}
               aria-label={isEn ? "Company name" : "اسم الشركة"}
-              className="h-12 border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85"
+              className="h-12 border-white/15 bg-white/[0.07] text-base text-white placeholder:text-[var(--bm-gray-200)]/85 sm:text-sm"
             />
             <Input
               required
@@ -791,7 +791,7 @@ export function ServicesAndCorporateSection({
               onChange={(e) => setContactPerson(e.target.value)}
               placeholder={isEn ? "Contact person" : "اسم مسؤول التواصل"}
               aria-label={isEn ? "Contact person" : "اسم مسؤول التواصل"}
-              className="h-12 border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85"
+              className="h-12 border-white/15 bg-white/[0.07] text-base text-white placeholder:text-[var(--bm-gray-200)]/85 sm:text-sm"
             />
             <Input
               required
@@ -803,8 +803,8 @@ export function ServicesAndCorporateSection({
               aria-label={isEn ? "Phone number" : "رقم الجوال"}
               className={
                 isEn
-                  ? "h-12 border-white/15 bg-white/[0.07] text-left text-white placeholder:text-[var(--bm-gray-200)]/85"
-                  : "h-12 border-white/15 bg-white/[0.07] text-right text-white placeholder:text-[var(--bm-gray-200)]/85"
+                  ? "h-12 border-white/15 bg-white/[0.07] text-left text-base text-white placeholder:text-[var(--bm-gray-200)]/85 sm:text-sm"
+                  : "h-12 border-white/15 bg-white/[0.07] text-right text-base text-white placeholder:text-[var(--bm-gray-200)]/85 sm:text-sm"
               }
             />
             <Textarea
@@ -818,7 +818,7 @@ export function ServicesAndCorporateSection({
                   : "الخدمة المطلوبة (مثال: تدريب مصوري الشركة)"
               }
               aria-label={isEn ? "Requested service" : "الخدمة المطلوبة"}
-              className="border-white/15 bg-white/[0.07] text-white placeholder:text-[var(--bm-gray-200)]/85 md:col-span-3"
+              className="border-white/15 bg-white/[0.07] text-base text-white placeholder:text-[var(--bm-gray-200)]/85 sm:text-sm md:col-span-3"
             />
             <Button
               type="submit"

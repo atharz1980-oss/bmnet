@@ -146,7 +146,7 @@ export function UpcomingCoursesSection({
               return (
                 <CarouselItem
                   key={course.id}
-                  className="basis-[88%] ps-4 sm:basis-1/2 lg:basis-1/3"
+                  className="basis-[85%] ps-4 sm:basis-1/2 lg:basis-1/3"
                 >
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--bm-orange)]/60">
                     <div className="relative aspect-[16/10] overflow-hidden bg-black/40">

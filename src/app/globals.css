@@ -1120,6 +1120,7 @@ body:has(> header) #main-content select option {
 }
 
 .group:hover .bm-marquee-track,
+.group:active .bm-marquee-track,
 .group:focus-within .bm-marquee-track {
   animation-play-state: paused;
 }
