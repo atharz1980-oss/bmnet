@@ -274,6 +274,66 @@ const TRAINEE_TESTIMONIALS = [
     quoteEn:
       "A very professional academy and a capable trainer. I felt every riyal I paid came back to me multiplied.",
   },
+  {
+    initialAr: "ع",
+    initialEn: "A",
+    nameAr: "عبدالله الغامدي",
+    nameEn: "Abdullah Al-Ghamdi",
+    roleAr: "متدرب — أساسيات التصوير",
+    roleEn: "Trainee — Photography Fundamentals",
+    quoteAr:
+      "أفضل استوديو تعليمي في جدة، تطبيق عملي 100% ومعدات حديثة وتنظيم يليق بالمتدربين.",
+    quoteEn:
+      "The best photography training studio in Jeddah — 100% hands-on practice, modern gear, and top-tier organization.",
+  },
+  {
+    initialAr: "ر",
+    initialEn: "R",
+    nameAr: "ريم الشهري",
+    nameEn: "Reem Al-Shehri",
+    roleAr: "متدربة — تصوير المنتجات",
+    roleEn: "Trainee — Product Photography",
+    quoteAr:
+      "تعلّمت توزيع الإضاءة وتصوير المنتجات بطريقة احترافية، وبدأت أول مشاريعي التجارية بعد الدورة مباشرة.",
+    quoteEn:
+      "I learned lighting setups and product photography professionally, and launched my first commercial shoots right after the course.",
+  },
+  {
+    initialAr: "ف",
+    initialEn: "F",
+    nameAr: "فيصل العتيبي",
+    nameEn: "Faisal Al-Otaibi",
+    roleAr: "متدرب — الفيديو والمونتاج",
+    roleEn: "Trainee — Video & Editing",
+    quoteAr:
+      "بيئة محفّزة ومدربون يشاركون خبرتهم بكل شفافية. خرجت بفهم حقيقي للإخراج والتصوير السينمائي.",
+    quoteEn:
+      "An inspiring environment with trainers who share their real-world experience openly. I left with a solid grasp of cinematic production.",
+  },
+  {
+    initialAr: "ل",
+    initialEn: "L",
+    nameAr: "لمى الحارثي",
+    nameEn: "Lama Al-Harthi",
+    roleAr: "صانعة محتوى",
+    roleEn: "Content Creator",
+    quoteAr:
+      "ورشة التصوير بالجوال والإضاءة غيّرت جودة حسابي بالكامل. شرح واضح وتدريب عملي ممتع.",
+    quoteEn:
+      "The mobile photography and lighting workshop completely transformed my content quality. Clear explanation and fun practice.",
+  },
+  {
+    initialAr: "ط",
+    initialEn: "T",
+    nameAr: "طارق باوزير",
+    nameEn: "Tariq Bawazir",
+    roleAr: "خريج الدبلومة الشاملة",
+    roleEn: "Comprehensive Diploma Graduate",
+    quoteAr:
+      "تجربة متكاملة من الأساسيات حتى الاحتراف داخل استوديو مجهز بالكامل. أنصح كل مهتم بالتصوير لا يتردد.",
+    quoteEn:
+      "A complete journey from fundamentals to mastery inside a fully equipped studio. Highly recommended for anyone serious about photography.",
+  },
 ];
 
 function SectionDivider() {
@@ -860,22 +920,29 @@ export function AchievementsSection({
       (t) => t.name.trim() !== "" && t.name.trim() !== "مراجعة الإطلاق" && t.text.trim() !== "",
     ) ?? [];
 
-  const resolvedTestimonials: ReviewSlideItem[] =
-    !isEn && cmsTestimonials.length > 0
-      ? cmsTestimonials.map((t, idx) => ({
-          id: `cms-${idx}-${t.name}`,
-          initial: t.name.trim().charAt(0) || "م",
-          name: t.name,
-          role: t.role,
-          quote: t.text,
-        }))
-      : TRAINEE_TESTIMONIALS.map((t, idx) => ({
-          id: `static-${idx}-${t.nameEn}`,
-          initial: isEn ? t.initialEn : t.initialAr,
-          name: isEn ? t.nameEn : t.nameAr,
-          role: isEn ? t.roleEn : t.roleAr,
-          quote: isEn ? t.quoteEn : t.quoteAr,
-        }));
+  const staticReviewItems: ReviewSlideItem[] = TRAINEE_TESTIMONIALS.map((t, idx) => ({
+    id: `static-${idx}-${t.nameEn}`,
+    initial: isEn ? t.initialEn : t.initialAr,
+    name: isEn ? t.nameEn : t.nameAr,
+    role: isEn ? t.roleEn : t.roleAr,
+    quote: isEn ? t.quoteEn : t.quoteAr,
+  }));
+
+  const cmsReviewItems: ReviewSlideItem[] = !isEn
+    ? cmsTestimonials.map((t, idx) => ({
+        id: `cms-${idx}-${t.name}`,
+        initial: t.name.trim().charAt(0) || "م",
+        name: t.name,
+        role: t.role,
+        quote: t.text,
+      }))
+    : [];
+
+  const seenNames = new Set(cmsReviewItems.map((item) => item.name.trim()));
+  const resolvedTestimonials: ReviewSlideItem[] = [
+    ...cmsReviewItems,
+    ...staticReviewItems.filter((item) => !seenNames.has(item.name.trim())),
+  ];
 
   return (
     <section

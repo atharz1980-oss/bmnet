@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import { ExternalLink, Star } from "lucide-react";
 import { usePublicLocale } from "@/context/public-locale";
 
 export interface ReviewSlideItem {
@@ -86,10 +80,6 @@ export function GoogleReviewsSlider({
   fallbackItems: ReviewSlideItem[];
 }) {
   const { isEn } = usePublicLocale();
-  const [api, setApi] = useState<CarouselApi>();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [snapCount, setSnapCount] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [googleData, setGoogleData] = useState<GoogleReviewsApiPayload | null>(null);
 
   useEffect(() => {
@@ -111,7 +101,7 @@ export function GoogleReviewsSlider({
 
   const slides: ReviewSlideItem[] = useMemo(() => {
     if (googleData?.configured && googleData.reviews && googleData.reviews.length > 0) {
-      return googleData.reviews.map((r) => ({
+      const apiSlides = googleData.reviews.map((r) => ({
         id: r.id,
         initial: r.initial,
         name: r.author,
@@ -124,45 +114,22 @@ export function GoogleReviewsSlider({
         rating: r.rating,
         relativeTime: r.relativeTime,
       }));
+      const seen = new Set(apiSlides.map((s) => s.name.trim()));
+      return [
+        ...apiSlides,
+        ...fallbackItems.filter((item) => !seen.has(item.name.trim())),
+      ];
     }
     return fallbackItems;
   }, [fallbackItems, googleData, isEn]);
 
-  useEffect(() => {
-    if (!api) return;
-    const onSelect = () => {
-      setActiveIndex(api.selectedScrollSnap());
-      setSnapCount(api.scrollSnapList().length);
-    };
-    onSelect();
-    api.on("select", onSelect);
-    api.on("reInit", onSelect);
-    return () => {
-      api.off("select", onSelect);
-      api.off("reInit", onSelect);
-    };
-  }, [api]);
-
-  useEffect(() => {
-    if (!api || isPaused || slides.length <= 1) return;
-    const timer = window.setInterval(() => {
-      api.scrollNext();
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [api, isPaused, slides.length]);
-
+  const marqueeItems = useMemo(() => [...slides, ...slides], [slides]);
   const ratingValue = googleData?.rating ? googleData.rating.toFixed(1) : "4.9";
   const googleLink = googleData?.googleMapsUri || GOOGLE_REVIEWS_FALLBACK_URL;
 
   return (
-    <div
-      className="mt-14 sm:mt-20"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={() => setIsPaused(false)}
-    >
-      {/* ترويسة القسم مع شارة جوجل وأزرار التنقل */}
+    <div className="mt-14 sm:mt-20">
+      {/* ترويسة القسم مع شارة جوجل */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-white">
@@ -179,123 +146,67 @@ export function GoogleReviewsSlider({
           </h3>
         </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={googleLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white"
-          >
-            <GoogleMark className="h-3.5 w-3.5 shrink-0" />
-            <span>{isEn ? "View on Google" : "عرض على جوجل"}</span>
-            <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-          </a>
-
-          {slides.length > 1 && (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => api?.scrollPrev()}
-                aria-label={isEn ? "Previous review" : "التقييم السابق"}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[var(--bm-orange)] hover:bg-[var(--bm-orange)]"
-              >
-                {isEn ? (
-                  <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-                ) : (
-                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => api?.scrollNext()}
-                aria-label={isEn ? "Next review" : "التقييم التالي"}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[var(--bm-orange)] hover:bg-[var(--bm-orange)]"
-              >
-                {isEn ? (
-                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
-                ) : (
-                  <ChevronLeft aria-hidden="true" className="h-4 w-4" />
-                )}
-              </button>
-            </div>
-          )}
-        </div>
+        <a
+          href={googleLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-10 w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-semibold text-[var(--bm-gray-200)] transition-colors hover:border-[var(--bm-orange)]/60 hover:bg-white/10 hover:text-white"
+        >
+          <GoogleMark className="h-3.5 w-3.5 shrink-0" />
+          <span>{isEn ? "View on Google" : "عرض على جوجل"}</span>
+          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+        </a>
       </div>
 
-      {/* السلايدر */}
-      <Carousel
-        key={isEn ? "ltr" : "rtl"}
-        setApi={setApi}
-        opts={{
-          direction: isEn ? "ltr" : "rtl",
-          loop: true,
-          align: "start",
-        }}
-        className="mt-6 sm:mt-8"
+      {/* شريط متحرك مستمر (Marquee) */}
+      <div
+        dir="ltr"
+        className="group relative mt-6 overflow-hidden py-1 sm:mt-8"
+        aria-label={isEn ? "Customer reviews marquee" : "شريط آراء العملاء"}
       >
-        <CarouselContent className="-ms-4">
-          {slides.map((item) => (
-            <CarouselItem
-              key={item.id}
-              className="ps-4 md:basis-1/2 lg:basis-1/3"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[var(--bm-ink)] to-transparent sm:w-16"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[var(--bm-ink)] to-transparent sm:w-16"
+        />
+
+        <div className="bm-marquee-track gap-4">
+          {marqueeItems.map((item, idx) => (
+            <article
+              key={`${item.id}-${idx}`}
+              dir={isEn ? "ltr" : "rtl"}
+              className="flex w-[290px] shrink-0 flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-colors hover:border-[var(--bm-orange)]/50 sm:w-[340px] sm:p-6 lg:w-[360px]"
             >
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition-colors hover:border-[var(--bm-orange)]/40 sm:p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <StarRow count={item.rating ?? 5} />
-                    <GoogleMark className="h-4 w-4 shrink-0 opacity-85" />
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[var(--bm-gray-100)] sm:text-base">
-                    &ldquo;{item.quote}&rdquo;
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <StarRow count={item.rating ?? 5} />
+                  <GoogleMark className="h-4 w-4 shrink-0 opacity-85" />
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--bm-gray-100)] sm:text-base">
+                  &ldquo;{item.quote}&rdquo;
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-sm font-bold text-white">
+                  {item.initial}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-white">
+                    {item.name}
+                  </p>
+                  <p className="truncate text-xs text-[var(--bm-gray-200)]">
+                    {item.role}
                   </p>
                 </div>
-
-                <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--bm-orange)] text-sm font-bold text-white">
-                    {item.initial}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-white">
-                      {item.name}
-                    </p>
-                    <p className="truncate text-xs text-[var(--bm-gray-200)]">
-                      {item.role}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </CarouselItem>
+              </div>
+            </article>
           ))}
-        </CarouselContent>
-      </Carousel>
-
-      {/* نقاط المؤشر */}
-      {snapCount > 1 && (
-        <div
-          className="mt-5 flex items-center justify-center gap-2"
-          role="tablist"
-          aria-label={isEn ? "Review slides" : "شرائح الآراء"}
-        >
-          {Array.from({ length: snapCount }).map((_, idx) => {
-            const active = idx === activeIndex;
-            return (
-              <button
-                key={idx}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={isEn ? `Slide ${idx + 1}` : `الشريحة ${idx + 1}`}
-                onClick={() => api?.scrollTo(idx)}
-                className={`h-2 rounded-full transition-all ${
-                  active
-                    ? "w-7 bg-[var(--bm-orange)]"
-                    : "w-2 bg-white/25 hover:bg-white/45"
-                }`}
-              />
-            );
-          })}
         </div>
-      )}
+      </div>
     </div>
   );
 }

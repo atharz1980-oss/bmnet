@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,6 +34,7 @@ export function UpcomingCoursesSection({
 }) {
   const { isEn } = usePublicLocale();
   const [api, setApi] = useState<CarouselApi>();
+  const [isPaused, setIsPaused] = useState(false);
 
   const upcomingCourses = useMemo(() => {
     const source = cmsCourses && cmsCourses.length > 0 ? cmsCourses : getPublishedCourses();
@@ -44,6 +45,14 @@ export function UpcomingCoursesSection({
     return list.slice(0, 6);
   }, [cmsCourses]);
 
+  useEffect(() => {
+    if (!api || isPaused || upcomingCourses.length <= 1) return;
+    const timer = window.setInterval(() => {
+      api.scrollNext();
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [api, isPaused, upcomingCourses.length]);
+
   if (upcomingCourses.length === 0) return null;
 
   return (
@@ -52,6 +61,10 @@ export function UpcomingCoursesSection({
       style={brandTokens}
       aria-labelledby="upcoming-courses-title"
       className="overflow-x-clip border-t border-white/10 bg-[var(--bm-ink)] py-12 text-white sm:py-16 lg:py-20"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
     >
       <Container>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

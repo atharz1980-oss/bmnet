@@ -1103,3 +1103,29 @@ body:has(> header) #main-content select option {
   background-color: #1D1D1B;
   color: #FFFFFF;
 }
+
+@keyframes bm-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.bm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bm-marquee 48s linear infinite;
+}
+
+.group:hover .bm-marquee-track,
+.group:focus-within .bm-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bm-marquee-track {
+    animation: none;
+  }
+}
