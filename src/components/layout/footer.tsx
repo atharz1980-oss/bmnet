@@ -54,11 +54,20 @@ export function Footer() {
   const phoneHref = `tel:${settings?.phone ?? siteConfig.phone}`;
   const phoneDisplay = settings?.phoneDisplay ?? siteConfig.phoneDisplay;
   const whatsappHref = settings?.whatsappHref ?? siteConfig.whatsappLink;
-  const email = settings?.email ?? siteConfig.email;
-  const rawAddress = settings?.address ?? siteConfig.address;
-  const address = isEn && /[\u0600-\u06FF]/.test(rawAddress)
-    ? "Jeddah – Al-Faisaliyah District, Al-Sitteen St."
-    : rawAddress;
+  const cmsEmail = settings?.email?.trim();
+  const email =
+    !cmsEmail || cmsEmail.toLowerCase() === "info@baytalmosawer.com"
+      ? siteConfig.email
+      : cmsEmail;
+  const cmsAddress = settings?.address?.trim();
+  const rawAddress =
+    !cmsAddress || cmsAddress.includes("الفيصلية") || cmsAddress.includes("الستين")
+      ? siteConfig.address
+      : cmsAddress;
+  const address =
+    isEn && /[\u0600-\u06FF]/.test(rawAddress)
+      ? "Sari St. & Prince Sultan St., next to Jarir Bookstore, Al-Rawdah District – Jeddah, Saudi Arabia"
+      : rawAddress;
   const channels = settings?.channels;
 
   return (

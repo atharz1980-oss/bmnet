@@ -23,8 +23,20 @@ export function ContactDetails() {
   const phoneDisplay = settings?.phoneDisplay ?? siteConfig.phoneDisplay;
   const phoneHref = `tel:${settings?.phone ?? siteConfig.phone}`;
   const whatsappHref = settings?.whatsappHref ?? siteConfig.whatsappLink;
-  const email = settings?.email ?? siteConfig.email;
-  const address = settings?.address ?? siteConfig.address;
+  const cmsEmail = settings?.email?.trim();
+  const email =
+    !cmsEmail || cmsEmail.toLowerCase() === "info@baytalmosawer.com"
+      ? siteConfig.email
+      : cmsEmail;
+  const cmsAddress = settings?.address?.trim();
+  const rawAddress =
+    !cmsAddress || cmsAddress.includes("الفيصلية") || cmsAddress.includes("الستين")
+      ? siteConfig.address
+      : cmsAddress;
+  const address =
+    isEn && /[\u0600-\u06FF]/.test(rawAddress)
+      ? "Sari St. & Prince Sultan St., next to Jarir Bookstore, Al-Rawdah District – Jeddah, Saudi Arabia"
+      : rawAddress;
   const workingHours = settings?.workingHours ?? siteConfig.workingHours;
   const channels = settings?.channels;
 

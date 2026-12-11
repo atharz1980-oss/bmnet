@@ -13,13 +13,13 @@ export const siteConfig = {
     "بيت المصور مركز متخصص في التدريب على التصوير الفوتوغرافي والفيديو وصناعة المحتوى في جدة، يقدّم دورات حضورية وأونلاين وبرامج تدريب مخصصة للأفراد والشركات.",
   url: "https://baytalmosawer.net", // النطاق الرسمي الذي حدده المالك
   city: "جدة",
-  address: "جدة – حي الروضة، شارع الأمير سلطان",
+  address: "شارع صاري مع الامير سلطان بجوار مكتبة جرير حي الروضة - جدة - السعودية",
   phone: "+966551234567",
   phoneDisplay: "+966 55 123 4567",
   whatsapp: "+966551234567",
   whatsappLink:
     "https://wa.me/966551234567?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%AF%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D8%A7%D8%AA",
-  email: "info@baytalmosawer.com",
+  email: "info@baytalmosawer.net",
   workingHours: "السبت – الخميس: 9 صباحاً – 9 مساءً",
 } as const;
 
